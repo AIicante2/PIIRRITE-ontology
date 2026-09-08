@@ -5,7 +5,10 @@
 <http://piirrite.univ-lyon1.fr/ontology/core#> <http://www.w3.org/2002/07/owl#imports> <http://www.w3.org/2004/02/skos/core#> .
 <http://piirrite.univ-lyon1.fr/ontology/core#> <http://www.w3.org/2002/07/owl#imports> <https://saref.etsi.org/core/v4.1.1/> .
 <http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/created> "2026-07-20"^^<http://www.w3.org/2001/XMLSchema#date> .
-<http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/creator> "Laboratoire d'InfoRmatique en Image et Systèmes d'information" .
+<http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/creator> "Salomon van Ginneken" .
+<http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/contributor> "Nadia Yacoubi-Ayadi" .
+<http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/contributor> "Stéphanie Jean-Daubias" .
+<http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/contributor> "Gilles Gesquière" .
 <http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/description> "PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements."@en .
 <http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/description> "PIIRRITE (Pedestrion InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensembe de questions de compétences qui reflètent des exigences utilisateurs."@fr .
 <http://piirrite.univ-lyon1.fr/ontology/core#> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .

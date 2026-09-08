@@ -8,4 +8,4 @@
 	 prov:wasAttributedTo <https://github.com/dgarijo/Widoco/>,<http://www.essepuntato.it/lode/>;
 	 prov:wasGeneratedAt "2026-07-20";
 .
-:agent0 a prov:Agent; foaf:name "Laboratoire d'InfoRmatique en Image et Systèmes d'information".
+:agent0 a prov:Agent; foaf:name "Salomon van Ginneken".

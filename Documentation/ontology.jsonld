@@ -628,7 +628,16 @@
     "@value" : "2026-07-20"
   } ],
   "http://purl.org/dc/terms/creator" : [ {
-    "@value" : "Laboratoire d'InfoRmatique en Image et Systèmes d'information"
+    "@value" : "Salomon van Ginneken"
+  } ],
+  "http://purl.org/dc/terms/contributor" : [ {
+    "@value" : "Nadia Yacoubi-Ayadi"
+  } ],
+  "http://purl.org/dc/terms/contributor" : [ {
+    "@value" : "Stéphanie Jean-Daubias"
+  } ],
+  "http://purl.org/dc/terms/contributor" : [ {
+    "@value" : "Gilles Gesquière"
   } ],
   "http://purl.org/dc/terms/description" : [ {
     "@language" : "en",

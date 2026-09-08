@@ -20,7 +20,10 @@
         <owl:imports rdf:resource="http://www.w3.org/2004/02/skos/core#"/>
         <owl:imports rdf:resource="https://saref.etsi.org/core/v4.1.1/"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-07-20</terms:created>
-        <terms:creator>Laboratoire d&apos;InfoRmatique en Image et Systèmes d&apos;information</terms:creator>
+        <terms:creator>Salomon van Ginneken</terms:creator>
+        <terms:contributor>Nadia Yacoubi-Ayadi</terms:contributor>
+        <terms:contributor>Stéphanie Jean-Daubias</terms:contributor>
+        <terms:contributor>Gilles Gesquière</terms:contributor>
         <terms:description xml:lang="en">PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements.</terms:description>
         <terms:description xml:lang="fr">PIIRRITE (Pedestrion InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensembe de questions de compétences qui reflètent des exigences utilisateurs.</terms:description>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>

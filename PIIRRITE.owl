@@ -32,7 +32,19 @@
     </Annotation>
     <Annotation>
         <AnnotationProperty abbreviatedIRI="dcterms:creator"/>
-        <Literal>Laboratoire d&apos;InfoRmatique en Image et Systèmes d&apos;information</Literal>
+        <Literal>Salomon van Ginneken</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:contributor"/>
+        <Literal>Nadia Yacoubi-Ayadi</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:contributor"/>
+        <Literal>Stéphanie Jean-Daubias</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:contributor"/>
+        <Literal>Gilles Gesquière</Literal>
     </Annotation>
     <Annotation>
         <AnnotationProperty abbreviatedIRI="dcterms:description"/>
