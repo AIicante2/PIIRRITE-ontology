@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <Ontology xmlns="http://www.w3.org/2002/07/owl#"
-     xml:base="http://piirrite.univ-lyon1.fr/ontology/core#"
+     xml:base="https://w3id.org/piirrite/core#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-     ontologyIRI="http://piirrite.univ-lyon1.fr/ontology/core#"
+     ontologyIRI="https://w3id.org/piirrite/core#"
      versionIRI="http://piirrite.univ-lyon1.fr/ontology/core/1.0.0">
-    <Prefix name="" IRI="http://piirrite.univ-lyon1.fr/ontology/core#"/>
+    <Prefix name="" IRI="https://w3id.org/piirrite/core#"/>
     <Prefix name="sf" IRI="http://www.opengis.net/ont/sf#"/>
     <Prefix name="geo" IRI="http://www.opengis.net/ont/geosparql#"/>
     <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
@@ -21,7 +21,7 @@
     <Prefix name="vann" IRI="http://purl.org/vocab/vann/"/>
     <Prefix name="saref" IRI="https://saref.etsi.org/core/v4.1.1/"/>
     <Prefix name="dcterms" IRI="http://purl.org/dc/terms/"/>
-    <Prefix name="piirrite" IRI="http://piirrite.univ-lyon1.fr/ontology/core#"/>
+    <Prefix name="piirrite" IRI="https://w3id.org/piirrite/core#"/>
     <Import>http://qudt.org/2.1/schema/qudt#</Import>
     <Import>http://schemas.opengis.net/geosparql/1.0/geosparql_vocab_all.rdf</Import>
     <Import>http://www.w3.org/2004/02/skos/core#</Import>
@@ -72,7 +72,7 @@
     </Annotation>
     <Annotation>
         <AnnotationProperty abbreviatedIRI="vann:preferredNamespaceUri"/>
-        <Literal>http://piirrite.univ-lyon1.fr/ontology/core#</Literal>
+        <Literal>https://w3id.org/piirrite/core#</Literal>
     </Annotation>
     <Annotation>
         <AnnotationProperty abbreviatedIRI="owl:versionInfo"/>

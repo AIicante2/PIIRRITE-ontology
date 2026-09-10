@@ -1,5 +1,5 @@
 @prefix pcv: <http://piirrite.univ-lyon1.fr/vocabulary#> .
-@prefix piirrite: <http://piirrite.univ-lyon1.fr/ontology/core#> .
+@prefix piirrite: <https://w3id.org/piirrite/core#> .
 @prefix saref: <https://saref.etsi.org/core/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
