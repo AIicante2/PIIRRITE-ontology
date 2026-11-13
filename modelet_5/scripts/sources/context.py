@@ -90,7 +90,7 @@ CONTEXT_KINDS = (pcv.PollenZone, pcv.WeatherZone)
 
 def derive_context_links(env: Graph) -> Graph:
     """Lien de contexte de chaque arête (NavigablePath) vers chaque zone de contexte dont elle traverse l'intérieur :
-    `piirrite:isContextualisedBy` (l'arête hérite des valeurs de la zone, `piirrite:inheritsPropertyValue`) et
+    `piirrite:isContextualisedBy` (l'arête hérite des valeurs de la zone) et
     `geo:sfIntersects`, dont il est un cas particulier (écrit aussi, les requêtes tournant sans raisonneur).
 
     C'est la mise en œuvre de la règle publiée avec l'ontologie, `rules/context-links.rq` (SPARQL CONSTRUCT,

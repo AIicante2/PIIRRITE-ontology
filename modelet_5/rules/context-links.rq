@@ -3,7 +3,7 @@
 #
 # Une entité est contextualisée par une région d'intérêt (piirrite:isContextualisedBy) quand sa géométrie traverse
 # l'intérieur de la région (matrice DE-9IM T******** : les intérieurs se coupent, ce qui couvre « contenue dans ») ;
-# elle hérite alors des valeurs de la région (piirrite:inheritsPropertyValue, chaîne de propriétés de la TBox).
+# elle hérite alors des valeurs de la région (interprétation donnée par le commentaire de isContextualisedBy).
 # Le lien est un cas particulier de geo:sfIntersects, écrit aussi pour les requêtes sans raisonneur.
 #
 # Choix de ce graphe de connaissances : seules les zones de contexte (pollen, météo) transmettent leur contexte, et

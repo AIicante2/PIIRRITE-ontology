@@ -105,7 +105,7 @@ def links_metadata(links: Graph, sources: list[str]) -> Graph:
     g.add((ds, DCTERMS.description, Literal(
         "piirrite:isContextualisedBy (et geo:sfIntersects, dont il est un cas particulier) de chaque arête du graphe "
         "de navigation vers chaque zone de contexte (pollen, météo) dont elle traverse l'intérieur : l'arête hérite des "
-        "valeurs de la zone (piirrite:inheritsPropertyValue). Règle de dérivation : rules/context-links.rq ; "
+        "valeurs de la zone. Règle de dérivation : rules/context-links.rq ; "
         "recalculé à chaque assemblage.", lang='fr')))
     g.add((ds, DCTERMS.license, ODBL))
     for source_id in sources:

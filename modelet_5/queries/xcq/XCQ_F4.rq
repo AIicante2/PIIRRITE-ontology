@@ -1,6 +1,6 @@
 # XCQ_F4. Une condition sur une zone de contexte s'applique-t-elle aux arêtes qui la traversent ?
 # Does a condition on a context area apply to the edges crossing it?
-# Vérifie : « Peu de pollen » (profil B, obligatoire) le 20 avril 2026 : zones où elle est fausse et arêtes concernées, par les valeurs héritées (chemin piirrite:isContextualisedBy/saref:hasPropertyValue, équivalent SPARQL de piirrite:inheritsPropertyValue).
+# Vérifie : « Peu de pollen » (profil B, obligatoire) le 20 avril 2026 : zones où elle est fausse et arêtes concernées, par les valeurs héritées (chemin piirrite:isContextualisedBy/saref:hasPropertyValue).
 # attendu : lignes = 2
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
@@ -28,7 +28,7 @@ WHERE {
     rule:low-pollen piirrite:hasTargetProperty ?property ;
                     piirrite:hasOperator ?operator ;
                     piirrite:hasRequiredValue/piirrite:hasValue ?required .
-    # valeur héritée par l'arête (piirrite:inheritsPropertyValue, chaîne de propriétés non matérialisée)
+    # valeur héritée par l'arête de la zone qui la contextualise (non matérialisée)
     ?edge a piirrite:NavigablePath ;
           piirrite:isContextualisedBy ?zone .
     ?zone saref:hasPropertyValue ?pv .

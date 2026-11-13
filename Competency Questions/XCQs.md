@@ -346,7 +346,7 @@ For a profile, which edges break a mandatory requirement?
 Does a condition on a context area apply to the edges crossing it?
 *Une condition sur une zone de contexte s'applique-t-elle aux arêtes qui la traversent ?*
 
-*Checks:* « Peu de pollen » (profil B, obligatoire) le 20 avril 2026 : zones où elle est fausse et arêtes concernées, par les valeurs héritées (chemin piirrite:isContextualisedBy/saref:hasPropertyValue, équivalent SPARQL de piirrite:inheritsPropertyValue).
+*Checks:* « Peu de pollen » (profil B, obligatoire) le 20 avril 2026 : zones où elle est fausse et arêtes concernées, par les valeurs héritées (chemin piirrite:isContextualisedBy/saref:hasPropertyValue).
 
 *Expected answer:* `lignes = 2` — [`XCQ_F4.rq`](../modelet_5/queries/xcq/XCQ_F4.rq)
 

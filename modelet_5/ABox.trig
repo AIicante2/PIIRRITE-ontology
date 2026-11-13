@@ -358323,13 +358323,13 @@
 		saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Indoor> , <http://piirrite.univ-lyon1.fr/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/1> , <http://piirrite.univ-lyon1.fr/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/2> , <http://piirrite.univ-lyon1.fr/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/3> , <http://piirrite.univ-lyon1.fr/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/4> .
 }
 <http://piirrite.univ-lyon1.fr/graph/metadata> {
-	<http://piirrite.univ-lyon1.fr/data/dataset/context-links> dcterms:description "piirrite:isContextualisedBy (et geo:sfIntersects, dont il est un cas particulier) de chaque arête du graphe de navigation vers chaque zone de contexte (pollen, météo) dont elle traverse l'intérieur : l'arête hérite des valeurs de la zone (piirrite:inheritsPropertyValue). Règle de dérivation : rules/context-links.rq ; recalculé à chaque assemblage."@fr ;
+	<http://piirrite.univ-lyon1.fr/data/dataset/context-links> dcterms:description "piirrite:isContextualisedBy (et geo:sfIntersects, dont il est un cas particulier) de chaque arête du graphe de navigation vers chaque zone de contexte (pollen, météo) dont elle traverse l'intérieur : l'arête hérite des valeurs de la zone. Règle de dérivation : rules/context-links.rq ; recalculé à chaque assemblage."@fr ;
 		dcterms:isPartOf <http://piirrite.univ-lyon1.fr/graph/environment> ;
 		dcterms:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
 		dcterms:title "Arêtes et zones de contexte traversées (liens déduits)"@fr , "Edges and the context zones they cross (derived links)"@en ;
 		void:triples 24266 ;
 		a dcat:Dataset ;
-		prov:generatedAtTime "2026-11-13T14:05:45+01:00"^^xsd:dateTimeStamp ;
+		prov:generatedAtTime "2026-11-13T14:55:44+01:00"^^xsd:dateTimeStamp ;
 		prov:wasDerivedFrom <http://piirrite.univ-lyon1.fr/data/dataset/meteo> , <http://piirrite.univ-lyon1.fr/data/dataset/osm> , <http://piirrite.univ-lyon1.fr/data/dataset/pollen> .
 	<http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
 		spdx:checksumValue "982c229decd9d7ba143774b2f68d1bba263e281710805dd6c37b9045f790c5c7"^^xsd:hexBinary ;
