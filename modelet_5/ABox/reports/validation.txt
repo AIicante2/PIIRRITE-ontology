@@ -1,0 +1,330 @@
+Validation de l’ABox du modelet 5 (sous-étape 2.9)
+
+== Jeux d’essai des formes de PIIRRITE (shapes/tests) ==================================================
+  conditions-ok.ttl : conforme (0 nœud(s) signalé(s), 0 attendu)
+  conditions-ko.ttl : 16/16 cas fautifs repérés, 0 manqué(s), 0 fausse(s) alerte(s)
+
+== Chargement ==========================================================================================
+  ABox.ttl : 468290 triplets (15 s)
+  triplets avec un nœud blanc : 0
+
+== Formes générées =====================================================================================
+Formes de valeurs générées : 156 propriétés ({'decimal': 14, 'enum': 71, 'text': 39, 'boolean': 22, 'integer': 10}) -> shapes\values.ttl
+
+== SHACL sur l’ABox (piirrite.ttl + abox.ttl + values.ttl) =============================================
+  conforme : oui (118 s)
+     397  sh:Warning  sha:Entity                   saref:hasFeatureKind         Entité sans type d'entité (saref:FeatureKind).
+            ex. env:b2200bdd
+            ex. env:f19ed53e
+            ex. env:094f289f
+      16  sh:Warning  shv:Information              saref:hasValue               Valeur hors de l’énumération de Information
+            ex. env:01906419/value/Information  valeur Badge pour -1
+            ex. env:554bb98b/value/Information  valeur exit only
+            ex. env:0f1094c1/value/Information  valeur exit only
+       4  sh:Warning  shv:Maxheight                saref:hasValue               Valeur de Maxheight non conforme à sa fiche, gardée en chaîne
+            ex. env:7c2064ef/value/Maxheight  valeur default
+            ex. env:066278f4/value/Maxheight  valeur default
+            ex. env:47829e50/value/Maxheight  valeur default
+       4  sh:Warning  shv:Indoor                   saref:hasValue               Valeur hors de l’énumération de Indoor
+            ex. env:4f4acd4d/value/Indoor  valeur no
+            ex. env:aae33742/value/Indoor  valeur no
+            ex. env:c3bf68a5/value/Indoor  valeur no
+       2  sh:Warning  shv:ToiletsPresence          saref:hasValue               Valeur de ToiletsPresence non conforme à sa fiche, gardée en chaîne
+            ex. env:9a71e17b/value/ToiletsPresence  valeur menstrual_products
+            ex. env:5fb1ba76/value/ToiletsPresence  valeur menstrual_products
+       1  sh:Warning  shv:Vending                  saref:hasValue               Valeur hors de l’énumération de Vending
+            ex. env:966584fe/value/Vending  valeur drinks, snacks, sandwiches
+       1  sh:Warning  shv:Fee                      saref:hasValue               Valeur hors de l’énumération de Fee
+            ex. env:61d0e114/value/Fee  valeur 24/7
+  total : {'sh:Warning': 425}
+
+== Questions de compétence (queries/*.rq) ==============================================================
+
+CQ_stairs — Question de test : combien d'arêtes du graphe de navigation sont des escaliers ou des ascenseurs, et sous quelle
+   [ABox] 3 ligne(s) (0.03 s)
+      property=pcv:Highway | value=elevator | derived=true | edges=76
+      property=pcv:Highway | value=steps | derived=false | edges=75
+      property=pcv:Indoor | value=stairs | derived=true | edges=170
+
+CQ_toilets — Question de test (feuille de route, 2.9) : quelles toilettes accessibles en fauteuil roulant y a-t-il au
+   [ABox] 14 ligne(s) (0.06 s)
+      buildingLabel=Lippmann | accessibleToilets=5
+      buildingLabel=Bibliothèque universitaire Sciences Lyon 1 | accessibleToilets=3
+      buildingLabel=Braconnier | accessibleToilets=3
+      buildingLabel=Grignard | accessibleToilets=2
+      buildingLabel=Gymnase Colette Besson | accessibleToilets=2
+
+VCQ_01 — VCQ_1. Quels points d'intérêt se trouvent à moins de 100 m d'une position donnée ?
+   [ABox] 454 ligne(s) (0.24 s)
+      poi=env:4a20421b | label=Cédez-le-passage | distance=4.912504148820153
+      poi=env:6b525904 | label=Cédez-le-passage | distance=6.176497676760026
+      poi=env:036883e3 | label=Lampadaire | distance=11.215784617008314
+      poi=env:cfc41058 | label=Poubelle | distance=11.432478351080512
+      poi=env:fe1522c1 | label=Arbre | distance=12.137911237297542
+
+VCQ_02 — VCQ_2. Quels chemins navigables passent par un point d'intérêt donné ?
+   [ABox] 1 ligne(s) (0.00 s)
+      poiLabel=Distributeur automatique | path=env:4a00c51e | pathLabel=La Doua - Gaston Berger | wkt=LINESTRING(4.8719147 45.781527,4.8722854 45.7814432)
+
+VCQ_03 — VCQ_3. Quelles zones d'intérêt sont accessibles en fauteuil roulant ?
+   [ABox] 359 ligne(s) (0.03 s)
+      aoi=env:d73d1269 | label=AELBO | wheelchair=yes
+      aoi=env:be029cbf | label=AML (Association des inforMaticiens Lyonnais) | wheelchair=yes
+      aoi=env:108a2a2c | label=Ada Lovelace | wheelchair=yes
+      aoi=env:e55a6e10 | label=Amphi Astrée 13 | wheelchair=yes
+      aoi=env:3ff31389 | label=Amphi Thémis 10 | wheelchair=yes
+
+VCQ_04 — VCQ_4. Où est le distributeur automatique le plus proche d'un parc à vélos d'au moins 20 places ?
+   [ABox] 1 ligne(s) (0.02 s)
+      vendingMachine=env:43dc32e7 | vmLabel=Distributeur automatique | bicycleParking=env:11196cff | capacity=24 | distance=7.267496553903159
+
+VCQ_05 — VCQ_5. A-t-il plu sur le campus pendant les deux derniers jours ?
+   [ABox] réponse : oui (0.00 s)
+
+VCQ_06 — VCQ_6. Quels chemins navigables traversent la zone au pollen le plus intense le 1er mai 2026 ?
+   [ABox] 0 ligne(s) (0.00 s)
+
+VCQ_06b — VCQ_6b. Contre-épreuve de VCQ_6 par le calcul géométrique : combien d'arêtes ont une géométrie qui intersecte
+   [ABox] 12 ligne(s) (1.42 s)
+      zone=env:1afb034e | computed=313 | materialised=313
+      zone=env:359d0a89 | computed=71 | materialised=71
+      zone=env:4a4bb597 | computed=111 | materialised=111
+      zone=env:518b4e30 | computed=527 | materialised=527
+      zone=env:556ba5ec | computed=761 | materialised=761
+
+VCQ_07 — VCQ_7. Quelles propriétés servent à décrire les exigences d'un profil ?
+   [ABox] 0 ligne(s) (0.00 s)
+   [jeu d’essai conditions-ok] 4 ligne(s) (0.00 s)
+      profile=<http://example.org/piirrite-test/profile> | property=pcv:Amenity
+      profile=<http://example.org/piirrite-test/profile> | property=pcv:Highway
+      profile=<http://example.org/piirrite-test/profile> | property=pcv:Indoor
+      profile=<http://example.org/piirrite-test/profile> | property=pcv:Smoothness
+
+VCQ_08 — VCQ_8. Quelle est la flexibilité moyenne de toutes les exigences de tous les profils ?
+   [ABox] 1 ligne(s) (0.00 s)
+      requirements=0 | averageFlexibility=0
+   [jeu d’essai conditions-ok] 1 ligne(s) (0.00 s)
+      requirements=1 | averageFlexibility=0
+
+VCQ_09 — VCQ_9. Quelles exigences d'un profil utilisent au moins un facteur de distance ?
+   [ABox] 0 ligne(s) (0.00 s)
+   [jeu d’essai conditions-ok] 1 ligne(s) (0.00 s)
+      profile=<http://example.org/piirrite-test/profile> | requirement=<http://example.org/piirrite-test/two-conditions>
+
+VCQ_10 — VCQ_10. Quelle est la plus grande condition composée ?
+   [ABox] 1 ligne(s) (0.00 s)
+      maxNestedConditions=—
+   [jeu d’essai conditions-ok] 1 ligne(s) (0.00 s)
+      maxNestedConditions=3
+
+== Questions de compétence étendues (queries/xcq/XCQ_*.rq) =============================================
+
+RÉUSSI     XCQ_A1. Quelles entités ont une géométrie d'un autre type que celui de leur classe ?
+           0 ligne(s) (0.06 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_A2. Quelles inclusions geo:sfContains sont démenties par la géométrie (contenu à plus de 1 m du contenant) ?
+           0 ligne(s) (0.61 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_A3. Combien d'entités y a-t-il à chaque étage d'un bâtiment donné (Lippmann) ?
+           5 ligne(s) (0.00 s) ; attendu : lignes >= 2
+              level=-1 | entities=19
+              level=-0.5 | entities=19
+              level=0 | entities=80
+
+INFORMATIF XCQ_A4. Quels bâtiments n'ont aucune entrée sur leur contour (à 1 m près) ?
+           301 ligne(s) (3.45 s) ; attendu : informatif
+              building=env:579318d7 | name=Abri | nearestEntrance=10.35889150441384
+              building=env:d7983863 | name=Abri de jardin | nearestEntrance=26.083766855794632
+              building=env:7b6984cb | name=Abri de jardin | nearestEntrance=5.1292783917415194
+
+RÉUSSI     XCQ_A5. Quelles zones partagent une même source (multipolygones découpés) ?
+           15 ligne(s) (0.01 s) ; attendu : lignes = 15
+              source=<https://www.openstreetmap.org/relation/9221381> | areas=38
+              source=<https://www.openstreetmap.org/relation/7671401> | areas=30
+              source=<https://www.openstreetmap.org/relation/7671399> | areas=26
+
+RÉUSSI     XCQ_A6. Un IRI d'entité révèle-t-il sa source ?
+           ASK faux (0.01 s) ; attendu : ask = faux
+
+RÉUSSI     XCQ_B1. Quelles arêtes, hors liaisons verticales, ont une longueur nulle ?
+           0 ligne(s) (0.11 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_B2. La relation geo:sfTouches entre arêtes est-elle symétrique ?
+           0 ligne(s) (0.07 s) ; attendu : lignes = 0
+
+INFORMATIF XCQ_B3. Quelles arêtes n'ont aucune voisine ?
+           37 ligne(s) (0.04 s) ; attendu : informatif
+              edge=env:aab8e588 | name=Potelet
+              edge=env:ca0252e7 | name=Couloir, niveau 0
+              edge=env:afefef41 | name=Potelet
+
+RÉUSSI     XCQ_B4. Combien d'arêtes sont atteignables depuis une arête donnée ?
+           1 ligne(s) (0.03 s) ; attendu : ?reachable >= 7500
+              reachable=7594 | total=7818
+
+RÉUSSI     XCQ_B5. Quelles arêtes changent d'étage sans être un escalier ni un ascenseur ?
+           0 ligne(s) (0.16 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_B6. Quelles liaisons sont déduites, de quel type, et dérivées de quoi ?
+           15 ligne(s) (0.03 s) ; attendu : lignes >= 3 ; ?missingOrigins = 0
+              kind=pcv:Entrance | originClass=piirrite:PointOfInterest | links=230 | missingOrigins=0
+              kind=pcv:Stairs | originClass=piirrite:AreaOfInterest | links=170 | missingOrigins=0
+              kind=pcv:MainEntrance | originClass=piirrite:PointOfInterest | links=120 | missingOrigins=0
+
+INFORMATIF XCQ_B7. Quels points de passage possibles (toilettes, distributeurs, poubelles, bancs) ne sont longés par aucune arête ?
+           4 ligne(s) (0.00 s) ; attendu : informatif
+              kind=pcv:Bench | points=202 | notPassedBy=57
+              kind=pcv:Toilets | points=13 | notPassedBy=2
+              kind=pcv:VendingMachine | points=20 | notPassedBy=3
+
+INFORMATIF XCQ_B8. Quelles zones de toilettes ne sont ni traversées par une arête ni ne contiennent d'arête ?
+           1 ligne(s) (0.51 s) ; attendu : informatif
+              toiletAreas=218 | unreachable=189
+
+RÉUSSI     XCQ_C1. Quelle est la distribution des valeurs de Highway sur les arêtes ?
+           11 ligne(s) (0.04 s) ; attendu : lignes >= 5
+              value=corridor | edges=4821
+              value=footway | edges=1661
+              value=service | edges=194
+
+RÉUSSI     XCQ_C2. Quelles valeurs sortent de l'énumération de leur propriété ?
+           6 ligne(s) (0.11 s) ; attendu : lignes <= 6
+              property=pcv:Fee | value=24/7 | values=1
+              property=pcv:Indoor | value=no | values=4
+              property=pcv:Information | value=Badge pour -1 | values=6
+
+INFORMATIF XCQ_C3. Quelles propriétés observées n'ont pas de fiche ?
+           314 ligne(s) (0.00 s) ; attendu : informatif
+              property=pcv:Source | values=843
+              property=pcv:LibraryBayModel | values=416
+              property=pcv:SourceMaxspeed | values=202
+
+RÉUSSI     XCQ_C4. Quelles valeurs numériques n'ont pas l'unité de leur propriété ?
+           0 ligne(s) (0.13 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_C5. Quels concepts du vocabulaire n'ont pas de libellé en français et en anglais ?
+           0 ligne(s) (0.01 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_C6. Une valeur se rapporte-t-elle à zéro ou deux propriétés, ou a-t-elle deux fenêtres de validité ?
+           ASK faux (0.22 s) ; attendu : ask = faux
+
+RÉUSSI     XCQ_D1. Quelles valeurs d'une entité sont valides à un instant donné (valeurs sans fenêtre comprises) ?
+           2 ligne(s) (0.00 s) ; attendu : lignes = 2
+              property=pcv:PollenType | value=chêne
+              property=pcv:PollenIntensity | value=0.42
+
+RÉUSSI     XCQ_D2. Des fenêtres de validité se chevauchent-elles pour une même entité et une même propriété ?
+           0 ligne(s) (1.39 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_D3. Quelles valeurs s'appliquent à une arête donnée à un instant donné, les siennes et celles des zones de contexte qu'elle traverse ?
+           27 ligne(s) (0.29 s) ; attendu : lignes >= 9
+              holder=env:4a00c51e | property=pcv:BenchPresence | value=true
+              holder=env:4a00c51e | property=pcv:Bin | value=yes
+              holder=env:4a00c51e | property=pcv:Covered | value=yes
+
+RÉUSSI     XCQ_D4. Quelle période couvre la série météo, et a-t-elle des trous ?
+           1 ligne(s) (1.11 s) ; attendu : ?gaps = 0 ; ?values = 96
+              values=96 | first=2026-06-04T17:19:40+02:00 | last=2026-06-08T17:19:40+02:00 | gaps=0
+
+RÉUSSI     XCQ_D5. Quelles arêtes traversent une zone de pollen d'intensité supérieure à 0,5 le 20 avril 2026 ?
+           2 ligne(s) (0.00 s) ; attendu : lignes = 2
+              zone=env:5f36fe2e | intensity=0.63 | edges=348
+              zone=env:518b4e30 | intensity=0.55 | edges=527
+
+RÉUSSI     XCQ_E1. Quelles conditions atomiques, et sur quelles propriétés, composent l'arbre d'une exigence ?
+           2 ligne(s) (0.00 s) ; attendu : lignes = 2
+              leaf=<http://example.org/piirrite-test/rule/highway-steps> | property=pcv:Highway | operator=piirrite:EQUALS | required=steps
+              leaf=<http://example.org/piirrite-test/rule/indoor-stairs> | property=pcv:Indoor | operator=piirrite:EQUALS | required=stairs
+
+RÉUSSI     XCQ_E2. Quelles Conditions partagées servent à au moins deux exigences ?
+           6 ligne(s) (0.00 s) ; attendu : lignes = 6
+              condition=<http://example.org/piirrite-test/rule/highway-steps> | requirements=2 | profiles=2
+              condition=<http://example.org/piirrite-test/rule/indoor-stairs> | requirements=2 | profiles=2
+              condition=<http://example.org/piirrite-test/rule/lit> | requirements=2 | profiles=2
+
+RÉUSSI     XCQ_E3. Quelles Conditions partagées ne servent à aucune exigence ?
+           1 ligne(s) (0.00 s) ; attendu : lignes = 1
+              condition=<http://example.org/piirrite-test/rule/gravel>
+
+RÉUSSI     XCQ_E4. Quelles exigences sont obligatoires (importance INF) ?
+           2 ligne(s) (0.00 s) ; attendu : lignes = 2
+              profile=<http://example.org/piirrite-test/profile/b> | requirement=<http://example.org/piirrite-test/profile/b/requirement/3>
+              profile=<http://example.org/piirrite-test/profile/a> | requirement=<http://example.org/piirrite-test/profile/a/requirement/1>
+
+RÉUSSI     XCQ_E5. Quelles propriétés visées par une condition ne sont jamais observées dans l'environnement ?
+           0 ligne(s) (0.00 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_E6. Quelles conditions sont incompatibles avec la propriété visée ?
+           0 ligne(s) (0.01 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_E7. Quelles conditions composées ont un nombre d'opérandes contraire à leur opérateur ?
+           0 ligne(s) (0.00 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_E8. Quels profils partagent au moins une Condition avec un profil donné ?
+           1 ligne(s) (0.00 s) ; attendu : lignes = 1
+              other=<http://example.org/piirrite-test/profile/b> | sharedConditions=5
+
+RÉUSSI     XCQ_F1. Quelles arêtes satisfont une condition atomique donnée ?
+           1 ligne(s) (0.06 s) ; attendu : ?edges = 75
+              edges=75
+
+RÉUSSI     XCQ_F2. Quelles arêtes satisfont un arbre complet, NOT(OR(voie en escalier, escalier intérieur)) ?
+           1 ligne(s) (0.04 s) ; attendu : ?satisfying = 7573
+              satisfying=7573
+
+RÉUSSI     XCQ_F3. Pour un profil, quelles arêtes enfreignent une exigence obligatoire ?
+           1 ligne(s) (0.04 s) ; attendu : ?forbidden = 245
+              requirement=<http://example.org/piirrite-test/profile/a/requirement/1> | forbidden=245
+
+RÉUSSI     XCQ_F4. Une condition sur une zone de contexte s'applique-t-elle aux arêtes qui la traversent ?
+           2 ligne(s) (0.01 s) ; attendu : lignes = 2
+              zone=env:5f36fe2e | observed=0.63 | edges=348
+              zone=env:518b4e30 | observed=0.55 | edges=527
+
+RÉUSSI     XCQ_F5. Avec un facteur de distance, quels bancs sont à moins de 50 m d'une arête donnée ?
+           4 ligne(s) (0.01 s) ; attendu : lignes >= 1
+              bench=env:da6f73c9 | distance=10.860345605333862
+              bench=env:e9389cc6 | distance=11.263623439891981
+              bench=env:6e66e771 | distance=14.030512569578068
+
+RÉUSSI     XCQ_G1. Sous quelle licence chaque entité est-elle publiée ?
+           1 ligne(s) (0.02 s) ; attendu : lignes = 1 ; ?licence = <https://opendatacommons.org/licenses/odbl/1-0/>
+              graph=<http://piirrite.univ-lyon1.fr/graph/environment> | licence=<https://opendatacommons.org/licenses/odbl/1-0/> | entities=15399
+
+RÉUSSI     XCQ_G2. Quels jeux de données ne sont pas entièrement décrits (titres FR et EN, description, licence) ?
+           0 ligne(s) (0.00 s) ; attendu : lignes = 0
+
+RÉUSSI     XCQ_G3. Quelle est la date de la dernière modification de chaque jeu de données, et de sa génération ?
+           5 ligne(s) (0.00 s) ; attendu : lignes >= 4
+              dataset=<http://piirrite.univ-lyon1.fr/data/dataset/context-links> | modified=— | generated=2026-11-13T10:33:24+01:00
+              dataset=<http://piirrite.univ-lyon1.fr/data/dataset/meteo> | modified=— | generated=2026-11-12T22:58:10+01:00
+              dataset=<http://piirrite.univ-lyon1.fr/data/dataset/osm> | modified=2025-07-12T11:34:22Z | generated=2026-11-13T10:32:37+01:00
+
+RÉUSSI     XCQ_G4. Quelles entités ont plusieurs sources ?
+           0 ligne(s) (0.02 s) ; attendu : lignes = 0
+
+  bilan : {'réussi': 37, 'informatif': 5}
+
+== Indicateurs, comparés à l’audit du 2026-11-10 (opaline-abox-audit.md) ===============================
+  Indicateur                                   Audit (avant)                      Maintenant
+  Entités de l’environnement                   —                                  7581
+  Nœuds blancs (D4)                            nombreux (valeurs, géométries)     0
+  Entités nommées (B5)                         0 nom gardé sur 1 216              1104 entités avec un Name
+  Libellés : nom propre, ou FR et EN (B6)      0 rdfs:label                       7581/7581 entités
+  Provenance (C8)                              aucune                             7581/7581 entités
+  Valeurs de propriété                         20 635                             58541
+  Valeurs vides (B5)                           4 138                              0
+  Littéraux du type de leur fiche (B9, C5)     792/20 635 typés                   53179/53202
+  Valeurs d’énumération admises (B3, C6)       0/20 635 reliées à un concept      35759/35781 dans l’énumération
+  Étages (C2)                                  chaînes « 0;1;2 »                  9566 valeurs Level décimales
+  Multipolygones OSM (B7)                      33 perdus (44 relations)           0 géométries MultiPolygon
+  Graphe de navigation (C1, B14)               aucun                              7818 arêtes, 28466 geo:sfTouches
+  passesBy (B8)                                11 790, sans filtre d’étage        11091, même étage, 5 m
+  Instants horodatés (B11)                     xsd:dateTime sans fuseau           97/97 xsd:dateTimeStamp
+  Zones de contexte (C7)                       96 zones météo + 12 pollen         1 météo + 12 pollen
+
+== Bilan ===============================================================================================
+  jeux d’essai des formes : réussis
+  ABox : conforme {'sh:Warning': 425}
+  XCQ : {'réussi': 37, 'informatif': 5}
+  durée totale : 149 s

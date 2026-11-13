@@ -1,0 +1,40 @@
+# XCQ_D4. Quelle période couvre la série météo, et a-t-elle des trous ?
+# Which period does the weather series cover, and does it have gaps?
+# Vérifie : Une série horaire continue : chaque fin de fenêtre est le début de la suivante (sauf la dernière).
+# attendu : ?gaps = 0
+# attendu : ?values = 96
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT (COUNT(?pv) AS ?values) (MIN(?begin) AS ?first) (MAX(?end) AS ?last) (SUM(?gap) AS ?gaps)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    { SELECT (MAX(?e) AS ?lastEnd) WHERE {
+        ?v saref:isValueOfProperty pcv:Temperature ;
+           piirrite:hasTemporalValidity/time:hasEnd/time:inXSDDateTimeStamp ?e .
+    } }
+    ?pv saref:isValueOfProperty pcv:Temperature ;
+        piirrite:hasTemporalValidity ?interval .
+    ?interval time:hasBeginning/time:inXSDDateTimeStamp ?begin ;
+              time:hasEnd/time:inXSDDateTimeStamp ?end .
+    BIND (IF(?end = ?lastEnd || EXISTS {
+        ?next saref:isValueOfProperty pcv:Temperature ;
+              piirrite:hasTemporalValidity/time:hasBeginning/time:inXSDDateTimeStamp ?end .
+    }, 0, 1) AS ?gap)
+}

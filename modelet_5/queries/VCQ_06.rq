@@ -1,0 +1,39 @@
+# VCQ_6. Quels chemins navigables traversent la zone au pollen le plus intense le 1er mai 2026 ?
+# Which navigable paths pass through the area with the highest pollen levels on May 1st, 2026?
+# (correction de l'ancienne requête : une zone compte si le 1er mai est DANS sa fenêtre de validité, et pas seulement
+# si une de ses bornes tombe ce jour-là ; la traversée utilise les liens geo:sfIntersects calculés à l'assemblage,
+# recoupés avec la fonction geof:sfIntersects par VCQ_06b)
+# Réponse attendue sur les données actuelles : aucune zone. La fin d'une fenêtre est exclue (pollen.csv : début +
+# durée en jours) et la fenêtre du 17 avril (14 jours) s'arrête le 30 avril inclus ; l'ancienne requête ne trouvait
+# une zone que parce qu'une borne tombait le 1er mai.
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?zone ?zoneLabel ?intensity (COUNT(DISTINCT ?path) AS ?paths)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    {
+        SELECT ?zone ?intensity WHERE {
+            ?zone saref:hasFeatureKind pcv:PollenZone ;
+                  saref:hasPropertyValue ?pv .
+            ?pv saref:isValueOfProperty pcv:PollenIntensity ;
+                saref:hasValue ?intensity ;
+                piirrite:hasTemporalValidity ?interval .
+            ?interval time:hasBeginning/time:inXSDDate ?begin ;
+                      time:hasEnd/time:inXSDDate ?end .
+            FILTER (?begin <= "2026-05-01"^^xsd:date && "2026-05-01"^^xsd:date < ?end)
+        }
+        ORDER BY DESC(?intensity)
+        LIMIT 1
+    }
+    ?zone rdfs:label ?zoneLabel .
+    FILTER (lang(?zoneLabel) = "fr")
+    ?path a piirrite:NavigablePath ;
+          geo:sfIntersects ?zone .
+}
+GROUP BY ?zone ?zoneLabel ?intensity

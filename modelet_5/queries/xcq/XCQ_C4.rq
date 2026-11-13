@@ -1,0 +1,35 @@
+# XCQ_C4. Quelles valeurs numériques n'ont pas l'unité de leur propriété ?
+# Which numeric values do not carry the unit of their property?
+# Vérifie : La cohérence des unités QUDT entre une valeur (saref:isMeasuredIn) et sa propriété (qudt:applicableUnit).
+# attendu : lignes = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?property ?unit ?expected (COUNT(?pv) AS ?values)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <http://piirrite.univ-lyon1.fr/vocabulary>
+WHERE {
+    ?pv saref:isValueOfProperty ?property ;
+        saref:hasValue ?value .
+    FILTER (isNumeric(?value))
+    OPTIONAL { ?pv saref:isMeasuredIn ?unit }
+    OPTIONAL { ?property qudt:applicableUnit ?expected }
+    FILTER ((BOUND(?unit) || BOUND(?expected)) && (!BOUND(?unit) || !BOUND(?expected) || ?unit != ?expected))
+}
+GROUP BY ?property ?unit ?expected

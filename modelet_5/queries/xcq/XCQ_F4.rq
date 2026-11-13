@@ -1,0 +1,45 @@
+# XCQ_F4. Une condition sur une zone de contexte s'applique-t-elle aux arêtes qui la traversent ?
+# Does a condition on a context area apply to the edges crossing it?
+# Vérifie : « Peu de pollen » (profil B, obligatoire) le 20 avril 2026 : zones où elle est fausse et arêtes concernées.
+# attendu : lignes = 2
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?zone ?observed (COUNT(DISTINCT ?edge) AS ?edges)
+FROM <http://piirrite.univ-lyon1.fr/graph/rules>
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    rule:low-pollen piirrite:hasTargetProperty ?property ;
+                    piirrite:hasOperator ?operator ;
+                    piirrite:hasRequiredValue/piirrite:hasValue ?required .
+    ?zone saref:hasPropertyValue ?pv .
+    ?pv saref:isValueOfProperty ?property ;
+        saref:hasValue ?observed ;
+        piirrite:hasTemporalValidity ?interval .
+    ?interval time:hasBeginning/time:inXSDDate ?begin ;
+              time:hasEnd/time:inXSDDate ?end .
+    FILTER (?begin <= "2026-04-20"^^xsd:date && "2026-04-20"^^xsd:date < ?end)
+    # la condition est fausse : NOT(valeur exigée OPÉRATEUR valeur observée)
+    FILTER (!((?operator = piirrite:GREATER_THAN && ?required > ?observed)
+              || (?operator = piirrite:LESS_THAN && ?required < ?observed)))
+    ?edge a piirrite:NavigablePath ;
+          geo:sfIntersects ?zone .
+}
+GROUP BY ?zone ?observed
+ORDER BY DESC(?observed)

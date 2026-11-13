@@ -1,0 +1,35 @@
+# XCQ_G2. Quels jeux de données ne sont pas entièrement décrits (titres FR et EN, description, licence) ?
+# Which datasets are not fully described (French and English titles, description, licence)?
+# Vérifie : Les métadonnées DCAT de chaque source et du vocabulaire.
+# attendu : lignes = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?dataset
+FROM <http://piirrite.univ-lyon1.fr/graph/metadata>
+FROM <http://piirrite.univ-lyon1.fr/vocabulary>
+WHERE {
+    ?dataset a dcat:Dataset .
+    # la licence peut être celle de l'ensemble dont le jeu fait partie (dcterms:isPartOf)
+    FILTER (NOT EXISTS { ?dataset dcterms:title ?fr . FILTER (lang(?fr) = "fr") }
+            || NOT EXISTS { ?dataset dcterms:title ?en . FILTER (lang(?en) = "en") }
+            || NOT EXISTS { ?dataset dcterms:description ?description }
+            || (NOT EXISTS { ?dataset dcterms:license ?licence }
+                && NOT EXISTS { ?dataset dcterms:isPartOf ?whole . ?whole dcterms:license ?wholeLicence }))
+}

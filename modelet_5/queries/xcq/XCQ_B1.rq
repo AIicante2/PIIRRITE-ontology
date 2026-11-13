@@ -1,0 +1,38 @@
+# XCQ_B1. Quelles arêtes, hors liaisons verticales, ont une longueur nulle ?
+# Which edges, vertical links aside, have a zero length?
+# Vérifie : Le poids du plus court chemin (D1) est la longueur, calculée depuis la géométrie (elle n'est pas stockée). Une liaison verticale (ascenseur, cage d'escalier) a une longueur plane nulle : son poids devra venir d'ailleurs. Six liaisons d'entrée mesurent 8 mm (entrée posée sur le chemin) : positives, donc admises.
+# attendu : lignes = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?edge ?length
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?edge a piirrite:NavigablePath ;
+          geo:hasGeometry/geo:asWKT ?wkt .
+    BIND (geof:length(?wkt, uom:metre) AS ?length)
+    FILTER (?length <= 0)
+    # MINUS plutôt que FILTER NOT EXISTS : sur toutes les arêtes, pyoxigraph s'enlise dans ce dernier
+    MINUS {
+        ?edge saref:hasPropertyValue ?v .
+        ?v saref:isValueOfProperty ?p ;
+           saref:hasValue ?x .
+        VALUES (?p ?x) { (pcv:Highway "elevator") (pcv:Indoor "stairs") }
+    }
+}

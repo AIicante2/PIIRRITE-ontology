@@ -1,0 +1,41 @@
+# XCQ_A4. Quels bâtiments n'ont aucune entrée sur leur contour (à 1 m près) ?
+# Which buildings have no entrance on their outline (within 1 m)?
+# Vérifie : L'accès aux bâtiments : un bâtiment sans entrée cartographiée ne peut être ni départ ni arrivée d'un trajet.
+# attendu : informatif
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?building (SAMPLE(?label) AS ?name) (MIN(?distance) AS ?nearestEntrance)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    # jointure explicite bâtiments × entrées puis minimum : pyoxigraph s'enlise sur le NOT EXISTS équivalent
+    { SELECT ?point WHERE {
+        ?entrance a piirrite:PointOfInterest ;
+                  saref:hasPropertyValue/saref:isValueOfProperty pcv:EntranceType ;
+                  geo:hasGeometry/geo:asWKT ?point .
+    } }
+    ?building a piirrite:AreaOfInterest ;
+              saref:hasPropertyValue/saref:isValueOfProperty pcv:BuildingType ;
+              geo:hasGeometry/geo:asWKT ?outline .
+    BIND (geof:distance(?point, ?outline, uom:metre) AS ?distance)
+    OPTIONAL { ?building rdfs:label ?label . FILTER (lang(?label) IN ("fr", "")) }
+}
+GROUP BY ?building
+HAVING (MIN(?distance) > 1)
+ORDER BY ?name

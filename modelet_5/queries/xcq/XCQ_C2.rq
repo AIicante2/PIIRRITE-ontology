@@ -1,0 +1,41 @@
+# XCQ_C2. Quelles valeurs sortent de l'énumération de leur propriété ?
+# Which values fall outside the enumeration of their property?
+# Vérifie : Les valeurs OSM hors liste, gardées et signalées en avertissement par SHACL : écart accepté en 2.9 (6 couples, 22 valeurs) ; la règle surveille qu'il ne grandisse pas.
+# attendu : lignes <= 6
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?property ?value (COUNT(?pv) AS ?values)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <http://piirrite.univ-lyon1.fr/vocabulary>
+WHERE {
+    { SELECT DISTINCT ?property WHERE { ?property piirrite:hasAllowedValue ?any } }
+    ?pv saref:isValueOfProperty ?property ;
+        saref:hasValue ?value .
+    FILTER (datatype(?value) = xsd:string)
+    BIND (STR(?value) AS ?text)
+    # notation d'un concept : « clé=valeur » (highway=footway) ou la valeur seule (good) ; MINUS : voir XCQ_B1
+    MINUS {
+        ?property piirrite:hasAllowedValue ?concept .
+        ?concept skos:notation ?notation .
+        BIND (IF(CONTAINS(STR(?notation), "="), STRAFTER(STR(?notation), "="), STR(?notation)) AS ?text)
+    }
+}
+GROUP BY ?property ?value
+ORDER BY ?property ?value

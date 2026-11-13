@@ -1,0 +1,28 @@
+# VCQ_4. Où est le distributeur automatique le plus proche d'un parc à vélos d'au moins 20 places ?
+# Where is the nearest vending machine to a bicycle parking with a capacity of at least 20?
+# (la capacité est désormais un xsd:integer : plus de conversion dans la requête)
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?vendingMachine ?vmLabel ?bicycleParking ?capacity ?distance
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?vendingMachine a piirrite:PointOfInterest ;
+        saref:hasFeatureKind pcv:VendingMachine ;
+        rdfs:label ?vmLabel ;
+        geo:hasGeometry/geo:asWKT ?vmWKT .
+    ?bicycleParking saref:hasFeatureKind pcv:BicycleParking ;
+        geo:hasGeometry/geo:asWKT ?bpWKT ;
+        saref:hasPropertyValue ?pvCapacity .
+    ?pvCapacity saref:isValueOfProperty pcv:Capacity ;
+                saref:hasValue ?capacity .
+    FILTER (?capacity >= 20 && lang(?vmLabel) IN ("fr", ""))
+    BIND (geof:distance(?vmWKT, ?bpWKT, uom:metre) AS ?distance)
+}
+ORDER BY ?distance
+LIMIT 1

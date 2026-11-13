@@ -1,0 +1,39 @@
+# XCQ_D5. Quelles arêtes traversent une zone de pollen d'intensité supérieure à 0,5 le 20 avril 2026 ?
+# Which edges cross a pollen area with an intensity above 0.5 on 20 April 2026?
+# Vérifie : VCQ_06 généralisée à un seuil : fenêtres valides ce jour-là (fin exclue) et liens arête → zone de 2.7.
+# attendu : lignes = 2
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?zone ?intensity (COUNT(DISTINCT ?edge) AS ?edges)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?zone saref:hasFeatureKind pcv:PollenZone ;
+          saref:hasPropertyValue ?pv .
+    ?pv saref:isValueOfProperty pcv:PollenIntensity ;
+        saref:hasValue ?intensity ;
+        piirrite:hasTemporalValidity ?interval .
+    ?interval time:hasBeginning/time:inXSDDate ?begin ;
+              time:hasEnd/time:inXSDDate ?end .
+    FILTER (?begin <= "2026-04-20"^^xsd:date && "2026-04-20"^^xsd:date < ?end && ?intensity > 0.5)
+    ?edge a piirrite:NavigablePath ;
+          geo:sfIntersects ?zone .
+}
+GROUP BY ?zone ?intensity
+ORDER BY DESC(?intensity)

@@ -1,0 +1,22 @@
+# VCQ_3. Quelles zones d'intérêt sont accessibles en fauteuil roulant ?
+# Which areas of interest are wheelchair-accessible?
+# (la valeur est la notation OSM de l'énumération Wheelchair : « yes » ou « designated »)
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?aoi ?label ?wheelchair
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    # des valeurs de Wheelchair vers les zones ; le type est vérifié par FILTER EXISTS, car rdflib partirait sinon de
+    # toutes les zones du campus (200 s au lieu de 2 s ; sans effet sur Fuseki)
+    ?pv saref:isValueOfProperty pcv:Wheelchair ;
+        saref:hasValue ?wheelchair .
+    FILTER (?wheelchair IN ("yes", "designated"))
+    ?aoi saref:hasPropertyValue ?pv .
+    FILTER EXISTS { ?aoi a piirrite:AreaOfInterest }
+    ?aoi rdfs:label ?label .
+    FILTER (lang(?label) IN ("fr", ""))   # nom propre sans langue, ou libellé FR
+}
+ORDER BY ?label

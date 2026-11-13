@@ -1,0 +1,163 @@
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix rule:     <http://example.org/piirrite-test/rule/> .
+@prefix profile:  <http://example.org/piirrite-test/profile/> .
+
+# Jeu d'essai des XCQ (groupes E et F) : des Conditions partagées et trois profils, chargés dans les graphes nommés
+# réels `graph/rules` et `graph/profiles` du magasin LOCAL de validation.py (jamais dans Fuseki). IRI d'essai en
+# example.org, sans nœud blanc (D4). Il sera remplacé par les vraies Conditions partagées à l'étape 3.
+#
+# Convention de PIIRRITE (commentaire de piirrite:hasOperator) : « valeur exigée OPÉRATEUR valeur observée ».
+# « Intensité pollinique inférieure à 0,5 » s'écrit donc 0.5 GREATER_THAN intensité.
+#
+# Ce que le jeu d'essai doit permettre de vérifier (réponses attendues des XCQ) :
+#   - rule:no-stairs et rule:smooth sont partagées par plusieurs exigences (XCQ_E2, XCQ_E8) ;
+#   - rule:gravel n'est utilisée par aucune exigence (XCQ_E3) ;
+#   - deux exigences sont obligatoires, d'importance INF (XCQ_E4) ;
+#   - chaque condition vise une propriété observée et compatible (XCQ_E5, XCQ_E6) ; arités correctes (XCQ_E7).
+
+<http://piirrite.univ-lyon1.fr/graph/rules> {
+
+    # « escalier » : Highway = steps (escaliers extérieurs) ou Indoor = stairs (liaisons verticales déduites)
+    rule:stairs a piirrite:ComposedCondition ;
+        rdfs:label "escalier"@fr, "stairs"@en ;
+        piirrite:hasOperator piirrite:OR ;
+        piirrite:hasOperand rule:highway-steps, rule:indoor-stairs .
+
+    rule:highway-steps a piirrite:AtomicCondition ;
+        rdfs:label "voie en escalier"@fr, "steps way"@en ;
+        piirrite:hasTargetProperty pcv:Highway ;
+        piirrite:hasOperator piirrite:EQUALS ;
+        piirrite:hasRequiredValue rule:highway-steps\/value .
+    rule:highway-steps\/value a piirrite:RequiredValue ; piirrite:hasValue "steps" .
+
+    rule:indoor-stairs a piirrite:AtomicCondition ;
+        rdfs:label "escalier intérieur"@fr, "indoor stairs"@en ;
+        piirrite:hasTargetProperty pcv:Indoor ;
+        piirrite:hasOperator piirrite:EQUALS ;
+        piirrite:hasRequiredValue rule:indoor-stairs\/value .
+    rule:indoor-stairs\/value a piirrite:RequiredValue ; piirrite:hasValue "stairs" .
+
+    rule:no-stairs a piirrite:ComposedCondition ;
+        rdfs:label "sans escalier"@fr, "no stairs"@en ;
+        piirrite:hasOperator piirrite:NOT ;
+        piirrite:hasOperand rule:stairs .
+
+    rule:smooth a piirrite:AtomicCondition ;
+        rdfs:label "revêtement lisse"@fr, "smooth surface"@en ;
+        piirrite:hasTargetProperty pcv:Smoothness ;
+        piirrite:hasOperator piirrite:IN ;
+        piirrite:hasRequiredValue rule:smooth\/value .
+    rule:smooth\/value a piirrite:RequiredValue ; piirrite:hasValue "excellent", "good" .
+
+    rule:lit a piirrite:AtomicCondition ;
+        rdfs:label "éclairé"@fr, "lit"@en ;
+        piirrite:hasTargetProperty pcv:Lit ;
+        piirrite:hasOperator piirrite:EQUALS ;
+        piirrite:hasRequiredValue rule:lit\/value .
+    rule:lit\/value a piirrite:RequiredValue ; piirrite:hasValue true .
+
+    rule:smooth-and-lit a piirrite:ComposedCondition ;
+        rdfs:label "lisse et éclairé"@fr, "smooth and lit"@en ;
+        piirrite:hasOperator piirrite:AND ;
+        piirrite:hasOperand rule:smooth, rule:lit .
+
+    # 0.5 GREATER_THAN intensité observée, c'est-à-dire « intensité < 0,5 »
+    rule:low-pollen a piirrite:AtomicCondition ;
+        rdfs:label "peu de pollen"@fr, "low pollen"@en ;
+        piirrite:hasTargetProperty pcv:PollenIntensity ;
+        piirrite:hasOperator piirrite:GREATER_THAN ;
+        piirrite:hasRequiredValue rule:low-pollen\/value .
+    rule:low-pollen\/value a piirrite:RequiredValue ; piirrite:hasValue "0.5"^^xsd:decimal .
+
+    # un banc à moins de 50 m : 50 GREATER_THAN distance
+    rule:near-bench a piirrite:AtomicCondition ;
+        rdfs:label "banc à proximité"@fr, "bench nearby"@en ;
+        piirrite:hasTargetProperty pcv:Amenity ;
+        piirrite:hasOperator piirrite:EQUALS ;
+        piirrite:hasRequiredValue rule:near-bench\/value ;
+        piirrite:hasDistanceFactor rule:near-bench\/distance .
+    rule:near-bench\/value a piirrite:RequiredValue ; piirrite:hasValue "bench" .
+    rule:near-bench\/distance a piirrite:DistanceFactor ;
+        piirrite:hasDistanceType "From bird's flight" ;
+        piirrite:hasOperator piirrite:GREATER_THAN ;
+        piirrite:hasRequiredValue rule:near-bench\/distance\/value .
+    rule:near-bench\/distance\/value a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal .
+
+    # Condition orpheline : écrite, mais utilisée par aucune exigence (XCQ_E3)
+    rule:gravel a piirrite:AtomicCondition ;
+        rdfs:label "gravier"@fr, "gravel"@en ;
+        piirrite:hasTargetProperty pcv:Surface ;
+        piirrite:hasOperator piirrite:EQUALS ;
+        piirrite:hasRequiredValue rule:gravel\/value .
+    rule:gravel\/value a piirrite:RequiredValue ; piirrite:hasValue "gravel" .
+}
+
+<http://piirrite.univ-lyon1.fr/graph/profiles> {
+
+    # Profil A : fauteuil roulant. Une Condition racine par exigence (choix de mise en œuvre d'Opaline).
+    profile:a a piirrite:UserProfile ;
+        rdfs:label "Profil d'essai A (fauteuil roulant)"@fr ;
+        piirrite:hasRequirement profile:a\/requirement\/1, profile:a\/requirement\/2, profile:a\/requirement\/3 .
+
+    profile:a\/requirement\/1 a piirrite:Requirement ;
+        piirrite:hasCondition rule:no-stairs ;
+        piirrite:hasImportance profile:a\/requirement\/1\/importance ;
+        piirrite:hasFlexibility profile:a\/requirement\/1\/flexibility .
+    profile:a\/requirement\/1\/importance a piirrite:Importance ; piirrite:hasValue "INF"^^xsd:double .
+    profile:a\/requirement\/1\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.0"^^xsd:double .
+
+    profile:a\/requirement\/2 a piirrite:Requirement ;
+        piirrite:hasCondition rule:smooth ;
+        piirrite:hasImportance profile:a\/requirement\/2\/importance ;
+        piirrite:hasFlexibility profile:a\/requirement\/2\/flexibility .
+    profile:a\/requirement\/2\/importance a piirrite:Importance ; piirrite:hasValue "0.8"^^xsd:double .
+    profile:a\/requirement\/2\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.3"^^xsd:double .
+
+    profile:a\/requirement\/3 a piirrite:Requirement ;
+        piirrite:hasCondition rule:near-bench ;
+        piirrite:hasImportance profile:a\/requirement\/3\/importance ;
+        piirrite:hasFlexibility profile:a\/requirement\/3\/flexibility .
+    profile:a\/requirement\/3\/importance a piirrite:Importance ; piirrite:hasValue "0.4"^^xsd:double .
+    profile:a\/requirement\/3\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.6"^^xsd:double .
+
+    # Profil B : partage « sans escalier » avec A (importance différente) ; allergie au pollen obligatoire
+    profile:b a piirrite:UserProfile ;
+        rdfs:label "Profil d'essai B (poussette, allergie)"@fr ;
+        piirrite:hasRequirement profile:b\/requirement\/1, profile:b\/requirement\/2, profile:b\/requirement\/3 .
+
+    profile:b\/requirement\/1 a piirrite:Requirement ;
+        piirrite:hasCondition rule:no-stairs ;
+        piirrite:hasImportance profile:b\/requirement\/1\/importance ;
+        piirrite:hasFlexibility profile:b\/requirement\/1\/flexibility .
+    profile:b\/requirement\/1\/importance a piirrite:Importance ; piirrite:hasValue "0.9"^^xsd:double .
+    profile:b\/requirement\/1\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.2"^^xsd:double .
+
+    profile:b\/requirement\/2 a piirrite:Requirement ;
+        piirrite:hasCondition rule:smooth-and-lit ;
+        piirrite:hasImportance profile:b\/requirement\/2\/importance ;
+        piirrite:hasFlexibility profile:b\/requirement\/2\/flexibility .
+    profile:b\/requirement\/2\/importance a piirrite:Importance ; piirrite:hasValue "0.5"^^xsd:double .
+    profile:b\/requirement\/2\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.5"^^xsd:double .
+
+    profile:b\/requirement\/3 a piirrite:Requirement ;
+        piirrite:hasCondition rule:low-pollen ;
+        piirrite:hasImportance profile:b\/requirement\/3\/importance ;
+        piirrite:hasFlexibility profile:b\/requirement\/3\/flexibility .
+    profile:b\/requirement\/3\/importance a piirrite:Importance ; piirrite:hasValue "INF"^^xsd:double .
+    profile:b\/requirement\/3\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.0"^^xsd:double .
+
+    # Profil C : une seule exigence, sans Condition commune avec A
+    profile:c a piirrite:UserProfile ;
+        rdfs:label "Profil d'essai C (de nuit)"@fr ;
+        piirrite:hasRequirement profile:c\/requirement\/1 .
+
+    profile:c\/requirement\/1 a piirrite:Requirement ;
+        piirrite:hasCondition rule:lit ;
+        piirrite:hasImportance profile:c\/requirement\/1\/importance ;
+        piirrite:hasFlexibility profile:c\/requirement\/1\/flexibility .
+    profile:c\/requirement\/1\/importance a piirrite:Importance ; piirrite:hasValue "0.3"^^xsd:double .
+    profile:c\/requirement\/1\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.7"^^xsd:double .
+}

@@ -1,0 +1,37 @@
+# Question de test (feuille de route, 2.9) : quelles toilettes accessibles en fauteuil roulant y a-t-il au
+# rez-de-chaussée de chaque bâtiment ?
+# Which wheelchair-accessible toilets are on the ground floor of each building?
+# (bâtiment = zone qui porte une valeur de BuildingType ; inclusion = geo:sfContains, combinée avec l'étage Level)
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?buildingLabel (COUNT(DISTINCT ?toilets) AS ?accessibleToilets)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    # Un groupe { } par valeur de propriété : rdflib évalue chaque groupe à part puis les joint (43 s), au lieu
+    # d'ordonner lui-même un motif unique (il partait des milliers de valeurs de Level, ou de toutes les zones avec
+    # « ?x a piirrite:AreaOfInterest » : plusieurs heures). Sans effet sur Fuseki, qui ordonne lui-même les motifs.
+    { ?amenity saref:hasValue "toilets" ;
+               saref:isValueOfProperty pcv:Amenity .
+      ?toilets saref:hasPropertyValue ?amenity . }
+    { ?toilets saref:hasPropertyValue ?levelValue .
+      ?levelValue saref:isValueOfProperty pcv:Level ;
+                  saref:hasValue ?level . }
+    FILTER (?level = 0)
+    { ?toilets saref:hasPropertyValue ?wheelchairValue .
+      ?wheelchairValue saref:isValueOfProperty pcv:Wheelchair ;
+                       saref:hasValue ?wheelchair . }
+    FILTER (?wheelchair IN ("yes", "designated"))
+    { ?building geo:sfContains ?toilets ;
+                a piirrite:AreaOfInterest ;
+                saref:hasPropertyValue ?buildingType ;
+                rdfs:label ?buildingLabel .
+      ?buildingType saref:isValueOfProperty pcv:BuildingType .
+      FILTER (lang(?buildingLabel) IN ("fr", ""))   # nom propre sans langue, ou libellé FR
+    }
+}
+GROUP BY ?buildingLabel
+ORDER BY DESC(?accessibleToilets) ?buildingLabel

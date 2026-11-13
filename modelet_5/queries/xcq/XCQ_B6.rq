@@ -1,0 +1,35 @@
+# XCQ_B6. Quelles liaisons sont déduites, de quel type, et dérivées de quoi ?
+# Which links are derived, of which kind, and derived from what?
+# Vérifie : Les liaisons ajoutées en 2.6 (entrées, ascenseurs, cages d'escalier) et leur origine, qui doit exister.
+# attendu : lignes >= 3
+# attendu : ?missingOrigins = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?kind ?originClass (COUNT(DISTINCT ?link) AS ?links) (SUM(?missing) AS ?missingOrigins)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?link a piirrite:NavigablePath ;
+          prov:wasDerivedFrom ?origin ;
+          saref:hasFeatureKind ?kind .
+    OPTIONAL { ?origin a ?originClass }
+    BIND (IF(BOUND(?originClass), 0, 1) AS ?missing)
+}
+GROUP BY ?kind ?originClass
+ORDER BY DESC(?links)

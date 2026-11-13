@@ -1,0 +1,34 @@
+# XCQ_G1. Sous quelle licence chaque entité est-elle publiée ?
+# Under which licence is each entity published?
+# Vérifie : La licence est portée par le graphe nommé (graph/environment : ODbL, car il contient des données OSM).
+# attendu : lignes = 1
+# attendu : ?licence = <https://opendatacommons.org/licenses/odbl/1-0/>
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?graph ?licence (COUNT(DISTINCT ?entity) AS ?entities)
+FROM <http://piirrite.univ-lyon1.fr/graph/metadata>
+FROM NAMED <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    VALUES ?class { piirrite:PointOfInterest piirrite:PolylineOfInterest piirrite:NavigablePath
+                     piirrite:AreaOfInterest }
+    GRAPH ?graph { ?entity a ?class }
+    OPTIONAL { ?graph dcterms:license ?licence }
+}
+GROUP BY ?graph ?licence

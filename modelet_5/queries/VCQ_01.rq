@@ -1,0 +1,21 @@
+# VCQ_1. Quels points d'intérêt se trouvent à moins de 100 m d'une position donnée ?
+# What are the points of interest located within a 100-metre radius of a given user position?
+# (position : centre des points d'intérêt du campus ; l'ancienne requête prenait POINT(4.87 45.78), 250 m plus au sud)
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?poi ?label ?distance
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    BIND ("POINT(4.8703 45.7823)"^^geo:wktLiteral AS ?user)
+    ?poi a piirrite:PointOfInterest ;
+         rdfs:label ?label ;
+         geo:hasGeometry/geo:asWKT ?wkt .
+    FILTER (lang(?label) IN ("fr", ""))   # nom propre sans langue, ou libellé FR
+    BIND (geof:distance(?user, ?wkt, uom:metre) AS ?distance)
+    FILTER (?distance <= 100)
+}
+ORDER BY ?distance

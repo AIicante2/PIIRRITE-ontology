@@ -1,0 +1,2256 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix saref: <https://saref.etsi.org/core/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shv: <http://piirrite.univ-lyon1.fr/shapes/values#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shv:Access a sh:NodeShape ;
+    rdfs:label "Valeurs de Access"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "badge" "customers" "delivery" "key" "members" "no" "permissive" "permit" "private" "university" "wheelchair" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Access"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Access> }" ] .
+
+shv:AccessDisabled a sh:NodeShape ;
+    rdfs:label "Valeurs de AccessDisabled"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "no" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de AccessDisabled"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AccessDisabled> }" ] .
+
+shv:AddrCity a sh:NodeShape ;
+    rdfs:label "Valeurs de AddrCity"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AddrCity> }" ] .
+
+shv:AddrHousenumber a sh:NodeShape ;
+    rdfs:label "Valeurs de AddrHousenumber"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AddrHousenumber> }" ] .
+
+shv:AddrPostcode a sh:NodeShape ;
+    rdfs:label "Valeurs de AddrPostcode"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AddrPostcode> }" ] .
+
+shv:AddrStreet a sh:NodeShape ;
+    rdfs:label "Valeurs de AddrStreet"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AddrStreet> }" ] .
+
+shv:AirConditioning a sh:NodeShape ;
+    rdfs:label "Valeurs de AirConditioning"@fr ;
+    sh:message "Valeur de AirConditioning ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de AirConditioning non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AirConditioning> }" ] .
+
+shv:AltName a sh:NodeShape ;
+    rdfs:label "Valeurs de AltName"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AltName> }" ] .
+
+shv:Amenity a sh:NodeShape ;
+    rdfs:label "Valeurs de Amenity"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "bench" "bicycle_parking" "bicycle_rental" "charging_station" "college" "community_centre" "dancing_school" "doctors" "drinking_water" "exhibition_centre" "fast_food" "give_box" "gymnasium" "kindergarten" "library" "loading_dock" "locher_room" "loker_room" "motorcycle_parking" "parking" "parking_entrance" "parking_space" "pub" "public_bookcase" "reception_desk" "recycling" "research_institute" "restaurant" "rostrum" "shelter" "shower" "social_facility" "theatre" "toilets" "university" "vending_machine" "waste_basket" "waste_disposal" ) ;
+            sh:message "Valeur hors de l’énumération de Amenity"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Amenity> }" ] .
+
+shv:ArtworkType a sh:NodeShape ;
+    rdfs:label "Valeurs de ArtworkType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "architecture" "graffiti" "installation" "mural" "sculpture" ) ;
+            sh:message "Valeur hors de l’énumération de ArtworkType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ArtworkType> }" ] .
+
+shv:AtmosphericPressure a sh:NodeShape ;
+    rdfs:label "Valeurs de AtmosphericPressure"@fr ;
+    sh:message "Valeur de AtmosphericPressure ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:HectoPA ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de AtmosphericPressure non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AtmosphericPressure> }" ] .
+
+shv:AutomaticDoor a sh:NodeShape ;
+    rdfs:label "Valeurs de AutomaticDoor"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "no" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de AutomaticDoor"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#AutomaticDoor> }" ] .
+
+shv:Backrest a sh:NodeShape ;
+    rdfs:label "Valeurs de Backrest"@fr ;
+    sh:message "Valeur de Backrest ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Backrest non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Backrest> }" ] .
+
+shv:Barrier a sh:NodeShape ;
+    rdfs:label "Valeurs de Barrier"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "block" "bollard" "chain" "cycle_barrier" "ditch" "fence" "gate" "hedge" "height_restrictor" "kerb" "kissing_gate" "lift_gate" "planter" "swing_gate" "wall" ) ;
+            sh:message "Valeur hors de l’énumération de Barrier"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Barrier> }" ] .
+
+shv:BenchPresence a sh:NodeShape ;
+    rdfs:label "Valeurs de BenchPresence"@fr ;
+    sh:message "Valeur de BenchPresence ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de BenchPresence non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BenchPresence> }" ] .
+
+shv:Bicycle a sh:NodeShape ;
+    rdfs:label "Valeurs de Bicycle"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "designated" "destination" "dismount" "no" "permissive" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Bicycle"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Bicycle> }" ] .
+
+shv:BicycleParkingType a sh:NodeShape ;
+    rdfs:label "Valeurs de BicycleParkingType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "anchor" "anchors" "bollard" "building" "rack" "shed" "stands" "two-tier" "wall_loops" ) ;
+            sh:message "Valeur hors de l’énumération de BicycleParkingType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BicycleParkingType> }" ] .
+
+shv:BicycleRentalType a sh:NodeShape ;
+    rdfs:label "Valeurs de BicycleRentalType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BicycleRentalType> }" ] .
+
+shv:BollardType a sh:NodeShape ;
+    rdfs:label "Valeurs de BollardType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "fixed" "removable" "rising" ) ;
+            sh:message "Valeur hors de l’énumération de BollardType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BollardType> }" ] .
+
+shv:Bridge a sh:NodeShape ;
+    rdfs:label "Valeurs de Bridge"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "boardwalk" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Bridge"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Bridge> }" ] .
+
+shv:BuildingLevels a sh:NodeShape ;
+    rdfs:label "Valeurs de BuildingLevels"@fr ;
+    sh:message "Valeur de BuildingLevels ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de BuildingLevels non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BuildingLevels> }" ] .
+
+shv:BuildingLevelsUnderground a sh:NodeShape ;
+    rdfs:label "Valeurs de BuildingLevelsUnderground"@fr ;
+    sh:message "Valeur de BuildingLevelsUnderground ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de BuildingLevelsUnderground non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BuildingLevelsUnderground> }" ] .
+
+shv:BuildingMinLevel a sh:NodeShape ;
+    rdfs:label "Valeurs de BuildingMinLevel"@fr ;
+    sh:message "Valeur de BuildingMinLevel ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de BuildingMinLevel non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BuildingMinLevel> }" ] .
+
+shv:BuildingType a sh:NodeShape ;
+    rdfs:label "Valeurs de BuildingType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "apartments" "bridge" "civic" "college" "construction" "container" "data_center" "detached" "dormitory" "elevator" "garages" "government" "greenhouse" "industrial" "office" "pavilion" "roof" "service" "shed" "transformer_tower" "university" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de BuildingType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#BuildingType> }" ] .
+
+shv:Capacity a sh:NodeShape ;
+    rdfs:label "Valeurs de Capacity"@fr ;
+    sh:message "Valeur de Capacity ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de Capacity non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Capacity> }" ] .
+
+shv:CapacityDisabled a sh:NodeShape ;
+    rdfs:label "Valeurs de CapacityDisabled"@fr ;
+    sh:message "Valeur de CapacityDisabled ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de CapacityDisabled non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#CapacityDisabled> }" ] .
+
+shv:ChangingTable a sh:NodeShape ;
+    rdfs:label "Valeurs de ChangingTable"@fr ;
+    sh:message "Valeur de ChangingTable ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de ChangingTable non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ChangingTable> }" ] .
+
+shv:CloudCover a sh:NodeShape ;
+    rdfs:label "Valeurs de CloudCover"@fr ;
+    sh:message "Valeur de CloudCover ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ],
+                    [ sh:hasValue unit:PERCENT ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de CloudCover non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#CloudCover> }" ] .
+
+shv:CommunityCentreType a sh:NodeShape ;
+    rdfs:label "Valeurs de CommunityCentreType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#CommunityCentreType> }" ] .
+
+shv:Construction a sh:NodeShape ;
+    rdfs:label "Valeurs de Construction"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Construction> }" ] .
+
+shv:Covered a sh:NodeShape ;
+    rdfs:label "Valeurs de Covered"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "arcade" "no" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Covered"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Covered> }" ] .
+
+shv:CrossingIsland a sh:NodeShape ;
+    rdfs:label "Valeurs de CrossingIsland"@fr ;
+    sh:message "Valeur de CrossingIsland ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de CrossingIsland non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#CrossingIsland> }" ] .
+
+shv:CrossingMarkings a sh:NodeShape ;
+    rdfs:label "Valeurs de CrossingMarkings"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "no" "yes" "zebra" ) ;
+            sh:message "Valeur hors de l’énumération de CrossingMarkings"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#CrossingMarkings> }" ] .
+
+shv:CrossingType a sh:NodeShape ;
+    rdfs:label "Valeurs de CrossingType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "bridge" "informal" "marked" "traffic_signals" "uncontrolled" "unmarked" ) ;
+            sh:message "Valeur hors de l’énumération de CrossingType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#CrossingType> }" ] .
+
+shv:Cuisine a sh:NodeShape ;
+    rdfs:label "Valeurs de Cuisine"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "burger" "coffee_shop" "french" "international" "pasta" "pizza" "regional" "salad" "sandwich" ) ;
+            sh:message "Valeur hors de l’énumération de Cuisine"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Cuisine> }" ] .
+
+shv:CyclewayType a sh:NodeShape ;
+    rdfs:label "Valeurs de CyclewayType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "crossing" "no" ) ;
+            sh:message "Valeur hors de l’énumération de CyclewayType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#CyclewayType> }" ] .
+
+shv:Description a sh:NodeShape ;
+    rdfs:label "Valeurs de Description"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Description> }" ] .
+
+shv:DoorType a sh:NodeShape ;
+    rdfs:label "Valeurs de DoorType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "door" "hinged" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de DoorType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#DoorType> }" ] .
+
+shv:DrinkingWaterPresence a sh:NodeShape ;
+    rdfs:label "Valeurs de DrinkingWaterPresence"@fr ;
+    sh:message "Valeur de DrinkingWaterPresence ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de DrinkingWaterPresence non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#DrinkingWaterPresence> }" ] .
+
+shv:Ele a sh:NodeShape ;
+    rdfs:label "Valeurs de Ele"@fr ;
+    sh:message "Valeur de Ele ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:M ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Ele non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Ele> }" ] .
+
+shv:ElevatorPresence a sh:NodeShape ;
+    rdfs:label "Valeurs de ElevatorPresence"@fr ;
+    sh:message "Valeur de ElevatorPresence ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de ElevatorPresence non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ElevatorPresence> }" ] .
+
+shv:Email a sh:NodeShape ;
+    rdfs:label "Valeurs de Email"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Email> }" ] .
+
+shv:EmergencyType a sh:NodeShape ;
+    rdfs:label "Valeurs de EmergencyType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "assembly_point" "defibrillator" "dry_riser_inlet" "fire_hydrant" "gathering_point" "phone" ) ;
+            sh:message "Valeur hors de l’énumération de EmergencyType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#EmergencyType> }" ] .
+
+shv:EntranceType a sh:NodeShape ;
+    rdfs:label "Valeurs de EntranceType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "emergency" "exit" "garage" "main" "parking" "parking_entrance" "secondary" "service" "staircase" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de EntranceType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#EntranceType> }" ] .
+
+shv:ExitType a sh:NodeShape ;
+    rdfs:label "Valeurs de ExitType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ExitType> }" ] .
+
+shv:FastFoodType a sh:NodeShape ;
+    rdfs:label "Valeurs de FastFoodType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#FastFoodType> }" ] .
+
+shv:Fee a sh:NodeShape ;
+    rdfs:label "Valeurs de Fee"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "no" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Fee"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Fee> }" ] .
+
+shv:Female a sh:NodeShape ;
+    rdfs:label "Valeurs de Female"@fr ;
+    sh:message "Valeur de Female ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Female non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Female> }" ] .
+
+shv:Foot a sh:NodeShape ;
+    rdfs:label "Valeurs de Foot"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "designated" "no" "permissive" "permit" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Foot"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Foot> }" ] .
+
+shv:FootwayType a sh:NodeShape ;
+    rdfs:label "Valeurs de FootwayType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "crossing" "sidewalk" "traffic_island" ) ;
+            sh:message "Valeur hors de l’énumération de FootwayType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#FootwayType> }" ] .
+
+shv:Genus a sh:NodeShape ;
+    rdfs:label "Valeurs de Genus"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Genus> }" ] .
+
+shv:Handrail a sh:NodeShape ;
+    rdfs:label "Valeurs de Handrail"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "both" "no" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Handrail"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Handrail> }" ] .
+
+shv:HealthcareType a sh:NodeShape ;
+    rdfs:label "Valeurs de HealthcareType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "doctor" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de HealthcareType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#HealthcareType> }" ] .
+
+shv:Height a sh:NodeShape ;
+    rdfs:label "Valeurs de Height"@fr ;
+    sh:message "Valeur de Height ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ],
+                    [ sh:hasValue unit:M ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Height non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Height> }" ] .
+
+shv:Highway a sh:NodeShape ;
+    rdfs:label "Valeurs de Highway"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "corridor" "crossing" "cycleway" "elevator" "footway" "give_way" "path" "pedestrian" "residential" "service" "steps" "stop" "street_lamp" "track" "traffic_signals" "unclassified" ) ;
+            sh:message "Valeur hors de l’énumération de Highway"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Highway> }" ] .
+
+shv:Historic a sh:NodeShape ;
+    rdfs:label "Valeurs de Historic"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "memorial" ) ;
+            sh:message "Valeur hors de l’énumération de Historic"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Historic> }" ] .
+
+shv:Humidity a sh:NodeShape ;
+    rdfs:label "Valeurs de Humidity"@fr ;
+    sh:message "Valeur de Humidity ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:PERCENT ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Humidity non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Humidity> }" ] .
+
+shv:Incline a sh:NodeShape ;
+    rdfs:label "Valeurs de Incline"@fr ;
+    sh:message "Valeur de Incline ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:hasValue unit:PERCENT ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Incline> }" ] .
+
+shv:Indoor a sh:NodeShape ;
+    rdfs:label "Valeurs de Indoor"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "corridor" "door" "level" "room" "stairs" "wall" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Indoor"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Indoor> }" ] .
+
+shv:Information a sh:NodeShape ;
+    rdfs:label "Valeurs de Information"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "board" "guidepost" "map" ) ;
+            sh:message "Valeur hors de l’énumération de Information"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Information> }" ] .
+
+shv:InternetAccess a sh:NodeShape ;
+    rdfs:label "Valeurs de InternetAccess"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "wlan" ) ;
+            sh:message "Valeur hors de l’énumération de InternetAccess"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#InternetAccess> }" ] .
+
+shv:KerbHeight a sh:NodeShape ;
+    rdfs:label "Valeurs de KerbHeight"@fr ;
+    sh:message "Valeur de KerbHeight ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:M ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de KerbHeight non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#KerbHeight> }" ] .
+
+shv:KerbType a sh:NodeShape ;
+    rdfs:label "Valeurs de KerbType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "flush" "lowered" "raised" ) ;
+            sh:message "Valeur hors de l’énumération de KerbType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#KerbType> }" ] .
+
+shv:Landuse a sh:NodeShape ;
+    rdfs:label "Valeurs de Landuse"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "commercial" "construction" "flowerbed" "grass" "landfill" "railway" "residential" ) ;
+            sh:message "Valeur hors de l’énumération de Landuse"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Landuse> }" ] .
+
+shv:Lanes a sh:NodeShape ;
+    rdfs:label "Valeurs de Lanes"@fr ;
+    sh:message "Valeur de Lanes ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de Lanes non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Lanes> }" ] .
+
+shv:Layer a sh:NodeShape ;
+    rdfs:label "Valeurs de Layer"@fr ;
+    sh:message "Valeur de Layer ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de Layer non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Layer> }" ] .
+
+shv:LeafCycle a sh:NodeShape ;
+    rdfs:label "Valeurs de LeafCycle"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "deciduous" "evergreen" ) ;
+            sh:message "Valeur hors de l’énumération de LeafCycle"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#LeafCycle> }" ] .
+
+shv:LeafType a sh:NodeShape ;
+    rdfs:label "Valeurs de LeafType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "broadleaved" "needleleaved" ) ;
+            sh:message "Valeur hors de l’énumération de LeafType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#LeafType> }" ] .
+
+shv:Leisure a sh:NodeShape ;
+    rdfs:label "Valeurs de Leisure"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "bleachers" "common" "fitness_centre" "garden" "hackerspace" "nature_reserve" "park" "picnic_table" "pitch" "playground" "sports_centre" "swimming_pool" "track" ) ;
+            sh:message "Valeur hors de l’énumération de Leisure"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Leisure> }" ] .
+
+shv:Level a sh:NodeShape ;
+    rdfs:label "Valeurs de Level"@fr ;
+    sh:message "Valeur de Level ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Level non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Level> }" ] .
+
+shv:Lit a sh:NodeShape ;
+    rdfs:label "Valeurs de Lit"@fr ;
+    sh:message "Valeur de Lit ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Lit non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Lit> }" ] .
+
+shv:Locked a sh:NodeShape ;
+    rdfs:label "Valeurs de Locked"@fr ;
+    sh:message "Valeur de Locked ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Locked non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Locked> }" ] .
+
+shv:Male a sh:NodeShape ;
+    rdfs:label "Valeurs de Male"@fr ;
+    sh:message "Valeur de Male ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Male non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Male> }" ] .
+
+shv:ManMade a sh:NodeShape ;
+    rdfs:label "Valeurs de ManMade"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "advertising" "antenna" "column" "cooling" "insect_hotel" "manhole" "mast" "monitoring_station" "nesting_site" "street_cabinet" "surveillance" "water_tap" "water_well" ) ;
+            sh:message "Valeur hors de l’énumération de ManMade"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ManMade> }" ] .
+
+shv:Material a sh:NodeShape ;
+    rdfs:label "Valeurs de Material"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "bronze" "concrete" "metal" "plastic" "rock" "steel" "stone" "wood" ) ;
+            sh:message "Valeur hors de l’énumération de Material"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Material> }" ] .
+
+shv:Maxheight a sh:NodeShape ;
+    rdfs:label "Valeurs de Maxheight"@fr ;
+    sh:message "Valeur de Maxheight ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ],
+                    [ sh:hasValue unit:M ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Maxheight non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Maxheight> }" ] .
+
+shv:Maxspeed a sh:NodeShape ;
+    rdfs:label "Valeurs de Maxspeed"@fr ;
+    sh:message "Valeur de Maxspeed ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:KiloM-PER-HR ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Maxspeed non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Maxspeed> }" ] .
+
+shv:MemorialType a sh:NodeShape ;
+    rdfs:label "Valeurs de MemorialType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#MemorialType> }" ] .
+
+shv:MotorVehicle a sh:NodeShape ;
+    rdfs:label "Valeurs de MotorVehicle"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "destination" "no" "permissive" "permit" "private" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de MotorVehicle"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#MotorVehicle> }" ] .
+
+shv:MuseumType a sh:NodeShape ;
+    rdfs:label "Valeurs de MuseumType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#MuseumType> }" ] .
+
+shv:Name a sh:NodeShape ;
+    rdfs:label "Valeurs de Name"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Name> }" ] .
+
+shv:Natural a sh:NodeShape ;
+    rdfs:label "Valeurs de Natural"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "heath" "scrub" "shrubbery" "stone" "tree" "tree_row" "water" ) ;
+            sh:message "Valeur hors de l’énumération de Natural"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Natural> }" ] .
+
+shv:Network a sh:NodeShape ;
+    rdfs:label "Valeurs de Network"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Network> }" ] .
+
+shv:OfficeType a sh:NodeShape ;
+    rdfs:label "Valeurs de OfficeType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "association" "company" "coworking" "educational_institution" "government" "it" "research" "union" "university" ) ;
+            sh:message "Valeur hors de l’énumération de OfficeType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#OfficeType> }" ] .
+
+shv:OfficialName a sh:NodeShape ;
+    rdfs:label "Valeurs de OfficialName"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#OfficialName> }" ] .
+
+shv:OldName a sh:NodeShape ;
+    rdfs:label "Valeurs de OldName"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#OldName> }" ] .
+
+shv:Oneway a sh:NodeShape ;
+    rdfs:label "Valeurs de Oneway"@fr ;
+    sh:message "Valeur de Oneway ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Oneway non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Oneway> }" ] .
+
+shv:OpeningHours a sh:NodeShape ;
+    rdfs:label "Valeurs de OpeningHours"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#OpeningHours> }" ] .
+
+shv:Operator a sh:NodeShape ;
+    rdfs:label "Valeurs de Operator"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Operator> }" ] .
+
+shv:Outdoor a sh:NodeShape ;
+    rdfs:label "Valeurs de Outdoor"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "stair" "stairs" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Outdoor"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Outdoor> }" ] .
+
+shv:ParkingSpaceType a sh:NodeShape ;
+    rdfs:label "Valeurs de ParkingSpaceType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "delivery" "disabled" "normal" ) ;
+            sh:message "Valeur hors de l’énumération de ParkingSpaceType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ParkingSpaceType> }" ] .
+
+shv:ParkingType a sh:NodeShape ;
+    rdfs:label "Valeurs de ParkingType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "lane" "street_side" "surface" "underground" ) ;
+            sh:message "Valeur hors de l’énumération de ParkingType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ParkingType> }" ] .
+
+shv:PathType a sh:NodeShape ;
+    rdfs:label "Valeurs de PathType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#PathType> }" ] .
+
+shv:Phone a sh:NodeShape ;
+    rdfs:label "Valeurs de Phone"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Phone> }" ] .
+
+shv:PollenIntensity a sh:NodeShape ;
+    rdfs:label "Valeurs de PollenIntensity"@fr ;
+    sh:message "Valeur de PollenIntensity ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de PollenIntensity non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#PollenIntensity> }" ] .
+
+shv:PollenType a sh:NodeShape ;
+    rdfs:label "Valeurs de PollenType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "ambroisie" "aulne" "bouleau" "chêne" "graminées" "noisetier" ) ;
+            sh:message "Valeur hors de l’énumération de PollenType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#PollenType> }" ] .
+
+shv:Power a sh:NodeShape ;
+    rdfs:label "Valeurs de Power"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "catenary_mast" "generator" "substation" ) ;
+            sh:message "Valeur hors de l’énumération de Power"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Power> }" ] .
+
+shv:Precipitation a sh:NodeShape ;
+    rdfs:label "Valeurs de Precipitation"@fr ;
+    sh:message "Valeur de Precipitation ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:MilliM ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Precipitation non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Precipitation> }" ] .
+
+shv:PublicTransport a sh:NodeShape ;
+    rdfs:label "Valeurs de PublicTransport"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "platform" "stop_area" "stop_position" ) ;
+            sh:message "Valeur hors de l’énumération de PublicTransport"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#PublicTransport> }" ] .
+
+shv:Railway a sh:NodeShape ;
+    rdfs:label "Valeurs de Railway"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "buffer_stop" "platform" "railway_crossing" "signal" "switch" "tram" "tram_crossing" "tram_level_crossing" "tram_stop" ) ;
+            sh:message "Valeur hors de l’énumération de Railway"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Railway> }" ] .
+
+shv:Ramp a sh:NodeShape ;
+    rdfs:label "Valeurs de Ramp"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "no" "separate" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Ramp"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Ramp> }" ] .
+
+shv:RampWheelchair a sh:NodeShape ;
+    rdfs:label "Valeurs de RampWheelchair"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "designated" "no" "separate" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de RampWheelchair"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#RampWheelchair> }" ] .
+
+shv:RecyclingType a sh:NodeShape ;
+    rdfs:label "Valeurs de RecyclingType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "container" ) ;
+            sh:message "Valeur hors de l’énumération de RecyclingType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#RecyclingType> }" ] .
+
+shv:Ref a sh:NodeShape ;
+    rdfs:label "Valeurs de Ref"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Ref> }" ] .
+
+shv:RoofLevels a sh:NodeShape ;
+    rdfs:label "Valeurs de RoofLevels"@fr ;
+    sh:message "Valeur de RoofLevels ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de RoofLevels non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#RoofLevels> }" ] .
+
+shv:RoofType a sh:NodeShape ;
+    rdfs:label "Valeurs de RoofType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#RoofType> }" ] .
+
+shv:RoomType a sh:NodeShape ;
+    rdfs:label "Valeurs de RoomType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "carrel" "class" "classroom" "conference" "corridor" "kitchen" "laboratory" "lecture" "meeting" "office" "stairs" ) ;
+            sh:message "Valeur hors de l’énumération de RoomType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#RoomType> }" ] .
+
+shv:Seats a sh:NodeShape ;
+    rdfs:label "Valeurs de Seats"@fr ;
+    sh:message "Valeur de Seats ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de Seats non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Seats> }" ] .
+
+shv:Segregated a sh:NodeShape ;
+    rdfs:label "Valeurs de Segregated"@fr ;
+    sh:message "Valeur de Segregated ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Segregated non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Segregated> }" ] .
+
+shv:Service a sh:NodeShape ;
+    rdfs:label "Valeurs de Service"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "alley" "crossover" "drive-through" "driveway" "emergency_access" "parking_aisle" "repair" "siding" ) ;
+            sh:message "Valeur hors de l’énumération de Service"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Service> }" ] .
+
+shv:ShelterPresence a sh:NodeShape ;
+    rdfs:label "Valeurs de ShelterPresence"@fr ;
+    sh:message "Valeur de ShelterPresence ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de ShelterPresence non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ShelterPresence> }" ] .
+
+shv:ShelterType a sh:NodeShape ;
+    rdfs:label "Valeurs de ShelterType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "lean_to" "public_transport" ) ;
+            sh:message "Valeur hors de l’énumération de ShelterType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ShelterType> }" ] .
+
+shv:Shop a sh:NodeShape ;
+    rdfs:label "Valeurs de Shop"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "bicycle" "convenience" "laundry" "variety_store" ) ;
+            sh:message "Valeur hors de l’énumération de Shop"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Shop> }" ] .
+
+shv:ShortName a sh:NodeShape ;
+    rdfs:label "Valeurs de ShortName"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ShortName> }" ] .
+
+shv:ShowerPresence a sh:NodeShape ;
+    rdfs:label "Valeurs de ShowerPresence"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ShowerPresence> }" ] .
+
+shv:Sidewalk a sh:NodeShape ;
+    rdfs:label "Valeurs de Sidewalk"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "both" "left" "no" "right" "separate" ) ;
+            sh:message "Valeur hors de l’énumération de Sidewalk"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Sidewalk> }" ] .
+
+shv:SidewalkBothSide a sh:NodeShape ;
+    rdfs:label "Valeurs de SidewalkBothSide"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#SidewalkBothSide> }" ] .
+
+shv:SidewalkLeftSide a sh:NodeShape ;
+    rdfs:label "Valeurs de SidewalkLeftSide"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#SidewalkLeftSide> }" ] .
+
+shv:SidewalkRightSide a sh:NodeShape ;
+    rdfs:label "Valeurs de SidewalkRightSide"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#SidewalkRightSide> }" ] .
+
+shv:Smoking a sh:NodeShape ;
+    rdfs:label "Valeurs de Smoking"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "no" "outside" ) ;
+            sh:message "Valeur hors de l’énumération de Smoking"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Smoking> }" ] .
+
+shv:Smoothness a sh:NodeShape ;
+    rdfs:label "Valeurs de Smoothness"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "bad" "excellent" "good" "intermediate" "very_bad" ) ;
+            sh:message "Valeur hors de l’énumération de Smoothness"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Smoothness> }" ] .
+
+shv:SocialFacilityType a sh:NodeShape ;
+    rdfs:label "Valeurs de SocialFacilityType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#SocialFacilityType> }" ] .
+
+shv:Species a sh:NodeShape ;
+    rdfs:label "Valeurs de Species"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Species> }" ] .
+
+shv:Sport a sh:NodeShape ;
+    rdfs:label "Valeurs de Sport"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "american_football" "athletics" "basketball" "beachvolleyball" "boules" "fitness" "multi" "pelota" "rugby" "rugby_league" "soccer" "swimming" "table_tennis" "tennis" ) ;
+            sh:message "Valeur hors de l’énumération de Sport"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Sport> }" ] .
+
+shv:StairsPresence a sh:NodeShape ;
+    rdfs:label "Valeurs de StairsPresence"@fr ;
+    sh:message "Valeur de StairsPresence ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de StairsPresence non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#StairsPresence> }" ] .
+
+shv:StartDate a sh:NodeShape ;
+    rdfs:label "Valeurs de StartDate"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#StartDate> }" ] .
+
+shv:StepCount a sh:NodeShape ;
+    rdfs:label "Valeurs de StepCount"@fr ;
+    sh:message "Valeur de StepCount ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:integer ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Valeur de StepCount non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#StepCount> }" ] .
+
+shv:StreetCabinetType a sh:NodeShape ;
+    rdfs:label "Valeurs de StreetCabinetType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#StreetCabinetType> }" ] .
+
+shv:Supervised a sh:NodeShape ;
+    rdfs:label "Valeurs de Supervised"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Supervised> }" ] .
+
+shv:Surface a sh:NodeShape ;
+    rdfs:label "Valeurs de Surface"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "artificial_turf" "asphalt" "clay" "compacted" "concrete" "concrete:plates" "dirt" "fine_gravel" "grass" "grass_paver" "gravel" "ground" "metal" "paved" "paving_stones" "pebblestone" "rock" "rubber" "sand" "sett" "shingle" "stepping_stones" "tartan" "unhewn_cobblestone" "wood" "woodchips" ) ;
+            sh:message "Valeur hors de l’énumération de Surface"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Surface> }" ] .
+
+shv:Surveillance a sh:NodeShape ;
+    rdfs:label "Valeurs de Surveillance"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "indoor" "outdoor" "public" ) ;
+            sh:message "Valeur hors de l’énumération de Surveillance"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Surveillance> }" ] .
+
+shv:SurveillanceType a sh:NodeShape ;
+    rdfs:label "Valeurs de SurveillanceType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "camera" "guard" ) ;
+            sh:message "Valeur hors de l’énumération de SurveillanceType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#SurveillanceType> }" ] .
+
+shv:TactilePaving a sh:NodeShape ;
+    rdfs:label "Valeurs de TactilePaving"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "bad" "contrast" "guideway" "no" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de TactilePaving"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#TactilePaving> }" ] .
+
+shv:Temperature a sh:NodeShape ;
+    rdfs:label "Valeurs de Temperature"@fr ;
+    sh:message "Valeur de Temperature ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:DEG_C ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Temperature non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Temperature> }" ] .
+
+shv:ToiletsDisposal a sh:NodeShape ;
+    rdfs:label "Valeurs de ToiletsDisposal"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "flush" ) ;
+            sh:message "Valeur hors de l’énumération de ToiletsDisposal"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ToiletsDisposal> }" ] .
+
+shv:ToiletsHandwashing a sh:NodeShape ;
+    rdfs:label "Valeurs de ToiletsHandwashing"@fr ;
+    sh:message "Valeur de ToiletsHandwashing ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de ToiletsHandwashing non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ToiletsHandwashing> }" ] .
+
+shv:ToiletsPosition a sh:NodeShape ;
+    rdfs:label "Valeurs de ToiletsPosition"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "seated" "urinal" ) ;
+            sh:message "Valeur hors de l’énumération de ToiletsPosition"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ToiletsPosition> }" ] .
+
+shv:ToiletsPresence a sh:NodeShape ;
+    rdfs:label "Valeurs de ToiletsPresence"@fr ;
+    sh:message "Valeur de ToiletsPresence ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de ToiletsPresence non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ToiletsPresence> }" ] .
+
+shv:ToiletsWheelchair a sh:NodeShape ;
+    rdfs:label "Valeurs de ToiletsWheelchair"@fr ;
+    sh:message "Valeur de ToiletsWheelchair ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de ToiletsWheelchair non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#ToiletsWheelchair> }" ] .
+
+shv:Tourism a sh:NodeShape ;
+    rdfs:label "Valeurs de Tourism"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "artwork" "information" "museum" "picnic_site" ) ;
+            sh:message "Valeur hors de l’énumération de Tourism"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Tourism> }" ] .
+
+shv:TrafficSignalsSound a sh:NodeShape ;
+    rdfs:label "Valeurs de TrafficSignalsSound"@fr ;
+    sh:message "Valeur de TrafficSignalsSound ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de TrafficSignalsSound non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#TrafficSignalsSound> }" ] .
+
+shv:TrafficSignalsType a sh:NodeShape ;
+    rdfs:label "Valeurs de TrafficSignalsType"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "signal" "traffic_lights" "tram_priority" ) ;
+            sh:message "Valeur hors de l’énumération de TrafficSignalsType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#TrafficSignalsType> }" ] .
+
+shv:TrafficSignalsVibration a sh:NodeShape ;
+    rdfs:label "Valeurs de TrafficSignalsVibration"@fr ;
+    sh:message "Valeur de TrafficSignalsVibration ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de TrafficSignalsVibration non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#TrafficSignalsVibration> }" ] .
+
+shv:Tram a sh:NodeShape ;
+    rdfs:label "Valeurs de Tram"@fr ;
+    sh:message "Valeur de Tram ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Tram non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Tram> }" ] .
+
+shv:Tunnel a sh:NodeShape ;
+    rdfs:label "Valeurs de Tunnel"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "building_passage" ) ;
+            sh:message "Valeur hors de l’énumération de Tunnel"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Tunnel> }" ] .
+
+shv:Unisex a sh:NodeShape ;
+    rdfs:label "Valeurs de Unisex"@fr ;
+    sh:message "Valeur de Unisex ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:boolean ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:message "Valeur de Unisex non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Unisex> }" ] .
+
+shv:Vending a sh:NodeShape ;
+    rdfs:label "Valeurs de Vending"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "coffee" "drinks" "feminine_hygiene" "food" "hot_drinks" "public_transport_tickets" "snacks" "sweets" "water" ) ;
+            sh:message "Valeur hors de l’énumération de Vending"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Vending> }" ] .
+
+shv:WallType a sh:NodeShape ;
+    rdfs:label "Valeurs de WallType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "brick" "mesh" "no" "stone" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de WallType"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#WallType> }" ] .
+
+shv:WaterType a sh:NodeShape ;
+    rdfs:label "Valeurs de WaterType"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#WaterType> }" ] .
+
+shv:WeatherCondition a sh:NodeShape ;
+    rdfs:label "Valeurs de WeatherCondition"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "clear" "cloudy" "fog" "partly_cloudy" "rain" "thunderstorm" ) ;
+            sh:message "Valeur hors de l’énumération de WeatherCondition"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#WeatherCondition> }" ] .
+
+shv:Website a sh:NodeShape ;
+    rdfs:label "Valeurs de Website"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Website> }" ] .
+
+shv:Wheelchair a sh:NodeShape ;
+    rdfs:label "Valeurs de Wheelchair"@fr ;
+    sh:and ( [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:in ( "designated" "limited" "no" "yes" ) ;
+            sh:message "Valeur hors de l’énumération de Wheelchair"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Wheelchair> }" ] .
+
+shv:WheelchairDescription a sh:NodeShape ;
+    rdfs:label "Valeurs de WheelchairDescription"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#WheelchairDescription> }" ] .
+
+shv:Width a sh:NodeShape ;
+    rdfs:label "Valeurs de Width"@fr ;
+    sh:message "Valeur de Width ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:hasValue unit:M ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de Width non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#Width> }" ] .
+
+shv:WindDirection a sh:NodeShape ;
+    rdfs:label "Valeurs de WindDirection"@fr ;
+    sh:and ( [ sh:property [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ],
+                    [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ] ] ) ;
+    sh:property [ sh:in ( "E" "N" "NE" "NW" "S" "SE" "SW" "W" ) ;
+            sh:message "Valeur hors de l’énumération de WindDirection"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#WindDirection> }" ] .
+
+shv:WindSpeed a sh:NodeShape ;
+    rdfs:label "Valeurs de WindSpeed"@fr ;
+    sh:message "Valeur de WindSpeed ni typée selon sa fiche (avec son unité), ni chaîne sans unité"@fr ;
+    sh:or ( [ sh:property [ sh:datatype xsd:decimal ;
+                        sh:path saref:hasValue ],
+                    [ sh:hasValue unit:KiloM-PER-HR ;
+                        sh:maxCount 1 ;
+                        sh:minCount 1 ;
+                        sh:path saref:isMeasuredIn ] ] [ sh:property [ sh:maxCount 0 ;
+                        sh:path saref:isMeasuredIn ],
+                    [ sh:datatype xsd:string ;
+                        sh:path saref:hasValue ] ] ) ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Valeur de WindSpeed non conforme à sa fiche, gardée en chaîne"@fr ;
+            sh:path saref:hasValue ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:prefixes shv: ;
+            sh:select "SELECT ?this WHERE { ?this saref:isValueOfProperty <http://piirrite.univ-lyon1.fr/vocabulary#WindSpeed> }" ] .
+
+shv: rdfs:label "Formes générées : type, énumération et unité de chaque propriété"@fr ;
+    dcterms:source "scripts/data/vocabulary/properties.csv, GoT.ttl" ;
+    sh:declare [ sh:namespace "https://saref.etsi.org/core/"^^xsd:anyURI ;
+            sh:prefix "saref" ] .
+

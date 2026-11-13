@@ -1,0 +1,28 @@
+# VCQ_2. Quels chemins navigables passent par un point d'intérêt donné ?
+# Which navigable paths pass by a given point of interest of the campus?
+# (point choisi : le premier distributeur automatique par IRI ; une arête « passe par » un point situé à 5 m au
+# plus, au même étage)
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?poiLabel ?path ?pathLabel ?wkt
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    {
+        SELECT ?poi WHERE {
+            ?poi a piirrite:PointOfInterest ; saref:hasFeatureKind pcv:VendingMachine .
+            FILTER EXISTS { ?anyPath piirrite:passesBy ?poi }
+        }
+        ORDER BY ?poi
+        LIMIT 1
+    }
+    ?poi rdfs:label ?poiLabel .
+    ?path a piirrite:NavigablePath ;
+          piirrite:passesBy ?poi ;
+          rdfs:label ?pathLabel .
+    FILTER (lang(?poiLabel) IN ("fr", "") && lang(?pathLabel) IN ("fr", ""))   # nom propre sans langue, ou libellé FR
+    OPTIONAL { ?path geo:hasGeometry/geo:asWKT ?wkt }
+}

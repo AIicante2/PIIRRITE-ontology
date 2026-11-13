@@ -1,0 +1,45 @@
+# XCQ_F3. Pour un profil, quelles arêtes enfreignent une exigence obligatoire ?
+# For a profile, which edges break a mandatory requirement?
+# Vérifie : Les arêtes interdites (importance INF) du profil A : celles où « escalier » est vrai, complément de XCQ_F2.
+# attendu : ?forbidden = 245
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?requirement (COUNT(DISTINCT ?edge) AS ?forbidden)
+FROM <http://piirrite.univ-lyon1.fr/graph/rules>
+FROM <http://piirrite.univ-lyon1.fr/graph/profiles>
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    profile:a piirrite:hasRequirement ?requirement .
+    ?requirement piirrite:hasImportance/piirrite:hasValue ?importance ;
+                 piirrite:hasCondition ?root .
+    FILTER (?importance = "INF"^^xsd:double)
+    # forme traitée ici : NOT( feuilles EQUALS, éventuellement sous un OR ) ; le compilateur généralisera
+    ?root piirrite:hasOperator piirrite:NOT ;
+          piirrite:hasOperand/piirrite:hasOperand* ?leaf .
+    ?leaf a piirrite:AtomicCondition ;
+          piirrite:hasTargetProperty ?property ;
+          piirrite:hasOperator piirrite:EQUALS ;
+          piirrite:hasRequiredValue/piirrite:hasValue ?required .
+    ?edge a piirrite:NavigablePath ;
+          saref:hasPropertyValue ?pv .
+    ?pv saref:isValueOfProperty ?property ;
+        saref:hasValue ?required .
+}
+GROUP BY ?requirement

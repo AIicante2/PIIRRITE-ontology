@@ -1,0 +1,106 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix geo:      <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:       <http://www.opengis.net/ont/sf#> .
+@prefix time:     <http://www.w3.org/2006/time#> .
+@prefix saref:    <https://saref.etsi.org/core/> .
+@prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix shp:      <http://piirrite.univ-lyon1.fr/shapes/core#> .
+
+# Formes SHACL de PIIRRITE : la TBox (et les restrictions de SAREF qu'elle réutilise) lue en monde fermé.
+#
+# Règle de ce fichier : il ne contient QUE ce que la TBox (ou SAREF) affirme déjà, sans rien y ajouter. Une règle
+# propre à une exploitation de PIIRRITE (ex. une seule Condition par Requirement dans Opaline) n'a rien à faire ici ;
+# les règles de qualité de l'ABox du modelet 5 sont dans `abox.ttl`.
+
+shp: rdfs:label "Formes SHACL de PIIRRITE (TBox en monde fermé)"@fr, "PIIRRITE SHACL shapes (closed-world TBox)"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> .
+
+#################################################################
+# Entités de l'environnement : une géométrie du bon type, au moins une valeur de propriété
+#################################################################
+
+shp:PointOfInterest a sh:NodeShape ;
+    sh:targetClass piirrite:PointOfInterest ;
+    sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sf:Point ] ,
+                [ sh:path saref:hasPropertyValue ; sh:minCount 1 ; sh:class saref:PropertyValue ] .
+
+shp:PolylineOfInterest a sh:NodeShape ;
+    sh:targetClass piirrite:PolylineOfInterest ;     # NavigablePath compris (sous-classe)
+    sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sf:LineString ] ,
+                [ sh:path saref:hasPropertyValue ; sh:minCount 1 ; sh:class saref:PropertyValue ] .
+
+shp:AreaOfInterest a sh:NodeShape ;
+    sh:targetClass piirrite:AreaOfInterest ;
+    sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sf:Polygon ] ,
+                [ sh:path saref:hasPropertyValue ; sh:minCount 1 ; sh:class saref:PropertyValue ] .
+
+shp:NavigablePath a sh:NodeShape ;
+    sh:targetClass piirrite:NavigablePath ;
+    sh:property [ sh:path piirrite:passesBy ; sh:class piirrite:PointOfInterest ] .
+
+#################################################################
+# Valeurs de propriété (SAREF 4.1.1 : au plus une valeur, au plus une unité ; TBox : RCQ_3 et RCQ_4)
+#################################################################
+
+shp:PropertyValue a sh:NodeShape ;
+    sh:targetClass saref:PropertyValue ;
+    sh:property [ sh:path saref:hasValue ; sh:maxCount 1 ] ,
+                [ sh:path saref:isMeasuredIn ; sh:maxCount 1 ] ,
+                [ sh:path saref:isValueOfProperty ; sh:minCount 1 ; sh:maxCount 1 ; sh:class saref:Property ;
+                  sh:message "Une valeur se rapporte à exactement une propriété (RCQ_3)."@fr ] ,
+                [ sh:path piirrite:hasTemporalValidity ; sh:maxCount 1 ; sh:class time:Interval ;
+                  sh:message "Une valeur a au plus une fenêtre de validité (RCQ_4)."@fr ] .
+
+#################################################################
+# Profils, exigences et conditions
+#################################################################
+
+shp:UserProfile a sh:NodeShape ;
+    sh:targetClass piirrite:UserProfile ;
+    sh:property [ sh:path piirrite:hasRequirement ; sh:class piirrite:Requirement ] .
+
+shp:Requirement a sh:NodeShape ;
+    sh:targetClass piirrite:Requirement ;
+    sh:property [ sh:path piirrite:hasCondition ; sh:minCount 1 ; sh:class piirrite:Condition ] ,
+                [ sh:path piirrite:hasImportance ; sh:class piirrite:Importance ] ,
+                [ sh:path piirrite:hasFlexibility ; sh:class piirrite:Flexibility ] .
+
+# un réel de [0, 1], ou INF pour une exigence obligatoire (bornes en xsd:double : comparées en décimal, NaN fait
+# planter pySHACL)
+shp:Importance a sh:NodeShape ;
+    sh:targetClass piirrite:Importance ;
+    sh:property [ sh:path piirrite:hasValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ;
+                  sh:or ( [ sh:minInclusive "0.0"^^xsd:double ; sh:maxInclusive "1.0"^^xsd:double ] [ sh:in ( "INF"^^xsd:double ) ] ) ] .
+
+shp:Flexibility a sh:NodeShape ;
+    sh:targetClass piirrite:Flexibility ;
+    sh:property [ sh:path piirrite:hasValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ;
+                  sh:minInclusive "0.0"^^xsd:double ; sh:maxInclusive "1.0"^^xsd:double ] .
+
+shp:AtomicCondition a sh:NodeShape ;
+    sh:targetClass piirrite:AtomicCondition ;
+    sh:not [ sh:class piirrite:ComposedCondition ] ;           # owl:disjointWith
+    sh:property [ sh:path piirrite:hasTargetProperty ; sh:minCount 1 ; sh:maxCount 1 ; sh:class saref:Property ] ,
+                [ sh:path piirrite:hasOperator ; sh:minCount 1 ; sh:maxCount 1 ; sh:class piirrite:ComparisonOperator ] ,
+                [ sh:path piirrite:hasRequiredValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:class piirrite:RequiredValue ] ,
+                [ sh:path piirrite:hasDistanceFactor ; sh:maxCount 1 ; sh:class piirrite:DistanceFactor ] .
+
+shp:ComposedCondition a sh:NodeShape ;
+    sh:targetClass piirrite:ComposedCondition ;
+    sh:property [ sh:path piirrite:hasOperand ; sh:minCount 1 ; sh:maxCount 2 ; sh:class piirrite:Condition ] ,
+                [ sh:path piirrite:hasOperator ; sh:minCount 1 ; sh:maxCount 1 ; sh:class piirrite:LogicalOperator ] .
+
+shp:DistanceFactor a sh:NodeShape ;
+    sh:targetClass piirrite:DistanceFactor ;
+    sh:property [ sh:path piirrite:hasDistanceType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path piirrite:hasOperator ; sh:maxCount 1 ; sh:class piirrite:ComparisonOperator ] ,
+                [ sh:path piirrite:hasRequiredValue ; sh:maxCount 1 ; sh:class piirrite:RequiredValue ] ,
+                [ sh:path piirrite:passesBy ; sh:maxCount 1 ; sh:class piirrite:PointOfInterest ] .
+
+shp:RequiredValue a sh:NodeShape ;
+    sh:targetClass piirrite:RequiredValue ;
+    sh:property [ sh:path piirrite:hasValue ; sh:minCount 1 ] .

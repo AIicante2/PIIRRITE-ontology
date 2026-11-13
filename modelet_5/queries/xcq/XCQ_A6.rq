@@ -1,0 +1,32 @@
+# XCQ_A6. Un IRI d'entité révèle-t-il sa source ?
+# Does any entity IRI reveal its source?
+# Vérifie : IRI opaques (décision du 2026-11-11) : UUID v5 sous …/data/environment/, jamais le nom de la source.
+# attendu : ask = faux
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+ASK
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    VALUES ?class { piirrite:PointOfInterest piirrite:PolylineOfInterest piirrite:NavigablePath
+                     piirrite:AreaOfInterest }
+    ?entity a ?class .
+    FILTER (!REGEX(STR(?entity),
+        "^http://piirrite\\.univ-lyon1\\.fr/data/environment/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
+}

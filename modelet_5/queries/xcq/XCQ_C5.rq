@@ -1,0 +1,31 @@
+# XCQ_C5. Quels concepts du vocabulaire n'ont pas de libellé en français et en anglais ?
+# Which vocabulary concepts lack a French and an English label?
+# Vérifie : Le vocabulaire doit s'afficher dans les deux langues d'OPALE (propriétés curées, valeurs admises, types d'entité).
+# attendu : lignes = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?concept
+FROM <http://piirrite.univ-lyon1.fr/vocabulary>
+WHERE {
+    ?concept a skos:Concept .
+    FILTER NOT EXISTS { ?concept skos:editorialNote ?note }   # propriétés non curées : voir XCQ_C3
+    FILTER (NOT EXISTS { ?concept skos:prefLabel ?fr . FILTER (lang(?fr) = "fr") }
+            || NOT EXISTS { ?concept skos:prefLabel ?en . FILTER (lang(?en) = "en") })
+}

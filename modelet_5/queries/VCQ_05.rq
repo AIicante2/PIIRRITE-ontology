@@ -1,0 +1,24 @@
+# VCQ_5. A-t-il plu sur le campus pendant les deux derniers jours ?
+# Has it rained on the campus during the past two days?
+# (« aujourd'hui » = 9 juin 2026, heure de Paris, comme dans l'ancienne requête ; une fenêtre de validité compte si
+# elle chevauche les deux jours ; les bornes sont des xsd:dateTimeStamp, avec fuseau horaire)
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+
+ASK
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?zone saref:hasFeatureKind pcv:WeatherZone ;
+          saref:hasPropertyValue ?pv .
+    ?pv saref:isValueOfProperty pcv:Precipitation ;
+        saref:hasValue ?precipitation ;
+        piirrite:hasTemporalValidity ?interval .
+    ?interval time:hasBeginning/time:inXSDDateTimeStamp ?begin ;
+              time:hasEnd/time:inXSDDateTimeStamp ?end .
+    FILTER (?precipitation > 0
+            && ?end   > "2026-06-07T00:00:00+02:00"^^xsd:dateTimeStamp
+            && ?begin < "2026-06-09T00:00:00+02:00"^^xsd:dateTimeStamp)
+}

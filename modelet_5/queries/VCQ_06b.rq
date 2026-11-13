@@ -1,0 +1,27 @@
+# VCQ_6b. Contre-épreuve de VCQ_6 par le calcul géométrique : combien d'arêtes ont une géométrie qui intersecte
+# chaque zone de pollen ? (geof:sfIntersects compte aussi un simple contact au bord, que les liens matérialisés
+# excluent : ce nombre peut donc dépasser légèrement celui des liens geo:sfIntersects)
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+
+SELECT ?zone (COUNT(DISTINCT ?path) AS ?computed) (COUNT(DISTINCT ?linked) AS ?materialised)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?zone saref:hasFeatureKind pcv:PollenZone .
+    {
+        # la zone et sa géométrie sont relues dans la branche : une branche d'UNION est évaluée seule, sans voir les
+        # variables liées à l'extérieur (sinon ?zoneWKT y est vide, ou ?zone y parcourt toutes les entités)
+        ?zone saref:hasFeatureKind pcv:PollenZone ;
+              geo:hasGeometry/geo:asWKT ?zoneWKT .
+        ?path a piirrite:NavigablePath ;
+              geo:hasGeometry/geo:asWKT ?pathWKT .
+        FILTER (geof:sfIntersects(?pathWKT, ?zoneWKT))
+    } UNION {
+        ?linked geo:sfIntersects ?zone .
+    }
+}
+GROUP BY ?zone
+ORDER BY ?zone

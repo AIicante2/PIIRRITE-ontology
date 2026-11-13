@@ -1,0 +1,18 @@
+# Question de test : combien d'arêtes du graphe de navigation sont des escaliers ou des ascenseurs, et sous quelle
+# forme ? (les liaisons verticales portent Indoor = stairs, les escaliers extérieurs Highway = steps :
+# une Condition « escalier » doit viser les deux)
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+
+SELECT ?property ?value ?derived (COUNT(DISTINCT ?edge) AS ?edges)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?edge a piirrite:NavigablePath ;
+          saref:hasPropertyValue [ saref:isValueOfProperty ?property ; saref:hasValue ?value ] .
+    VALUES (?property ?value) { (pcv:Highway "steps") (pcv:Indoor "stairs") (pcv:Highway "elevator") }
+    BIND (EXISTS { ?edge prov:wasDerivedFrom ?origin } AS ?derived)
+}
+GROUP BY ?property ?value ?derived
+ORDER BY ?property ?value ?derived

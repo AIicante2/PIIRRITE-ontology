@@ -1,0 +1,102 @@
+@prefix time:     <http://www.w3.org/2006/time#> .
+@prefix saref:    <https://saref.etsi.org/core/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix t:        <http://example.org/piirrite-test/> .
+@prefix test:     <http://example.org/piirrite-test#> .
+
+# Jeu d'essai des formes `piirrite.ttl` : chaque nœud marqué `test:expected true` doit être le nœud fautif d'au
+# moins une violation, et aucun autre nœud ne doit l'être. Le commentaire dit ce qui est faux.
+
+t:ko-two-targets a piirrite:AtomicCondition ; test:expected true ;
+    rdfs:comment "deux propriétés visées" ;
+    piirrite:hasTargetProperty pcv:Highway, pcv:Indoor ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue t:value-steps .
+
+t:ko-no-operator a piirrite:AtomicCondition ; test:expected true ;
+    rdfs:comment "pas d'opérateur" ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasRequiredValue t:value-steps .
+
+t:ko-logical-operator a piirrite:AtomicCondition ; test:expected true ;
+    rdfs:comment "opérateur logique sur une condition atomique" ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:AND ;
+    piirrite:hasRequiredValue t:value-steps .
+
+t:ko-literal-value a piirrite:AtomicCondition ; test:expected true ;
+    rdfs:comment "valeur exigée écrite en littéral, sans RequiredValue (ancienne forme)" ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue "steps" .
+
+t:ko-three-operands a piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "trois opérandes" ;
+    piirrite:hasOperator piirrite:AND ;
+    piirrite:hasOperand t:ok-atom-1, t:ok-atom-2, t:ok-atom-3 .
+
+t:ko-comparison-operator a piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "opérateur de comparaison sur une condition composée" ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasOperand t:ok-atom-1 .
+
+t:ko-both-kinds a piirrite:AtomicCondition, piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "à la fois atomique et composée (classes disjointes)" ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue t:value-steps .
+
+t:ko-no-condition a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "exigence sans condition" ;
+    piirrite:hasImportance t:ok-importance .
+
+t:ko-importance-high a piirrite:Importance ; test:expected true ;
+    rdfs:comment "importance hors de [0 ; 1]" ;
+    piirrite:hasValue "1.5"^^xsd:double .
+
+# INF est admis (exigence obligatoire, voir conditions-ok.ttl) ; -INF et NaN ne le sont pas
+t:ko-importance-minus-inf a piirrite:Importance ; test:expected true ;
+    rdfs:comment "importance -INF" ;
+    piirrite:hasValue "-INF"^^xsd:double .
+
+t:ko-importance-nan a piirrite:Importance ; test:expected true ;
+    rdfs:comment "importance NaN" ;
+    piirrite:hasValue "NaN"^^xsd:double .
+
+t:ko-value-two-properties a saref:PropertyValue ; test:expected true ;
+    rdfs:comment "valeur rattachée à deux propriétés (RCQ_3)" ;
+    saref:isValueOfProperty pcv:Highway, pcv:Indoor ;
+    saref:hasValue "steps" .
+
+t:ko-value-no-property a saref:PropertyValue ; test:expected true ;
+    rdfs:comment "valeur sans propriété (RCQ_3)" ;
+    saref:hasValue "steps" .
+
+t:ko-value-two-validities a saref:PropertyValue ; test:expected true ;
+    rdfs:comment "valeur à deux fenêtres de validité (RCQ_4)" ;
+    saref:isValueOfProperty pcv:Highway ;
+    saref:hasValue "steps" ;
+    piirrite:hasTemporalValidity t:interval-1, t:interval-2 .
+
+t:ko-empty-required-value a piirrite:RequiredValue ; test:expected true ;
+    rdfs:comment "valeur exigée sans valeur" .
+
+t:ko-distance-without-type a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "facteur de distance sans type de distance" ;
+    piirrite:hasRequiredValue t:value-50 .
+
+# Nœuds conformes utilisés par les cas ci-dessus
+t:interval-1 a time:Interval .
+t:interval-2 a time:Interval .
+t:ok-importance a piirrite:Importance ; piirrite:hasValue "0.5"^^xsd:double .
+t:value-steps a piirrite:RequiredValue ; piirrite:hasValue "steps" .
+t:value-50 a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal .
+t:ok-atom-1 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ; piirrite:hasRequiredValue t:value-steps .
+t:ok-atom-2 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ; piirrite:hasRequiredValue t:value-steps .
+t:ok-atom-3 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ; piirrite:hasRequiredValue t:value-steps .

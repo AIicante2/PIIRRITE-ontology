@@ -1,0 +1,43 @@
+# XCQ_B5. Quelles arêtes changent d'étage sans être un escalier ni un ascenseur ?
+# Which edges change floor without being stairs or an elevator?
+# Vérifie : La cohérence des étages : seules les liaisons verticales devraient porter plusieurs valeurs de Level.
+# attendu : lignes = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?edge (SAMPLE(?label) AS ?name) (GROUP_CONCAT(DISTINCT STR(?level); separator=" ; ") AS ?levels)
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    ?edge a piirrite:NavigablePath ;
+          saref:hasPropertyValue ?low, ?high .
+    ?low saref:isValueOfProperty pcv:Level ; saref:hasValue ?l1 .
+    ?high saref:isValueOfProperty pcv:Level ; saref:hasValue ?l2 .
+    FILTER (?l1 < ?l2)
+    # MINUS plutôt que FILTER NOT EXISTS : sur toutes les arêtes, pyoxigraph s'enlise dans ce dernier
+    MINUS {
+        ?edge saref:hasPropertyValue ?v .
+        ?v saref:isValueOfProperty ?p ;
+           saref:hasValue ?x .
+        VALUES (?p ?x) { (pcv:Highway "elevator") (pcv:Indoor "stairs") (pcv:Highway "steps") }
+    }
+    ?edge saref:hasPropertyValue ?lv .
+    ?lv saref:isValueOfProperty pcv:Level ; saref:hasValue ?level .
+    OPTIONAL { ?edge rdfs:label ?label . FILTER (lang(?label) IN ("fr", "")) }
+}
+GROUP BY ?edge

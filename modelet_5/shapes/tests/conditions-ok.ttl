@@ -1,0 +1,58 @@
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix t:        <http://example.org/piirrite-test/> .
+
+# Jeu d'essai des formes `piirrite.ttl` : tout ce qui suit est CONFORME à PIIRRITE (aucune violation attendue).
+# IRI d'essai en example.org : ce ne sont ni des profils ni des règles réels.
+
+t:profile a piirrite:UserProfile ;
+    piirrite:hasRequirement t:no-stairs, t:two-conditions .
+
+# Une exigence, une condition composée qui réutilise une condition partagée : NOT(stairs)
+t:no-stairs a piirrite:Requirement ;
+    piirrite:hasImportance [ a piirrite:Importance ; piirrite:hasValue "1.0"^^xsd:double ] ;
+    piirrite:hasFlexibility [ a piirrite:Flexibility ; piirrite:hasValue "0.0"^^xsd:double ] ;
+    piirrite:hasCondition t:not-stairs .
+
+t:not-stairs a piirrite:ComposedCondition ;
+    piirrite:hasOperator piirrite:NOT ;
+    piirrite:hasOperand t:stairs .
+
+t:stairs a piirrite:ComposedCondition ;
+    rdfs:label "escalier"@fr, "stairs"@en ;
+    piirrite:hasOperator piirrite:OR ;
+    piirrite:hasOperand t:highway-steps, t:indoor-stairs .
+
+t:highway-steps a piirrite:AtomicCondition ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "steps" ] .
+
+t:indoor-stairs a piirrite:AtomicCondition ;
+    piirrite:hasTargetProperty pcv:Indoor ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "stairs" ] .
+
+# PIIRRITE admet plusieurs conditions par exigence (Opaline n'en utilise qu'une : choix de mise en œuvre)
+# … et une importance INF : exigence obligatoire (admise par la TBox depuis le 2026-11-12)
+t:two-conditions a piirrite:Requirement ;
+    piirrite:hasImportance [ a piirrite:Importance ; piirrite:hasValue "INF"^^xsd:double ] ;
+    piirrite:hasCondition t:smooth, t:near-bench .
+
+# Ensemble de valeurs admises (opérateur IN)
+t:smooth a piirrite:AtomicCondition ;
+    piirrite:hasTargetProperty pcv:Smoothness ;
+    piirrite:hasOperator piirrite:IN ;
+    piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "excellent", "good" ] .
+
+# Condition à facteur de distance : « à moins de 50 m » s'écrit 50 GREATER_THAN distance (valeur exigée à gauche)
+t:near-bench a piirrite:AtomicCondition ;
+    piirrite:hasTargetProperty pcv:Amenity ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "bench" ] ;
+    piirrite:hasDistanceFactor [ a piirrite:DistanceFactor ;
+        piirrite:hasDistanceType "From bird's flight" ;
+        piirrite:hasOperator piirrite:GREATER_THAN ;
+        piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal ] ] .
