@@ -30,8 +30,8 @@
                                                 dcterms:description "PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements."@en ,
                                                                     "PIIRRITE (Pedestrion InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensembe de questions de compétences qui reflètent des exigences utilisateurs."@fr ;
                                                 dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
-                                                rdfs:comment "Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint unions and distinct operators. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion."@en ,
-                                                             "Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des unions disjointes et des opérateurs distincts. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion."@fr ;
+                                                rdfs:comment "Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint unions and distinct operators. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion. Values: a value is reified (value wrapper) only when it carries something besides itself. A required value is, as it carries its unit; the importance and the flexibility of a requirement are dimensionless and are plain literals, typed by the named datatypes piirrite:ImportanceLevel and piirrite:FlexibilityLevel."@en ,
+                                                             "Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des unions disjointes et des opérateurs distincts. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion. Valeurs : une valeur n'est réifiée (enveloppe de valeur) que si elle porte autre chose qu'elle-même. C'est le cas d'une valeur exigée, qui porte son unité ; l'importance et la flexibilité d'une exigence, sans dimension, sont de simples littéraux, typés par les types de données nommés piirrite:ImportanceLevel et piirrite:FlexibilityLevel."@fr ;
                                                 dcterms:title "Ontologie PIIRRITE Core"@fr ,
                                                               "PIIRRITE Core Ontology"@en ;
                                                 vann:preferredNamespacePrefix "piirrite" ;
@@ -71,28 +71,6 @@ piirrite:hasDistanceFactor rdf:type owl:ObjectProperty ,
                                         "Links an atomic conditon to a distance factor."@en ;
                            rdfs:label "a pour facteur de distance"@fr ,
                                       "has distance factor"@en .
-
-
-###  https://w3id.org/piirrite/core#hasFlexibility
-piirrite:hasFlexibility rdf:type owl:ObjectProperty ,
-                                 owl:FunctionalProperty ;
-                        rdfs:domain piirrite:Requirement ;
-                        rdfs:range piirrite:Flexibility ;
-                        rdfs:comment "Lie une exigence à un réel entre 0 et 1 représentant le niveau de flexibilité que doit fournir le matching avec les propriétés contextuelles de l'environnement."@fr ,
-                                     "Links a requirement to a float between 0 and 1 representing the level of flexibility needed for the matching with contextual environmental properties."@en ;
-                        rdfs:label "a pour flexibilité"@fr ,
-                                   "has flexibility"@en .
-
-
-###  https://w3id.org/piirrite/core#hasImportance
-piirrite:hasImportance rdf:type owl:ObjectProperty ,
-                                owl:FunctionalProperty ;
-                       rdfs:domain piirrite:Requirement ;
-                       rdfs:range piirrite:Importance ;
-                       rdfs:comment "Lie une exigence à son importance."@fr ,
-                                    "Links a requirement to its importance"@en ;
-                       rdfs:label "a pour importance"@fr ,
-                                  "has importance"@en .
 
 
 ###  https://w3id.org/piirrite/core#hasOperator
@@ -237,17 +215,34 @@ geo:sfIntersects rdf:type owl:ObjectProperty .
 #    Data properties
 #################################################################
 
+###  https://w3id.org/piirrite/core#hasFlexibility
+piirrite:hasFlexibility rdf:type owl:DatatypeProperty ,
+                                 owl:FunctionalProperty ;
+                        rdfs:domain piirrite:Requirement ;
+                        rdfs:range piirrite:FlexibilityLevel ;
+                        rdfs:comment "Lie une exigence à sa flexibilité : un réel entre 0 et 1 représentant la tolérance admise lors du matching avec les propriétés contextuelles de l'environnement. Littéral sans enveloppe : une flexibilité ne porte rien d'autre que sa valeur."@fr ,
+                                     "Links a requirement to its flexibility: a real number between 0 and 1 representing the tolerance allowed when matching contextual environmental properties. A plain literal, without a wrapper: a flexibility carries nothing besides its value."@en ;
+                        rdfs:label "a pour flexibilité"@fr ,
+                                   "has flexibility"@en .
+
+
+###  https://w3id.org/piirrite/core#hasImportance
+piirrite:hasImportance rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain piirrite:Requirement ;
+                       rdfs:range piirrite:ImportanceLevel ;
+                       rdfs:comment "Lie une exigence à son importance : un réel entre 0 et 1, ou INF si l'exigence doit obligatoirement être respectée lors de la génération d'itinéraires. Littéral sans enveloppe : une importance ne porte rien d'autre que sa valeur."@fr ,
+                                    "Links a requirement to its importance: a real number between 0 and 1, or INF if the requirement must be met when generating itineraries. A plain literal, without a wrapper: an importance carries nothing besides its value."@en ;
+                       rdfs:label "a pour importance"@fr ,
+                                  "has importance"@en .
+
+
 ###  https://w3id.org/piirrite/core#hasValue
 piirrite:hasValue rdf:type owl:DatatypeProperty ;
-                  rdfs:domain [ rdf:type owl:Class ;
-                                owl:unionOf ( piirrite:Flexibility
-                                              piirrite:Importance
-                                              piirrite:RequiredValue
-                                            )
-                              ] ;
+                  rdfs:domain piirrite:RequiredValue ;
                   rdfs:range piirrite:ScalarValue ;
-                  rdfs:comment "Lie une enveloppe de valeur à sa valeur, un littéral scalaire (nombre, booléen ou texte). Une valeur exigée peut en porter plusieurs (ensemble de valeurs, pour l'opérateur IN)."@fr ,
-                               "Links a value wrapper to its value, a scalar literal (number, boolean or text). A required value may carry several of them (set of values, for the IN operator)."@en ;
+                  rdfs:comment "Lie une valeur exigée à sa valeur, un littéral scalaire (nombre, booléen ou texte). Une valeur exigée peut en porter plusieurs (ensemble de valeurs, pour l'opérateur IN)."@fr ,
+                               "Links a required value to its value, a scalar literal (number, boolean or text). A required value may carry several of them (set of values, for the IN operator)."@en ;
                   rdfs:label "a pour valeur"@fr ,
                              "has value"@en .
 
@@ -409,53 +404,6 @@ piirrite:DistanceType rdf:type owl:Class ;
                                  "Type de distance"@fr .
 
 
-###  https://w3id.org/piirrite/core#Flexibility
-piirrite:Flexibility rdf:type owl:Class ;
-                     rdfs:subClassOf [ rdf:type owl:Restriction ;
-                                       owl:onProperty piirrite:hasValue ;
-                                       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                       owl:onDataRange [ rdf:type rdfs:Datatype ;
-                                                         owl:onDatatype xsd:double ;
-                                                         owl:withRestrictions ( [ xsd:minInclusive 0.0
-                                                                                ]
-                                                                                [ xsd:maxInclusive 1.0
-                                                                                ]
-                                                                              )
-                                                       ]
-                                     ] ;
-                     rdfs:comment "A value wrapper representing the flexilibty of a requirement using a float between 0 and 1."@en ,
-                                  "Une enveloppe de valeur décrivant la flexibilité d'une exigence par un réel entre 0 et 1."@fr ;
-                     rdfs:label "Flexibility"@en ,
-                                "Flexibilité"@fr .
-
-
-###  https://w3id.org/piirrite/core#Importance
-piirrite:Importance rdf:type owl:Class ;
-                    rdfs:subClassOf [ rdf:type owl:Restriction ;
-                                      owl:onProperty piirrite:hasValue ;
-                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                      # un réel de [0, 1], ou INF pour une exigence obligatoire (ajouté le 2026-11-12)
-                                      owl:onDataRange [ rdf:type rdfs:Datatype ;
-                                                        owl:unionOf ( [ rdf:type rdfs:Datatype ;
-                                                                        owl:onDatatype xsd:double ;
-                                                                        owl:withRestrictions ( [ xsd:minInclusive 0.0
-                                                                                               ]
-                                                                                               [ xsd:maxInclusive 1.0
-                                                                                               ]
-                                                                                             )
-                                                                      ]
-                                                                      [ rdf:type rdfs:Datatype ;
-                                                                        owl:oneOf ( "INF"^^xsd:double )
-                                                                      ]
-                                                                    )
-                                                      ]
-                                    ] ;
-                    rdfs:comment "A value wrapper representing the importance of a requirement using a float between 0 and 1. The importance can also be equal to INF if the requirement is mandatory."@en ,
-                                 "Une enveloppe de valeur décrivant l'importance d'une exigence par un réel entre 0 et 1. L'importance peut également valoir INF si le besoin doit obligatoirement être respecté lors de la génération d'itinéraires."@fr ;
-                    rdfs:label "Importance"@en ,
-                               "Importance"@fr .
-
-
 ###  https://w3id.org/piirrite/core#LogicalOperator
 piirrite:LogicalOperator rdf:type owl:Class ;
                          owl:equivalentClass [ rdf:type owl:Class ;
@@ -555,14 +503,6 @@ piirrite:Requirement rdf:type owl:Class ;
                                        owl:allValuesFrom piirrite:Condition
                                      ] ,
                                      [ rdf:type owl:Restriction ;
-                                       owl:onProperty piirrite:hasFlexibility ;
-                                       owl:allValuesFrom piirrite:Flexibility
-                                     ] ,
-                                     [ rdf:type owl:Restriction ;
-                                       owl:onProperty piirrite:hasImportance ;
-                                       owl:allValuesFrom piirrite:Importance
-                                     ] ,
-                                     [ rdf:type owl:Restriction ;
                                        owl:onProperty piirrite:hasCondition ;
                                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                        owl:onClass piirrite:Condition
@@ -648,6 +588,44 @@ unit:M rdf:type owl:NamedIndividual .
 #################################################################
 #    Datatypes
 #################################################################
+
+###  https://w3id.org/piirrite/core#FlexibilityLevel
+piirrite:FlexibilityLevel rdf:type rdfs:Datatype ;
+                          owl:equivalentClass [ rdf:type rdfs:Datatype ;
+                                                owl:onDatatype xsd:double ;
+                                                owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:double
+                                                                       ]
+                                                                       [ xsd:maxInclusive "1.0"^^xsd:double
+                                                                       ]
+                                                                     )
+                                              ] ;
+                          rdfs:comment "The flexibility of a requirement: a real number between 0 (no tolerance) and 1."@en ,
+                                       "La flexibilité d'une exigence : un réel entre 0 (aucune tolérance) et 1."@fr ;
+                          rdfs:label "Flexibility level"@en ,
+                                     "Niveau de flexibilité"@fr .
+
+
+###  https://w3id.org/piirrite/core#ImportanceLevel
+piirrite:ImportanceLevel rdf:type rdfs:Datatype ;
+                         owl:equivalentClass [ rdf:type rdfs:Datatype ;
+                                               owl:unionOf ( [ rdf:type rdfs:Datatype ;
+                                                               owl:onDatatype xsd:double ;
+                                                               owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:double
+                                                                                      ]
+                                                                                      [ xsd:maxInclusive "1.0"^^xsd:double
+                                                                                      ]
+                                                                                    )
+                                                             ]
+                                                             [ rdf:type rdfs:Datatype ;
+                                                               owl:oneOf ( "INF"^^xsd:double )
+                                                             ]
+                                                           )
+                                             ] ;
+                         rdfs:comment "The importance of a requirement: a real number between 0 and 1, or INF if the requirement is mandatory (it must be met when generating itineraries)."@en ,
+                                      "L'importance d'une exigence : un réel entre 0 et 1, ou INF si l'exigence est obligatoire (elle doit être respectée lors de la génération d'itinéraires)."@fr ;
+                         rdfs:label "Importance level"@en ,
+                                    "Niveau d'importance"@fr .
+
 
 ###  https://w3id.org/piirrite/core#ScalarValue
 piirrite:ScalarValue rdf:type rdfs:Datatype ;

@@ -8,5 +8,5 @@ FROM <http://piirrite.univ-lyon1.fr/graph/templates>
 WHERE {
     ?profile a piirrite:UserProfile ;
              piirrite:hasRequirement ?requirement .
-    ?requirement piirrite:hasFlexibility/piirrite:hasValue ?flexibility .
+    ?requirement piirrite:hasFlexibility ?flexibility .
 }

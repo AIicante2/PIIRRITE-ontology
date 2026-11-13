@@ -52,20 +52,39 @@ t:ko-both-kinds a piirrite:AtomicCondition, piirrite:ComposedCondition ; test:ex
 
 t:ko-no-condition a piirrite:Requirement ; test:expected true ;
     rdfs:comment "exigence sans condition" ;
-    piirrite:hasImportance t:ok-importance .
+    piirrite:hasImportance "0.5"^^xsd:double .
 
-t:ko-importance-high a piirrite:Importance ; test:expected true ;
+t:ko-importance-high a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance hors de [0 ; 1]" ;
-    piirrite:hasValue "1.5"^^xsd:double .
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "1.5"^^xsd:double .
 
 # INF est admis (exigence obligatoire, voir conditions-ok.ttl) ; -INF et NaN ne le sont pas
-t:ko-importance-minus-inf a piirrite:Importance ; test:expected true ;
+t:ko-importance-minus-inf a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance -INF" ;
-    piirrite:hasValue "-INF"^^xsd:double .
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "-INF"^^xsd:double .
 
-t:ko-importance-nan a piirrite:Importance ; test:expected true ;
+t:ko-importance-nan a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance NaN" ;
-    piirrite:hasValue "NaN"^^xsd:double .
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "NaN"^^xsd:double .
+
+# en Turtle, 0.5 sans type est un xsd:decimal, hors de piirrite:ImportanceLevel (xsd:double)
+t:ko-importance-decimal a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "importance en xsd:decimal (0.5 écrit sans type en Turtle)" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance 0.5 .
+
+t:ko-importance-wrapped a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "importance enveloppée dans un nœud (ancienne forme, avant la 1.1.0)" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance [ piirrite:hasValue "0.5"^^xsd:double ] .
+
+t:ko-flexibility-high a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "flexibilité hors de [0 ; 1]" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasFlexibility "1.2"^^xsd:double .
 
 t:ko-value-two-properties a saref:PropertyValue ; test:expected true ;
     rdfs:comment "valeur rattachée à deux propriétés (RCQ_3)" ;
@@ -102,7 +121,7 @@ t:ko-distance-in-cm a piirrite:DistanceFactor ; test:expected true ;
 t:ko-two-importances a piirrite:Requirement ; test:expected true ;
     rdfs:comment "deux importances (hasImportance est fonctionnelle)" ;
     piirrite:hasCondition t:ok-atom-1 ;
-    piirrite:hasImportance t:ok-importance, t:ok-importance-2 .
+    piirrite:hasImportance "0.5"^^xsd:double, "0.7"^^xsd:double .
 
 t:ko-self-operand a piirrite:ComposedCondition ; test:expected true ;
     rdfs:comment "condition opérande d'elle-même (hasOperand asymétrique)" ;
@@ -135,11 +154,9 @@ t:ko-context-not-an-area a saref:FeatureOfInterest ; test:expected true ;
 # Nœuds conformes utilisés par les cas ci-dessus
 t:interval-1 a time:Interval .
 t:interval-2 a time:Interval .
-t:ok-importance a piirrite:Importance ; piirrite:hasValue "0.5"^^xsd:double .
 t:value-steps a piirrite:RequiredValue ; piirrite:hasValue "steps" .
 t:value-50 a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal .
 t:value-5000-cm a piirrite:RequiredValue ; piirrite:hasValue "5000"^^xsd:decimal ; saref:isMeasuredIn unit:CentiM .
-t:ok-importance-2 a piirrite:Importance ; piirrite:hasValue "0.7"^^xsd:double .
 t:ok-atom-1 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;
     piirrite:hasOperator piirrite:EQUALS ; piirrite:hasRequiredValue t:value-steps .
 t:ok-atom-2 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;

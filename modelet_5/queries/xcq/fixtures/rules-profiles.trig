@@ -107,24 +107,18 @@
 
     profile:a\/requirement\/1 a piirrite:Requirement ;
         piirrite:hasCondition rule:no-stairs ;
-        piirrite:hasImportance profile:a\/requirement\/1\/importance ;
-        piirrite:hasFlexibility profile:a\/requirement\/1\/flexibility .
-    profile:a\/requirement\/1\/importance a piirrite:Importance ; piirrite:hasValue "INF"^^xsd:double .
-    profile:a\/requirement\/1\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.0"^^xsd:double .
+        piirrite:hasImportance "INF"^^xsd:double ;
+        piirrite:hasFlexibility "0.0"^^xsd:double .
 
     profile:a\/requirement\/2 a piirrite:Requirement ;
         piirrite:hasCondition rule:smooth ;
-        piirrite:hasImportance profile:a\/requirement\/2\/importance ;
-        piirrite:hasFlexibility profile:a\/requirement\/2\/flexibility .
-    profile:a\/requirement\/2\/importance a piirrite:Importance ; piirrite:hasValue "0.8"^^xsd:double .
-    profile:a\/requirement\/2\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.3"^^xsd:double .
+        piirrite:hasImportance "0.8"^^xsd:double ;
+        piirrite:hasFlexibility "0.3"^^xsd:double .
 
     profile:a\/requirement\/3 a piirrite:Requirement ;
         piirrite:hasCondition rule:near-bench ;
-        piirrite:hasImportance profile:a\/requirement\/3\/importance ;
-        piirrite:hasFlexibility profile:a\/requirement\/3\/flexibility .
-    profile:a\/requirement\/3\/importance a piirrite:Importance ; piirrite:hasValue "0.4"^^xsd:double .
-    profile:a\/requirement\/3\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.6"^^xsd:double .
+        piirrite:hasImportance "0.4"^^xsd:double ;
+        piirrite:hasFlexibility "0.6"^^xsd:double .
 
     # Profil B : partage « sans escalier » avec A (importance différente) ; allergie au pollen obligatoire
     profile:b a piirrite:UserProfile ;
@@ -133,24 +127,18 @@
 
     profile:b\/requirement\/1 a piirrite:Requirement ;
         piirrite:hasCondition rule:no-stairs ;
-        piirrite:hasImportance profile:b\/requirement\/1\/importance ;
-        piirrite:hasFlexibility profile:b\/requirement\/1\/flexibility .
-    profile:b\/requirement\/1\/importance a piirrite:Importance ; piirrite:hasValue "0.9"^^xsd:double .
-    profile:b\/requirement\/1\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.2"^^xsd:double .
+        piirrite:hasImportance "0.9"^^xsd:double ;
+        piirrite:hasFlexibility "0.2"^^xsd:double .
 
     profile:b\/requirement\/2 a piirrite:Requirement ;
         piirrite:hasCondition rule:smooth-and-lit ;
-        piirrite:hasImportance profile:b\/requirement\/2\/importance ;
-        piirrite:hasFlexibility profile:b\/requirement\/2\/flexibility .
-    profile:b\/requirement\/2\/importance a piirrite:Importance ; piirrite:hasValue "0.5"^^xsd:double .
-    profile:b\/requirement\/2\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.5"^^xsd:double .
+        piirrite:hasImportance "0.5"^^xsd:double ;
+        piirrite:hasFlexibility "0.5"^^xsd:double .
 
     profile:b\/requirement\/3 a piirrite:Requirement ;
         piirrite:hasCondition rule:low-pollen ;
-        piirrite:hasImportance profile:b\/requirement\/3\/importance ;
-        piirrite:hasFlexibility profile:b\/requirement\/3\/flexibility .
-    profile:b\/requirement\/3\/importance a piirrite:Importance ; piirrite:hasValue "INF"^^xsd:double .
-    profile:b\/requirement\/3\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.0"^^xsd:double .
+        piirrite:hasImportance "INF"^^xsd:double ;
+        piirrite:hasFlexibility "0.0"^^xsd:double .
 
     # Profil C : une seule exigence, sans Condition commune avec A
     profile:c a piirrite:UserProfile ;
@@ -159,8 +147,6 @@
 
     profile:c\/requirement\/1 a piirrite:Requirement ;
         piirrite:hasCondition rule:lit ;
-        piirrite:hasImportance profile:c\/requirement\/1\/importance ;
-        piirrite:hasFlexibility profile:c\/requirement\/1\/flexibility .
-    profile:c\/requirement\/1\/importance a piirrite:Importance ; piirrite:hasValue "0.3"^^xsd:double .
-    profile:c\/requirement\/1\/flexibility a piirrite:Flexibility ; piirrite:hasValue "0.7"^^xsd:double .
+        piirrite:hasImportance "0.3"^^xsd:double ;
+        piirrite:hasFlexibility "0.7"^^xsd:double .
 }

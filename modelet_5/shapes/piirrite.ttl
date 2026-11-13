@@ -73,19 +73,13 @@ shp:UserProfile a sh:NodeShape ;
 shp:Requirement a sh:NodeShape ;
     sh:targetClass piirrite:Requirement ;
     sh:property [ sh:path piirrite:hasCondition ; sh:minCount 1 ; sh:class piirrite:Condition ] ,
-                [ sh:path piirrite:hasImportance ; sh:maxCount 1 ; sh:class piirrite:Importance ] ,      # fonctionnelle
-                [ sh:path piirrite:hasFlexibility ; sh:maxCount 1 ; sh:class piirrite:Flexibility ] .   # fonctionnelle
-
-# un réel de [0, 1], ou INF pour une exigence obligatoire (bornes en xsd:double : comparées en décimal, NaN fait
-# planter pySHACL)
-shp:Importance a sh:NodeShape ;
-    sh:targetClass piirrite:Importance ;
-    sh:property [ sh:path piirrite:hasValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ;
-                  sh:or ( [ sh:minInclusive "0.0"^^xsd:double ; sh:maxInclusive "1.0"^^xsd:double ] [ sh:in ( "INF"^^xsd:double ) ] ) ] .
-
-shp:Flexibility a sh:NodeShape ;
-    sh:targetClass piirrite:Flexibility ;
-    sh:property [ sh:path piirrite:hasValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ;
+                # importance et flexibilité : des littéraux (fonctionnelles), sans enveloppe de valeur
+                # piirrite:ImportanceLevel : un réel de [0, 1], ou INF pour une exigence obligatoire (bornes en
+                # xsd:double : comparées en décimal, NaN fait planter pySHACL)
+                [ sh:path piirrite:hasImportance ; sh:maxCount 1 ; sh:datatype xsd:double ;
+                  sh:or ( [ sh:minInclusive "0.0"^^xsd:double ; sh:maxInclusive "1.0"^^xsd:double ] [ sh:in ( "INF"^^xsd:double ) ] ) ] ,
+                # piirrite:FlexibilityLevel : un réel de [0, 1]
+                [ sh:path piirrite:hasFlexibility ; sh:maxCount 1 ; sh:datatype xsd:double ;
                   sh:minInclusive "0.0"^^xsd:double ; sh:maxInclusive "1.0"^^xsd:double ] .
 
 shp:AtomicCondition a sh:NodeShape ;

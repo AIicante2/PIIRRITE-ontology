@@ -25,6 +25,6 @@ SELECT ?profile ?requirement
 FROM <http://piirrite.univ-lyon1.fr/graph/profiles>
 WHERE {
     ?profile piirrite:hasRequirement ?requirement .
-    ?requirement piirrite:hasImportance/piirrite:hasValue ?importance .
+    ?requirement piirrite:hasImportance ?importance .
     FILTER (?importance = "INF"^^xsd:double)
 }

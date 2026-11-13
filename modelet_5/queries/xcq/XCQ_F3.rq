@@ -27,7 +27,7 @@ FROM <http://piirrite.univ-lyon1.fr/graph/profiles>
 FROM <http://piirrite.univ-lyon1.fr/graph/environment>
 WHERE {
     profile:a piirrite:hasRequirement ?requirement .
-    ?requirement piirrite:hasImportance/piirrite:hasValue ?importance ;
+    ?requirement piirrite:hasImportance ?importance ;
                  piirrite:hasCondition ?root .
     FILTER (?importance = "INF"^^xsd:double)
     # forme traitée ici : NOT( feuilles EQUALS, éventuellement sous un OR ) ; le compilateur généralisera

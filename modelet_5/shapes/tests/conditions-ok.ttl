@@ -14,8 +14,8 @@ t:profile a piirrite:UserProfile ;
 
 # Une exigence, une condition composée qui réutilise une condition partagée : NOT(stairs)
 t:no-stairs a piirrite:Requirement ;
-    piirrite:hasImportance [ a piirrite:Importance ; piirrite:hasValue "1.0"^^xsd:double ] ;
-    piirrite:hasFlexibility [ a piirrite:Flexibility ; piirrite:hasValue "0.0"^^xsd:double ] ;
+    piirrite:hasImportance "1.0"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double ;
     piirrite:hasCondition t:not-stairs .
 
 t:not-stairs a piirrite:ComposedCondition ;
@@ -40,7 +40,7 @@ t:indoor-stairs a piirrite:AtomicCondition ;
 # PIIRRITE admet plusieurs conditions par exigence (Opaline n'en utilise qu'une : choix de mise en œuvre)
 # … et une importance INF : exigence obligatoire (admise par la TBox depuis le 2026-11-12)
 t:two-conditions a piirrite:Requirement ;
-    piirrite:hasImportance [ a piirrite:Importance ; piirrite:hasValue "INF"^^xsd:double ] ;
+    piirrite:hasImportance "INF"^^xsd:double ;
     piirrite:hasCondition t:smooth, t:near-bench .
 
 # Ensemble de valeurs admises (opérateur IN)
