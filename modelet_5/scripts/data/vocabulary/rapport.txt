@@ -1,0 +1,69 @@
+476 propriétés (156 curées, 320 non curées), 192 types d'entité, 237 valeurs admises ; définitions : PIIRRITE en 11, PIIRRITE fr 49, wiki en 734, wiki fr 430
+type fusionné : LockerRoom <- amenity=loker_room, amenity=locher_room
+type fusionné : ParkingEntrance <- amenity=parking_entrance, entrance=parking
+type fusionné : Corridor <- highway=corridor, room=corridor, indoor=corridor
+type fusionné : Elevator <- highway=elevator, building=elevator
+type fusionné : ConstructionSite <- building=construction, landuse=construction
+type fusionné : Classroom <- room=classroom, room=class
+type fusionné : Stairs <- room=stairs, indoor=stairs
+type fusionné : Door <- indoor=door, door=yes
+type fusionné : Platform <- railway=platform, public_transport=platform
+type fusionné : AssemblyPoint <- emergency=assembly_point, emergency=gathering_point
+nom imposé : meteo:cloud_cover_percent -> CloudCover
+nom imposé : meteo:humidity_percent -> Humidity
+nom imposé : meteo:precipitation_mm -> Precipitation
+nom imposé : meteo:pressure_hpa -> AtmosphericPressure
+nom imposé : meteo:temperature_c -> Temperature
+nom imposé : meteo:wind_speed_kmh -> WindSpeed
+nom imposé : osm:bench -> BenchPresence
+nom imposé : osm:bicycle_parking -> BicycleParkingType
+nom imposé : osm:bicycle_rental -> BicycleRentalType
+nom imposé : osm:bollard -> BollardType
+nom imposé : osm:building -> BuildingType
+nom imposé : osm:community_centre -> CommunityCentreType
+nom imposé : osm:crossing -> CrossingType
+nom imposé : osm:cycleway -> CyclewayType
+nom imposé : osm:door -> DoorType
+nom imposé : osm:drinking_water -> DrinkingWaterPresence
+nom imposé : osm:elevator -> ElevatorPresence
+nom imposé : osm:emergency -> EmergencyType
+nom imposé : osm:entrance -> EntranceType
+nom imposé : osm:exit -> ExitType
+nom imposé : osm:fast_food -> FastFoodType
+nom imposé : osm:footway -> FootwayType
+nom imposé : osm:healthcare -> HealthcareType
+nom imposé : osm:kerb -> KerbType
+nom imposé : osm:memorial -> MemorialType
+nom imposé : osm:museum -> MuseumType
+nom imposé : osm:office -> OfficeType
+nom imposé : osm:parking -> ParkingType
+nom imposé : osm:parking_space -> ParkingSpaceType
+nom imposé : osm:path -> PathType
+nom imposé : osm:roof -> RoofType
+nom imposé : osm:room -> RoomType
+nom imposé : osm:shelter -> ShelterPresence
+nom imposé : osm:shower -> ShowerPresence
+nom imposé : osm:sidewalk:both -> SidewalkBothSide
+nom imposé : osm:sidewalk:left -> SidewalkLeftSide
+nom imposé : osm:sidewalk:right -> SidewalkRightSide
+nom imposé : osm:social_facility -> SocialFacilityType
+nom imposé : osm:stairs -> StairsPresence
+nom imposé : osm:street_cabinet -> StreetCabinetType
+nom imposé : osm:toilets -> ToiletsPresence
+nom imposé : osm:traffic_signals -> TrafficSignalsType
+nom imposé : osm:wall -> WallType
+nom imposé : osm:water -> WaterType
+nom imposé : pollen:intensity -> PollenIntensity
+valeur inconnue (« ? ») : capacity x6
+hors énumération : fee : {'24/7': 1}
+valeur inconnue (« ? ») : female x45
+valeur inconnue (« ? ») : indoor x1
+hors énumération : indoor : {'no': 2}
+hors énumération : information : {'Badge pour -1': 2, 'exit only': 2, 'petit pour fauteuil roulant': 1}
+valeur inconnue (« ? ») : levels x1
+valeur inconnue (« ? ») : male x44
+nombre illisible : maxheight : {'default': 3}
+valeur inconnue (« ? ») : name x2
+booléen non conforme : toilets : {'menstrual_products': 2}
+hors énumération : vending : {'drinks, snacks, sandwiches': 1}
+valeur inconnue (« ? ») : wheelchair x21

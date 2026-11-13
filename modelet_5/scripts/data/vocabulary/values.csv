@@ -1,0 +1,238 @@
+key,value,label_fr,label_en
+wheelchair,yes,accessible,accessible
+wheelchair,no,inaccessible,not accessible
+wheelchair,limited,partiellement accessible,partially accessible
+wheelchair,designated,spécialement aménagé,designated
+surface,asphalt,enrobé,asphalt
+surface,concrete,béton,concrete
+surface,metal,métal,metal
+surface,paving_stones,pavés autobloquants,paving stones
+surface,compacted,stabilisé,compacted
+surface,grass,herbe,grass
+surface,wood,bois,wood
+surface,concrete:plates,dalles de béton,concrete plates
+surface,gravel,gravier,gravel
+surface,fine_gravel,gravillons,fine gravel
+surface,dirt,terre,dirt
+surface,shingle,galets,shingle
+surface,pebblestone,cailloux,pebblestone
+surface,woodchips,copeaux de bois,woodchips
+surface,grass_paver,dalles engazonnées,grass paver
+surface,sand,sable,sand
+surface,paved,revêtu,paved
+surface,stepping_stones,pas japonais,stepping stones
+surface,ground,sol naturel,ground
+surface,artificial_turf,gazon synthétique,artificial turf
+surface,rock,roche,rock
+surface,clay,terre battue,clay
+surface,tartan,tartan,tartan
+surface,sett,pavés taillés,sett
+surface,unhewn_cobblestone,pavés bruts,unhewn cobblestone
+surface,rubber,caoutchouc,rubber
+smoothness,excellent,excellente,excellent
+smoothness,good,bonne,good
+smoothness,intermediate,moyenne,intermediate
+smoothness,bad,mauvaise,bad
+smoothness,very_bad,très mauvaise,very bad
+access,yes,ouvert à tous,public
+access,no,interdit,no access
+access,private,privé,private
+access,permit,sur autorisation,permit
+access,permissive,toléré,permissive
+access,badge,sur badge,badge
+access,customers,clients,customers
+access,wheelchair,personnes en fauteuil,wheelchair users
+access,members,membres,members
+access,delivery,livraisons,delivery
+access,key,sur clé,key
+access,university,personnel universitaire,university
+sidewalk,no,aucun,none
+sidewalk,separate,cartographié à part,separate
+sidewalk,right,à droite,right
+sidewalk,left,à gauche,left
+sidewalk,both,des deux côtés,both
+crossing:markings,yes,marquée,marked
+crossing:markings,zebra,passage zébré,zebra
+crossing:markings,no,sans marquage,unmarked
+kerb,lowered,abaissée,lowered
+kerb,flush,affleurante,flush
+kerb,raised,haute,raised
+footway,sidewalk,trottoir,sidewalk
+footway,crossing,passage piéton,crossing
+footway,traffic_island,refuge,traffic island
+crossing,uncontrolled,non réglementée,uncontrolled
+crossing,marked,marquée,marked
+crossing,traffic_signals,à feux,traffic signals
+crossing,unmarked,non marquée,unmarked
+crossing,informal,informelle,informal
+crossing,bridge,par une passerelle,bridge
+tactile_paving,yes,présente,present
+tactile_paving,no,absente,absent
+tactile_paving,bad,en mauvais état,bad condition
+tactile_paving,guideway,bande de guidage,guideway
+tactile_paving,contrast,contrastée,contrast
+ramp,yes,présente,present
+ramp,no,absente,absent
+ramp,separate,cartographiée à part,separate
+handrail,yes,présente,present
+handrail,no,absente,absent
+handrail,both,des deux côtés,both sides
+outdoor,stairs,escalier extérieur,outdoor stairs
+outdoor,stair,escalier extérieur,outdoor stairs
+outdoor,yes,extérieur,outdoor
+bridge,yes,pont,bridge
+bridge,boardwalk,caillebotis,boardwalk
+tunnel,building_passage,passage sous bâtiment,building passage
+covered,yes,couvert,covered
+covered,no,à découvert,not covered
+covered,arcade,sous arcades,arcade
+shelter_type,public_transport,abri de transport en commun,public transport shelter
+shelter_type,lean_to,appentis,lean-to
+material,metal,métal,metal
+material,wood,bois,wood
+material,concrete,béton,concrete
+material,stone,pierre,stone
+material,rock,roche,rock
+material,steel,acier,steel
+material,plastic,plastique,plastic
+material,bronze,bronze,bronze
+bicycle,yes,autorisé,allowed
+bicycle,no,interdit,not allowed
+bicycle,designated,réservé,designated
+bicycle,dismount,pied à terre,dismount
+bicycle,destination,desserte locale,destination
+bicycle,permissive,toléré,permissive
+foot,yes,autorisé,allowed
+foot,no,interdit,not allowed
+foot,designated,réservé,designated
+foot,permit,sur autorisation,permit
+foot,permissive,toléré,permissive
+motor_vehicle,yes,autorisé,allowed
+motor_vehicle,no,interdit,not allowed
+motor_vehicle,private,privé,private
+motor_vehicle,destination,desserte locale,destination
+motor_vehicle,permissive,toléré,permissive
+motor_vehicle,permit,sur autorisation,permit
+cycleway,no,aucun,none
+cycleway,crossing,traversée cyclable,crossing
+service,parking_aisle,allée de parking,parking aisle
+service,driveway,accès privatif,driveway
+service,emergency_access,accès pompiers,emergency access
+service,drive-through,service au volant,drive-through
+service,crossover,raccordement,crossover
+service,siding,voie de garage,siding
+service,repair,réparation,repair
+service,alley,ruelle,alley
+parking,surface,en surface,surface
+parking,street_side,le long de la voie,street side
+parking,lane,sur la chaussée,lane
+parking,underground,souterrain,underground
+bicycle_parking,stands,arceaux,stands
+bicycle_parking,wall_loops,pince-roues,wall loops
+bicycle_parking,two-tier,à deux niveaux,two-tier
+bicycle_parking,bollard,potelets,bollard
+bicycle_parking,shed,abri fermé,shed
+bicycle_parking,anchors,points d'ancrage,anchors
+bicycle_parking,anchor,points d'ancrage,anchors
+bicycle_parking,building,dans un bâtiment,building
+bicycle_parking,rack,râtelier,rack
+fee,yes,payant,fee
+fee,no,gratuit,free
+surveillance,outdoor,extérieur,outdoor
+surveillance,public,espace public,public
+surveillance,indoor,intérieur,indoor
+surveillance:type,camera,caméra,camera
+surveillance:type,guard,gardien,guard
+information,board,panneau,board
+information,map,plan,map
+information,guidepost,poteau indicateur,guidepost
+artwork_type,sculpture,sculpture,sculpture
+artwork_type,mural,peinture murale,mural
+artwork_type,installation,installation,installation
+artwork_type,graffiti,graffiti,graffiti
+artwork_type,architecture,architecture,architecture
+sport,athletics,athlétisme,athletics
+sport,tennis,tennis,tennis
+sport,soccer,football,soccer
+sport,basketball,basket-ball,basketball
+sport,multi,multisport,multi-sport
+sport,beachvolleyball,beach-volley,beach volleyball
+sport,boules,boules,boules
+sport,swimming,natation,swimming
+sport,fitness,musculation,fitness
+sport,pelota,pelote basque,pelota
+sport,american_football,football américain,American football
+sport,table_tennis,tennis de table,table tennis
+sport,rugby_league,rugby à XIII,rugby league
+sport,rugby,rugby,rugby
+leaf_type,broadleaved,feuillu,broadleaved
+leaf_type,needleleaved,résineux,needleleaved
+leaf_cycle,deciduous,caduc,deciduous
+leaf_cycle,evergreen,persistant,evergreen
+automatic_door,no,non automatique,not automatic
+automatic_door,yes,automatique,automatic
+toilets:disposal,flush,à chasse d'eau,flush
+toilets:position,seated,assis,seated
+toilets:position,urinal,urinoir,urinal
+smoking,no,non-fumeur,no smoking
+smoking,outside,dehors uniquement,outside only
+internet_access,wlan,wifi,Wi-Fi
+recycling_type,container,conteneur,container
+wall,no,sans mur,no wall
+wall,yes,mur,wall
+wall,stone,pierre,stone
+wall,mesh,grillage,mesh
+wall,brick,brique,brick
+vending,drinks,boissons,drinks
+vending,snacks,en-cas,snacks
+vending,coffee,café,coffee
+vending,hot_drinks,boissons chaudes,hot drinks
+vending,food,nourriture,food
+vending,water,eau,water
+vending,sweets,confiseries,sweets
+vending,public_transport_tickets,titres de transport,public transport tickets
+vending,feminine_hygiene,protections périodiques,feminine hygiene
+cuisine,french,française,French
+cuisine,international,internationale,international
+cuisine,burger,burgers,burger
+cuisine,coffee_shop,café,coffee shop
+cuisine,sandwich,sandwichs,sandwich
+cuisine,pasta,pâtes,pasta
+cuisine,salad,salades,salad
+cuisine,pizza,pizza,pizza
+cuisine,regional,régionale,regional
+wind_direction,N,nord,north
+wind_direction,NE,nord-est,north-east
+wind_direction,E,est,east
+wind_direction,SE,sud-est,south-east
+wind_direction,S,sud,south
+wind_direction,SW,sud-ouest,south-west
+wind_direction,W,ouest,west
+wind_direction,NW,nord-ouest,north-west
+weather_condition,clear,ciel dégagé,clear
+weather_condition,partly_cloudy,partiellement nuageux,partly cloudy
+weather_condition,cloudy,nuageux,cloudy
+weather_condition,fog,brouillard,fog
+weather_condition,rain,pluie,rain
+weather_condition,thunderstorm,orage,thunderstorm
+pollen_type,graminées,graminées,grasses
+pollen_type,bouleau,bouleau,birch
+pollen_type,aulne,aulne,alder
+pollen_type,chêne,chêne,oak
+pollen_type,ambroisie,ambroisie,ragweed
+pollen_type,noisetier,noisetier,hazel
+bollard,fixed,fixe,fixed
+bollard,rising,escamotable,rising
+bollard,removable,amovible,removable
+access:disabled,yes,autorisé,allowed
+access:disabled,no,interdit,not allowed
+parking_space,disabled,réservée aux personnes handicapées,disabled
+parking_space,delivery,livraisons,delivery
+parking_space,normal,standard,normal
+ramp:wheelchair,yes,présente,present
+ramp:wheelchair,no,absente,absent
+ramp:wheelchair,separate,cartographiée à part,separate
+ramp:wheelchair,designated,spécialement aménagée,designated
+traffic_signals,signal,feux tricolores,signal
+traffic_signals,traffic_lights,feux tricolores,traffic lights
+traffic_signals,tram_priority,priorité tramway,tram priority
