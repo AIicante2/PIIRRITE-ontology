@@ -3,6 +3,7 @@
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix unit:     <http://qudt.org/vocab/unit/> .
 @prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
 @prefix t:        <http://example.org/piirrite-test/> .
 @prefix test:     <http://example.org/piirrite-test#> .
@@ -88,12 +89,57 @@ t:ko-distance-without-type a piirrite:DistanceFactor ; test:expected true ;
     rdfs:comment "facteur de distance sans type de distance" ;
     piirrite:hasRequiredValue t:value-50 .
 
+t:ko-distance-type-text a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "type de distance écrit en texte (c'est un individu de piirrite:DistanceType)" ;
+    piirrite:hasDistanceType "From bird's flight" ;
+    piirrite:hasRequiredValue t:value-50 .
+
+t:ko-distance-in-cm a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "valeur exigée d'un facteur de distance en centimètres (elle est en mètres)" ;
+    piirrite:hasDistanceType piirrite:STRAIGHT_LINE ;
+    piirrite:hasRequiredValue t:value-5000-cm .
+
+t:ko-two-importances a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "deux importances (hasImportance est fonctionnelle)" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance t:ok-importance, t:ok-importance-2 .
+
+t:ko-self-operand a piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "condition opérande d'elle-même (hasOperand asymétrique)" ;
+    piirrite:hasOperator piirrite:NOT ;
+    piirrite:hasOperand t:ko-self-operand .
+
+t:ko-mutual-operand-a a piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "deux conditions opérandes l'une de l'autre (hasOperand asymétrique)" ;
+    piirrite:hasOperator piirrite:NOT ;
+    piirrite:hasOperand t:ko-mutual-operand-b .
+
+t:ko-mutual-operand-b a piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "deux conditions opérandes l'une de l'autre (hasOperand asymétrique)" ;
+    piirrite:hasOperator piirrite:NOT ;
+    piirrite:hasOperand t:ko-mutual-operand-a .
+
+t:ko-value-two-units a piirrite:RequiredValue ; test:expected true ;
+    rdfs:comment "valeur exigée à deux unités" ;
+    piirrite:hasValue "0.6"^^xsd:decimal ;
+    saref:isMeasuredIn unit:M, unit:CentiM .
+
+t:ko-value-language-tag a piirrite:RequiredValue ; test:expected true ;
+    rdfs:comment "valeur exigée en texte à étiquette de langue (hors de piirrite:ScalarValue)" ;
+    piirrite:hasValue "steps"@en .
+
+t:ko-context-not-an-area a saref:FeatureOfInterest ; test:expected true ;
+    rdfs:comment "contextualisée par autre chose qu'une région d'intérêt" ;
+    piirrite:isContextualisedBy t:ok-atom-1 .
+
 # Nœuds conformes utilisés par les cas ci-dessus
 t:interval-1 a time:Interval .
 t:interval-2 a time:Interval .
 t:ok-importance a piirrite:Importance ; piirrite:hasValue "0.5"^^xsd:double .
 t:value-steps a piirrite:RequiredValue ; piirrite:hasValue "steps" .
 t:value-50 a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal .
+t:value-5000-cm a piirrite:RequiredValue ; piirrite:hasValue "5000"^^xsd:decimal ; saref:isMeasuredIn unit:CentiM .
+t:ok-importance-2 a piirrite:Importance ; piirrite:hasValue "0.7"^^xsd:double .
 t:ok-atom-1 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;
     piirrite:hasOperator piirrite:EQUALS ; piirrite:hasRequiredValue t:value-steps .
 t:ok-atom-2 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;

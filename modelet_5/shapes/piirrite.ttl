@@ -8,6 +8,7 @@
 @prefix time:     <http://www.w3.org/2006/time#> .
 @prefix saref:    <https://saref.etsi.org/core/> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix unit:     <http://qudt.org/vocab/unit/> .
 @prefix shp:      <http://piirrite.univ-lyon1.fr/shapes/core#> .
 
 # Formes SHACL de PIIRRITE : la TBox (et les restrictions de SAREF qu'elle réutilise) lue en monde fermé.
@@ -38,6 +39,12 @@ shp:AreaOfInterest a sh:NodeShape ;
     sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sf:Polygon ] ,
                 [ sh:path saref:hasPropertyValue ; sh:minCount 1 ; sh:class saref:PropertyValue ] .
 
+# Lien de contexte (domaine saref:FeatureOfInterest, portée AreaOfInterest)
+shp:ContextLink a sh:NodeShape ;
+    sh:targetSubjectsOf piirrite:isContextualisedBy ;
+    sh:class saref:FeatureOfInterest ;
+    sh:property [ sh:path piirrite:isContextualisedBy ; sh:class piirrite:AreaOfInterest ] .
+
 shp:NavigablePath a sh:NodeShape ;
     sh:targetClass piirrite:NavigablePath ;
     sh:property [ sh:path piirrite:passesBy ; sh:class piirrite:PointOfInterest ] .
@@ -66,8 +73,8 @@ shp:UserProfile a sh:NodeShape ;
 shp:Requirement a sh:NodeShape ;
     sh:targetClass piirrite:Requirement ;
     sh:property [ sh:path piirrite:hasCondition ; sh:minCount 1 ; sh:class piirrite:Condition ] ,
-                [ sh:path piirrite:hasImportance ; sh:class piirrite:Importance ] ,
-                [ sh:path piirrite:hasFlexibility ; sh:class piirrite:Flexibility ] .
+                [ sh:path piirrite:hasImportance ; sh:maxCount 1 ; sh:class piirrite:Importance ] ,      # fonctionnelle
+                [ sh:path piirrite:hasFlexibility ; sh:maxCount 1 ; sh:class piirrite:Flexibility ] .   # fonctionnelle
 
 # un réel de [0, 1], ou INF pour une exigence obligatoire (bornes en xsd:double : comparées en décimal, NaN fait
 # planter pySHACL)
@@ -92,15 +99,31 @@ shp:AtomicCondition a sh:NodeShape ;
 shp:ComposedCondition a sh:NodeShape ;
     sh:targetClass piirrite:ComposedCondition ;
     sh:property [ sh:path piirrite:hasOperand ; sh:minCount 1 ; sh:maxCount 2 ; sh:class piirrite:Condition ] ,
-                [ sh:path piirrite:hasOperator ; sh:minCount 1 ; sh:maxCount 1 ; sh:class piirrite:LogicalOperator ] .
+                [ sh:path piirrite:hasOperator ; sh:minCount 1 ; sh:maxCount 1 ; sh:class piirrite:LogicalOperator ] ;
+    # hasOperand est asymétrique (donc irréflexive) : ni A opérande de A, ni A et B opérandes l'un de l'autre
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Une condition ne peut pas être opérande d'une de ses opérandes, ni d'elle-même (hasOperand asymétrique)."@fr ;
+        sh:select """SELECT $this ?value WHERE {
+            $this <https://w3id.org/piirrite/core#hasOperand> ?value .
+            ?value <https://w3id.org/piirrite/core#hasOperand> $this .
+        }""" ] .
 
 shp:DistanceFactor a sh:NodeShape ;
     sh:targetClass piirrite:DistanceFactor ;
-    sh:property [ sh:path piirrite:hasDistanceType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+    sh:property [ sh:path piirrite:hasDistanceType ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( piirrite:ALONG_PATHS piirrite:PASSES_BY piirrite:STRAIGHT_LINE ) ] ,   # owl:oneOf
                 [ sh:path piirrite:hasOperator ; sh:maxCount 1 ; sh:class piirrite:ComparisonOperator ] ,
-                [ sh:path piirrite:hasRequiredValue ; sh:maxCount 1 ; sh:class piirrite:RequiredValue ] ,
+                [ sh:path piirrite:hasRequiredValue ; sh:maxCount 1 ; sh:class piirrite:RequiredValue ;
+                  sh:node shp:ValueInMetres ] ,                                  # ∀ hasRequiredValue.∀ isMeasuredIn.{M}
                 [ sh:path piirrite:passesBy ; sh:maxCount 1 ; sh:class piirrite:PointOfInterest ] .
+
+shp:ValueInMetres a sh:NodeShape ;
+    sh:property [ sh:path saref:isMeasuredIn ; sh:in ( unit:M ) ;
+                  sh:message "La valeur exigée d'un facteur de distance est en mètres."@fr ] .
 
 shp:RequiredValue a sh:NodeShape ;
     sh:targetClass piirrite:RequiredValue ;
-    sh:property [ sh:path piirrite:hasValue ; sh:minCount 1 ] .
+    sh:property [ sh:path piirrite:hasValue ; sh:minCount 1 ;                     # piirrite:ScalarValue
+                  sh:or ( [ sh:datatype xsd:boolean ] [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ]
+                          [ sh:datatype xsd:double ] [ sh:datatype xsd:string ] ) ] ,
+                [ sh:path saref:isMeasuredIn ; sh:maxCount 1 ] .

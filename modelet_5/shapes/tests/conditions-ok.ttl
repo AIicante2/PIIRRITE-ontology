@@ -1,6 +1,8 @@
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix saref:    <https://saref.etsi.org/core/> .
+@prefix unit:     <http://qudt.org/vocab/unit/> .
 @prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
 @prefix t:        <http://example.org/piirrite-test/> .
 
@@ -53,6 +55,7 @@ t:near-bench a piirrite:AtomicCondition ;
     piirrite:hasOperator piirrite:EQUALS ;
     piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "bench" ] ;
     piirrite:hasDistanceFactor [ a piirrite:DistanceFactor ;
-        piirrite:hasDistanceType "From bird's flight" ;
+        piirrite:hasDistanceType piirrite:STRAIGHT_LINE ;
         piirrite:hasOperator piirrite:GREATER_THAN ;
-        piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal ] ] .
+        piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal ;
+                                    saref:isMeasuredIn unit:M ] ] .

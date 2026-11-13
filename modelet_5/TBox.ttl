@@ -5,10 +5,11 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix qudt: <http://qudt.org/2.1/schema/qudt#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix saref: <https://saref.etsi.org/core/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -16,8 +17,8 @@
 @base <https://w3id.org/piirrite/core#> .
 
 <https://w3id.org/piirrite/core#> rdf:type owl:Ontology ;
-                                                owl:versionIRI <http://piirrite.univ-lyon1.fr/ontology/core/1.0.0> ;
-                                                owl:imports qudt: ,
+                                                owl:versionIRI <https://w3id.org/piirrite/core/1.0.0> ;
+                                                owl:imports <http://qudt.org/2.1/schema/qudt> ,
                                                             <http://schemas.opengis.net/geosparql/1.0/geosparql_vocab_all.rdf> ,
                                                             skos: ,
                                                             <https://saref.etsi.org/core/v4.1.1/> ;
@@ -29,6 +30,8 @@
                                                 dcterms:description "PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements."@en ,
                                                                     "PIIRRITE (Pedestrion InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensembe de questions de compétences qui reflètent des exigences utilisateurs."@fr ;
                                                 dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+                                                rdfs:comment "Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: the inheritance of a context area's values (property chain of piirrite:inheritsPropertyValue), sub-properties, an inverse, functional and asymmetric properties, disjoint unions and distinct operators. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion."@en ,
+                                                             "Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : l'héritage des valeurs d'une zone de contexte (chaîne de propriétés de piirrite:inheritsPropertyValue), des sous-propriétés, un inverse, des propriétés fonctionnelles et asymétriques, des unions disjointes et des opérateurs distincts. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion."@fr ;
                                                 dcterms:title "Ontologie PIIRRITE Core"@fr ,
                                                               "PIIRRITE Core Ontology"@en ;
                                                 vann:preferredNamespacePrefix "piirrite" ;
@@ -60,7 +63,8 @@ piirrite:hasCondition rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasDistanceFactor
-piirrite:hasDistanceFactor rdf:type owl:ObjectProperty ;
+piirrite:hasDistanceFactor rdf:type owl:ObjectProperty ,
+                                    owl:FunctionalProperty ;
                            rdfs:domain piirrite:AtomicCondition ;
                            rdfs:range piirrite:DistanceFactor ;
                            rdfs:comment "Lie une condition atomique à un facteur de distance."@fr ,
@@ -70,7 +74,8 @@ piirrite:hasDistanceFactor rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasFlexibility
-piirrite:hasFlexibility rdf:type owl:ObjectProperty ;
+piirrite:hasFlexibility rdf:type owl:ObjectProperty ,
+                                 owl:FunctionalProperty ;
                         rdfs:domain piirrite:Requirement ;
                         rdfs:range piirrite:Flexibility ;
                         rdfs:comment "Lie une exigence à un réel entre 0 et 1 représentant le niveau de flexibilité que doit fournir le matching avec les propriétés contextuelles de l'environnement."@fr ,
@@ -80,7 +85,8 @@ piirrite:hasFlexibility rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasImportance
-piirrite:hasImportance rdf:type owl:ObjectProperty ;
+piirrite:hasImportance rdf:type owl:ObjectProperty ,
+                                owl:FunctionalProperty ;
                        rdfs:domain piirrite:Requirement ;
                        rdfs:range piirrite:Importance ;
                        rdfs:comment "Lie une exigence à son importance."@fr ,
@@ -90,7 +96,8 @@ piirrite:hasImportance rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasOperator
-piirrite:hasOperator rdf:type owl:ObjectProperty ;
+piirrite:hasOperator rdf:type owl:ObjectProperty ,
+                              owl:FunctionalProperty ;
                      rdfs:domain [ rdf:type owl:Class ;
                                    owl:unionOf ( piirrite:Condition
                                                  piirrite:DistanceFactor
@@ -104,7 +111,8 @@ piirrite:hasOperator rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasOperand
-piirrite:hasOperand rdf:type owl:ObjectProperty ;
+piirrite:hasOperand rdf:type owl:ObjectProperty ,
+                             owl:AsymmetricProperty ;
                     rdfs:domain piirrite:ComposedCondition ;
                     rdfs:range piirrite:Condition ;
                     rdfs:comment "Lie une condition composée à l'un de ses opérandes."@fr ,
@@ -114,7 +122,8 @@ piirrite:hasOperand rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasRequiredValue
-piirrite:hasRequiredValue rdf:type owl:ObjectProperty ;
+piirrite:hasRequiredValue rdf:type owl:ObjectProperty ,
+                                   owl:FunctionalProperty ;
                           rdfs:domain [ rdf:type owl:Class ;
                                         owl:unionOf ( piirrite:AtomicCondition
                                                       piirrite:DistanceFactor
@@ -138,7 +147,8 @@ piirrite:hasRequirement rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasTargetProperty
-piirrite:hasTargetProperty rdf:type owl:ObjectProperty ;
+piirrite:hasTargetProperty rdf:type owl:ObjectProperty ,
+                                    owl:FunctionalProperty ;
                            rdfs:domain piirrite:AtomicCondition ;
                            rdfs:range saref:Property ;
                            rdfs:comment "Lie une condition à la propriété contextuelle à laquelle elle se rapporte."@fr ,
@@ -148,7 +158,8 @@ piirrite:hasTargetProperty rdf:type owl:ObjectProperty ;
 
 
 ###  https://w3id.org/piirrite/core#hasTemporalValidity
-piirrite:hasTemporalValidity rdf:type owl:ObjectProperty ;
+piirrite:hasTemporalValidity rdf:type owl:ObjectProperty ,
+                                      owl:FunctionalProperty ;
                              rdfs:domain saref:PropertyValue ;
                              rdfs:range time:Interval ;
                              rdfs:comment "Lie une valeur de propriété saref à sa fenêtre de validité temporelle, i.e. l'interval temporel pendant lequel la valeur est considérée valide. En l'absence de fenêtre de validité temporelle, celle-ci est considérée éternelle."@fr ,
@@ -171,8 +182,55 @@ piirrite:passesBy rdf:type owl:ObjectProperty ;
                              "passes by"@en .
 
 
+###  https://w3id.org/piirrite/core#hasDistanceType
+piirrite:hasDistanceType rdf:type owl:ObjectProperty ,
+                                  owl:FunctionalProperty ;
+                         rdfs:domain piirrite:DistanceFactor ;
+                         rdfs:range piirrite:DistanceType ;
+                         rdfs:comment "Lie un facteur de distance à la façon dont la distance est calculée : à vol d'oiseau, en suivant les chemins, ou par la relation « passe par »."@fr ,
+                                      "Links a distance factor to the way the distance is computed: as the crow flies, along the paths, or through the 'passes by' relation."@en ;
+                         rdfs:label "a pour type de distance"@fr ,
+                                    "has distance type"@en .
+
+
+###  https://w3id.org/piirrite/core#isContextualisedBy
+piirrite:isContextualisedBy rdf:type owl:ObjectProperty ;
+                            rdfs:subPropertyOf geo:sfIntersects ;
+                            owl:inverseOf piirrite:contextualises ;
+                            rdfs:domain saref:FeatureOfInterest ;
+                            rdfs:range piirrite:AreaOfInterest ;
+                            rdfs:comment "Lie une entité à une région d'intérêt dont elle hérite le contexte : sa géométrie est contenue dans celle de la région ou en traverse l'intérieur (matrice DE-9IM T********). Le lien est un cas particulier de geo:sfIntersects. Il est matérialisé dans le graphe de connaissances ; la règle de dérivation (SPARQL CONSTRUCT, GeoSPARQL geof:relate) est publiée avec l'ontologie et précise quelles régions portent un contexte."@fr ,
+                                         "Links an entity to an area of interest whose context it inherits: its geometry lies within the area or crosses its interior (DE-9IM matrix T********). The link is a particular case of geo:sfIntersects. It is materialised in the knowledge graph; the derivation rule (SPARQL CONSTRUCT, GeoSPARQL geof:relate) is published with the ontology and states which areas carry a context."@en ;
+                            rdfs:label "est contextualisée par"@fr ,
+                                       "is contextualised by"@en .
+
+
+###  https://w3id.org/piirrite/core#contextualises
+piirrite:contextualises rdf:type owl:ObjectProperty ;
+                        rdfs:comment "Lie une région d'intérêt à une entité à laquelle elle transmet son contexte (inverse de « est contextualisée par »)."@fr ,
+                                     "Links an area of interest to an entity it passes its context on to (inverse of 'is contextualised by')."@en ;
+                        rdfs:label "contextualise"@fr ,
+                                   "contextualises"@en .
+
+
+###  https://w3id.org/piirrite/core#inheritsPropertyValue
+piirrite:inheritsPropertyValue rdf:type owl:ObjectProperty ;
+                               owl:propertyChainAxiom ( piirrite:isContextualisedBy
+                                                        saref:hasPropertyValue
+                                                      ) ;
+                               rdfs:range saref:PropertyValue ;
+                               rdfs:comment "Lie une entité à une valeur de propriété qu'elle hérite d'une région qui la contextualise (chaîne « est contextualisée par » puis saref:hasPropertyValue). Une condition s'évalue sur les valeurs propres de l'entité et sur ses valeurs héritées. Ce lien n'est pas matérialisé (il multiplierait les valeurs datées des zones par les arêtes qui les traversent) : un raisonneur l'infère, et le compilateur suit le chemin SPARQL équivalent. Le choix de la valeur retenue, quand plusieurs s'appliquent (valeur propre ou héritée, plusieurs régions, fenêtres de validité), relève de la couche applicative : c'est une règle non monotone, que OWL ne peut pas exprimer."@fr ,
+                                            "Links an entity to a property value it inherits from an area that contextualises it (chain 'is contextualised by' then saref:hasPropertyValue). A condition is evaluated on the entity's own values and on its inherited values. This link is not materialised (it would multiply the zones' timestamped values by the edges that cross them): a reasoner infers it, and the compiler follows the equivalent SPARQL path. Choosing the value that applies when several do (own or inherited value, several areas, validity windows) belongs to the application layer: it is a non-monotonic rule, which OWL cannot express."@en ;
+                               rdfs:label "hérite de la valeur de propriété"@fr ,
+                                          "inherits property value"@en .
+
+
 ###  https://saref.etsi.org/core/hasPropertyValue
 saref:hasPropertyValue rdf:type owl:ObjectProperty .
+
+
+###  https://saref.etsi.org/core/isMeasuredIn
+saref:isMeasuredIn rdf:type owl:ObjectProperty .
 
 
 ###  https://saref.etsi.org/core/isValueOfProperty
@@ -183,19 +241,13 @@ saref:isValueOfProperty rdf:type owl:ObjectProperty .
 geo:hasGeometry rdf:type owl:ObjectProperty .
 
 
+###  http://www.opengis.net/ont/geosparql#sfIntersects
+geo:sfIntersects rdf:type owl:ObjectProperty .
+
+
 #################################################################
 #    Data properties
 #################################################################
-
-###  https://w3id.org/piirrite/core#hasDistanceType
-piirrite:hasDistanceType rdf:type owl:DatatypeProperty ;
-                         rdfs:domain piirrite:DistanceFactor ;
-                         rdfs:range xsd:string ;
-                         rdfs:comment "Lie un facteur de distance à la façon dont elle est calculée, e.g. à vol d'oiseau, en suivant les chemins humains, en utilisant la propriété 'passe par'."@fr ,
-                                      "Links a distance factor to the way it is computed, e.g. from bird flight, by following humain pathways, by using the 'passes by' property."@en ;
-                         rdfs:label "a pour type de distance"@fr ,
-                                    "has distance type"@en .
-
 
 ###  https://w3id.org/piirrite/core#hasValue
 piirrite:hasValue rdf:type owl:DatatypeProperty ;
@@ -205,8 +257,9 @@ piirrite:hasValue rdf:type owl:DatatypeProperty ;
                                               piirrite:RequiredValue
                                             )
                               ] ;
-                  rdfs:comment "Lie une enveloppe de valeur à sa valeur. Une valeur exigée peut en porter plusieurs (ensemble de valeurs, pour l'opérateur IN)."@fr ,
-                               "Links a value wrapper to its value. A required value may carry several of them (set of values, for the IN operator)."@en ;
+                  rdfs:range piirrite:ScalarValue ;
+                  rdfs:comment "Lie une enveloppe de valeur à sa valeur, un littéral scalaire (nombre, booléen ou texte). Une valeur exigée peut en porter plusieurs (ensemble de valeurs, pour l'opérateur IN)."@fr ,
+                               "Links a value wrapper to its value, a scalar literal (number, boolean or text). A required value may carry several of them (set of values, for the IN operator)."@en ;
                   rdfs:label "a pour valeur"@fr ,
                              "has value"@en .
 
@@ -230,8 +283,8 @@ piirrite:AreaOfInterest rdf:type owl:Class ;
                                         ] ;
                         owl:disjointWith piirrite:PointOfInterest ,
                                          piirrite:PolylineOfInterest ;
-                        rdfs:comment "A 2D area over a geographic space represented as a polygon and contextualised by properties which are inherited by all context-faring entities contained within the area"@en ,
-                                     "Une région 2D d'un espace géographique représentée par un polygon et contextualisée par des propriétés qui sont hérités par toutes les entitées porteuses de contexte contenues dans la région"@fr ;
+                        rdfs:comment "A 2D area over a geographic space, represented as a polygon and contextualised by properties. Its property values are inherited by the entities it contextualises (piirrite:isContextualisedBy), through piirrite:inheritsPropertyValue."@en ,
+                                     "Une région 2D d'un espace géographique, représentée par un polygone et contextualisée par des propriétés. Ses valeurs de propriété sont héritées par les entités qu'elle contextualise (piirrite:isContextualisedBy), par piirrite:inheritsPropertyValue."@fr ;
                         rdfs:label "Area of Interest"@en ,
                                    "Région d'intérêt"@fr .
 
@@ -259,7 +312,6 @@ piirrite:AtomicCondition rdf:type owl:Class ;
                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                            owl:onClass piirrite:RequiredValue
                                          ] ;
-                         owl:disjointWith piirrite:ComposedCondition ;
                          rdfs:comment "A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint."@en ,
                                       "Une condition qu'un élément spatial doit respecter pour être considéré valide du point de vue de la propriété correspondante."@fr ;
                          rdfs:label "Atomic condition"@en ,
@@ -308,11 +360,9 @@ piirrite:ComposedCondition rdf:type owl:Class ;
 
 ###  https://w3id.org/piirrite/core#Condition
 piirrite:Condition rdf:type owl:Class ;
-                   owl:equivalentClass [ rdf:type owl:Class ;
-                                         owl:unionOf ( piirrite:AtomicCondition
-                                                       piirrite:ComposedCondition
-                                                     )
-                                       ] ;
+                   owl:disjointUnionOf ( piirrite:AtomicCondition
+                                         piirrite:ComposedCondition
+                                       ) ;
                    rdfs:comment "A condition that a spatial element should meet in order to be considered valid."@en ,
                                 "Une condition qu'un élément spatial doit respecter pour être considéré valide."@fr ;
                    rdfs:label "Condition"@en ,
@@ -334,17 +384,41 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                         [ rdf:type owl:Restriction ;
                                           owl:onProperty piirrite:hasDistanceType ;
                                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                          owl:onDataRange xsd:string
+                                          owl:onClass piirrite:DistanceType
                                         ] ,
                                         [ rdf:type owl:Restriction ;
                                           owl:onProperty piirrite:hasRequiredValue ;
                                           owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                           owl:onClass piirrite:RequiredValue
+                                        ] ,
+                                        # la valeur exigée d'un facteur de distance est en mètres (comme geof:distance)
+                                        [ rdf:type owl:Restriction ;
+                                          owl:onProperty piirrite:hasRequiredValue ;
+                                          owl:allValuesFrom [ rdf:type owl:Restriction ;
+                                                              owl:onProperty saref:isMeasuredIn ;
+                                                              owl:allValuesFrom [ rdf:type owl:Class ;
+                                                                                  owl:oneOf ( unit:M )
+                                                                                ]
+                                                            ]
                                         ] ;
                         rdfs:comment "A distance factor for the corresponding condition to be considered respected."@en ,
                                      "Un facteur de distance pour que la condition correspondante soit considérée respectée."@fr ;
                         rdfs:label "Distance factor"@en ,
                                    "Facteur de distance"@fr .
+
+
+###  https://w3id.org/piirrite/core#DistanceType
+piirrite:DistanceType rdf:type owl:Class ;
+                      owl:equivalentClass [ rdf:type owl:Class ;
+                                            owl:oneOf ( piirrite:ALONG_PATHS
+                                                        piirrite:PASSES_BY
+                                                        piirrite:STRAIGHT_LINE
+                                                      )
+                                          ] ;
+                      rdfs:comment "The way the distance of a distance factor is computed. Like the operators, the distance types are fixed by the ontology: they define how a condition is matched."@en ,
+                                   "La façon dont est calculée la distance d'un facteur de distance. Comme les opérateurs, les types de distance sont fixés par l'ontologie : ils définissent la façon d'évaluer une condition."@fr ;
+                      rdfs:label "Distance type"@en ,
+                                 "Type de distance"@fr .
 
 
 ###  https://w3id.org/piirrite/core#Flexibility
@@ -420,11 +494,9 @@ piirrite:NavigablePath rdf:type owl:Class ;
 
 ###  https://w3id.org/piirrite/core#Operator
 piirrite:Operator rdf:type owl:Class ;
-                  owl:equivalentClass [ rdf:type owl:Class ;
-                                        owl:unionOf ( piirrite:ComparisonOperator
-                                                      piirrite:LogicalOperator
-                                                    )
-                                      ] ;
+                  owl:disjointUnionOf ( piirrite:ComparisonOperator
+                                        piirrite:LogicalOperator
+                                      ) ;
                   rdfs:comment "A comparison or logical operator."@en ,
                                "Un opérateur logique ou de comparaison."@fr ;
                   rdfs:label "Operator"@en ,
@@ -475,10 +547,15 @@ piirrite:RequiredValue rdf:type owl:Class ;
                        rdfs:subClassOf [ rdf:type owl:Restriction ;
                                          owl:onProperty piirrite:hasValue ;
                                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                         owl:onDataRange xsd:anySimpleType
+                                         owl:onDataRange piirrite:ScalarValue
+                                       ] ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty saref:isMeasuredIn ;
+                                         owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onClass saref:UnitOfMeasure
                                        ] ;
-                       rdfs:comment "A value wrapper specifying the value a contextual property must take for a condition to be satisfied (e.g. 60), or the set of admissible values when the operator is IN (e.g. \"low\", \"none\")."@en ,
-                                    "Une enveloppe de valeur précisant la valeur que doit prendre une propriété contextuelle pour qu'une condition soit satisfaite (ex. 60), ou l'ensemble des valeurs admises quand l'opérateur est IN (ex. \"low\", \"none\")."@fr ;
+                       rdfs:comment "A value wrapper specifying the value a contextual property must take for a condition to be satisfied (e.g. 0.6), or the set of admissible values when the operator is IN (e.g. \"low\", \"none\"). A quantitative required value is expressed in the canonical unit of the target property (qudt:applicableUnit in the vocabulary), stated by saref:isMeasuredIn. Observed values are converted into that same unit when the knowledge graph is built: required 60 cm is written 0.6 with unit:M, and is compared directly with an observed 0.6 m. The required value of a distance factor is in metres."@en ,
+                                    "Une enveloppe de valeur précisant la valeur que doit prendre une propriété contextuelle pour qu'une condition soit satisfaite (ex. 0,6), ou l'ensemble des valeurs admises quand l'opérateur est IN (ex. \"low\", \"none\"). Une valeur exigée quantitative est exprimée dans l'unité canonique de la propriété cible (qudt:applicableUnit dans le vocabulaire), indiquée par saref:isMeasuredIn. Les valeurs observées sont converties dans cette même unité à la construction du graphe de connaissances : 60 cm exigés s'écrivent 0.6 avec unit:M, et se comparent directement à 0,6 m observés. La valeur exigée d'un facteur de distance est en mètres."@fr ;
                        rdfs:label "Required value"@en ,
                                   "Valeur exigée"@fr .
 
@@ -572,9 +649,78 @@ saref:PropertyValue rdf:type owl:Class ;
                                     ] .
 
 
+###  https://saref.etsi.org/core/UnitOfMeasure
+saref:UnitOfMeasure rdf:type owl:Class .
+
+
+###  http://qudt.org/vocab/unit/M
+unit:M rdf:type owl:NamedIndividual .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  https://w3id.org/piirrite/core#ScalarValue
+piirrite:ScalarValue rdf:type rdfs:Datatype ;
+                     owl:equivalentClass [ rdf:type rdfs:Datatype ;
+                                           owl:unionOf ( xsd:boolean
+                                                         xsd:decimal
+                                                         xsd:double
+                                                         xsd:string
+                                                       )
+                                         ] ;
+                     rdfs:comment "A scalar literal carried by a value wrapper: a number (decimal, including integers, or double, including INF), a boolean, or a text (an enumeration value is written as the notation of its concept in the vocabulary). These are the datatypes of the observed values, as declared by the property sheets of the vocabulary."@en ,
+                                  "Un littéral scalaire porté par une enveloppe de valeur : un nombre (décimal, entiers compris, ou double, INF compris), un booléen, ou un texte (une valeur d'énumération s'écrit par la notation de son concept dans le vocabulaire). Ce sont les types des valeurs observées, tels que les déclarent les fiches de propriétés du vocabulaire."@fr ;
+                     rdfs:label "Scalar value"@en ,
+                                "Valeur scalaire"@fr .
+
+
 #################################################################
 #    Individuals
 #################################################################
+
+###  Les opérateurs et les types de distance sont deux à deux distincts (OWL ne présuppose pas l'unicité des noms)
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( piirrite:AND
+                        piirrite:NOT
+                        piirrite:OR
+                        piirrite:EQUALS
+                        piirrite:GREATER_THAN
+                        piirrite:IN
+                        piirrite:LESS_THAN
+                        piirrite:ALONG_PATHS
+                        piirrite:PASSES_BY
+                        piirrite:STRAIGHT_LINE
+                      )
+] .
+
+
+###  https://w3id.org/piirrite/core#ALONG_PATHS
+piirrite:ALONG_PATHS rdf:type owl:NamedIndividual ,
+                              piirrite:DistanceType ;
+                     rdfs:comment "Distance along the navigation graph (shortest path over the navigable paths)."@en ,
+                                  "Distance le long du graphe de navigation (plus court chemin sur les chemins navigables)."@fr ;
+                     rdfs:label "along paths"@en ,
+                                "en suivant les chemins"@fr .
+
+
+###  https://w3id.org/piirrite/core#PASSES_BY
+piirrite:PASSES_BY rdf:type owl:NamedIndividual ,
+                            piirrite:DistanceType ;
+                   rdfs:comment "Zero distance when the navigable path passes by the point of interest (piirrite:passesBy); no required value is then needed."@en ,
+                                "Distance nulle quand le chemin navigable passe par le point d'intérêt (piirrite:passesBy) ; aucune valeur exigée n'est alors nécessaire."@fr ;
+                   rdfs:label "passes by"@en ,
+                              "par la relation « passe par »"@fr .
+
+
+###  https://w3id.org/piirrite/core#STRAIGHT_LINE
+piirrite:STRAIGHT_LINE rdf:type owl:NamedIndividual ,
+                                piirrite:DistanceType ;
+                       rdfs:comment "Straight-line (as the crow flies) distance between geometries (geof:distance, in metres)."@en ,
+                                    "Distance à vol d'oiseau entre les géométries (geof:distance, en mètres)."@fr ;
+                       rdfs:label "as the crow flies"@en ,
+                                  "à vol d'oiseau"@fr .
 
 ###  https://w3id.org/piirrite/core#AND
 piirrite:AND rdf:type owl:NamedIndividual ,
