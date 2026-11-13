@@ -232,6 +232,14 @@ Which edges cross a pollen area with an intensity above 0.5 on 20 April 2026?
 
 *Expected answer:* `lignes = 2` — [`XCQ_D5.rq`](../modelet_5/queries/xcq/XCQ_D5.rq)
 
+### $XCQ_{D6}$
+Are the context links of the graph exactly those defined by the published rule?
+*Les liens de contexte du graphe sont-ils exactement ceux que définit la règle publiée ?*
+
+*Checks:* rules/context-links.rq (geof:relate en T********) contre les piirrite:isContextualisedBy matérialisés par context.py, dans les deux sens.
+
+*Expected answer:* `lignes = 0` — [`XCQ_D6.rq`](../modelet_5/queries/xcq/XCQ_D6.rq)
+
 # Group E — Requirements and shared Conditions
 *Exigences et Conditions partagées (jeu d’essai)*
 
@@ -299,6 +307,14 @@ Which profiles share at least one Condition with a given profile?
 
 *Expected answer:* `lignes = 1` — [`XCQ_E8.rq`](../modelet_5/queries/xcq/XCQ_E8.rq)
 
+### $XCQ_{E9}$
+Which required values are not in the canonical unit of their target property?
+*Quelles valeurs exigées ne sont pas dans l'unité canonique de leur propriété cible ?*
+
+*Checks:* hypothèse d'unités de la TBox (piirrite:RequiredValue) : une valeur exigée quantitative porte saref:isMeasuredIn, égale au qudt:applicableUnit de la propriété visée (ou unit:M pour un facteur de distance), si bien que la comparaison à la valeur observée est directe.
+
+*Expected answer:* `lignes = 0` — [`XCQ_E9.rq`](../modelet_5/queries/xcq/XCQ_E9.rq)
+
 # Group F — Matching requirements with the environment
 *Rencontre exigences × environnement (compilateur)*
 
@@ -330,7 +346,7 @@ For a profile, which edges break a mandatory requirement?
 Does a condition on a context area apply to the edges crossing it?
 *Une condition sur une zone de contexte s'applique-t-elle aux arêtes qui la traversent ?*
 
-*Checks:* « Peu de pollen » (profil B, obligatoire) le 20 avril 2026 : zones où elle est fausse et arêtes concernées.
+*Checks:* « Peu de pollen » (profil B, obligatoire) le 20 avril 2026 : zones où elle est fausse et arêtes concernées, par les valeurs héritées (chemin piirrite:isContextualisedBy/saref:hasPropertyValue, équivalent SPARQL de piirrite:inheritsPropertyValue).
 
 *Expected answer:* `lignes = 2` — [`XCQ_F4.rq`](../modelet_5/queries/xcq/XCQ_F4.rq)
 

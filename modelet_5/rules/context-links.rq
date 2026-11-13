@@ -1,0 +1,34 @@
+# Règle de dérivation des liens de contexte de PIIRRITE (modelet 5)
+# Derivation rule of PIIRRITE's context links
+#
+# Une entité est contextualisée par une région d'intérêt (piirrite:isContextualisedBy) quand sa géométrie traverse
+# l'intérieur de la région (matrice DE-9IM T******** : les intérieurs se coupent, ce qui couvre « contenue dans ») ;
+# elle hérite alors des valeurs de la région (piirrite:inheritsPropertyValue, chaîne de propriétés de la TBox).
+# Le lien est un cas particulier de geo:sfIntersects, écrit aussi pour les requêtes sans raisonneur.
+#
+# Choix de ce graphe de connaissances : seules les zones de contexte (pollen, météo) transmettent leur contexte, et
+# seulement aux arêtes du graphe de navigation. Les propriétés d'une région OSM (un bâtiment, une salle) décrivent la
+# région elle-même, pas ce qu'elle contient : elles ne sont pas héritées.
+#
+# La règle se joue sur un magasin GeoSPARQL (geof:relate). `scripts/sources/context.py` la met en œuvre avec un
+# index spatial ; XCQ_D6 vérifie que les deux donnent les mêmes liens.
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+
+CONSTRUCT {
+    ?edge piirrite:isContextualisedBy ?zone ;
+          geo:sfIntersects ?zone .
+}
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+    VALUES ?kind { pcv:PollenZone pcv:WeatherZone }
+    ?zone a piirrite:AreaOfInterest ;
+          saref:hasFeatureKind ?kind ;
+          geo:hasGeometry/geo:asWKT ?zoneWkt .
+    ?edge a piirrite:NavigablePath ;
+          geo:hasGeometry/geo:asWKT ?edgeWkt .
+    FILTER (geof:relate(?edgeWkt, ?zoneWkt, "T********"))
+}

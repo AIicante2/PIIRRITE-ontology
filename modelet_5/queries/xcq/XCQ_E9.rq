@@ -1,0 +1,42 @@
+# XCQ_E9. Quelles valeurs exigées ne sont pas dans l'unité canonique de leur propriété cible ?
+# Which required values are not in the canonical unit of their target property?
+# Vérifie : hypothèse d'unités de la TBox (piirrite:RequiredValue) : une valeur exigée quantitative porte saref:isMeasuredIn, égale au qudt:applicableUnit de la propriété visée (ou unit:M pour un facteur de distance), si bien que la comparaison à la valeur observée est directe.
+# attendu : lignes = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+PREFIX unit:     <http://qudt.org/vocab/unit/>
+
+SELECT ?value ?expected ?unit
+FROM <http://piirrite.univ-lyon1.fr/graph/rules>
+FROM <http://piirrite.univ-lyon1.fr/vocabulary>
+WHERE {
+  {
+    ?condition a piirrite:AtomicCondition ;
+               piirrite:hasTargetProperty ?property ;
+               piirrite:hasRequiredValue ?value .
+    ?property qudt:applicableUnit ?expected .
+  } UNION {
+    ?factor a piirrite:DistanceFactor ;
+            piirrite:hasRequiredValue ?value .
+    BIND (unit:M AS ?expected)
+  }
+  OPTIONAL { ?value saref:isMeasuredIn ?unit }
+  FILTER (!BOUND(?unit) || ?unit != ?expected)
+}
+ORDER BY ?value

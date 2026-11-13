@@ -10,8 +10,8 @@
                             vocabulaire (`scripts/data/vocabulary/properties.csv`) et du GoT ;
   4. questions de compétence (`queries/*.rq`), exécutées avec pyoxigraph sur `ABox.trig` (graphes nommés, clauses
      FROM gardées comme pour Fuseki) ; les requêtes sur les profils sont aussi jouées sur le jeu d'essai
-     `conditions-ok.ttl` (sans FROM). Les fonctions GeoSPARQL `geof:distance` et `geof:sfIntersects` sont fournies ici
-     (shapely, distances en Lambert-93). rdflib n'est plus utilisé pour les requêtes : sur 465 000 triplets, son
+     `conditions-ok.ttl` (sans FROM). Les fonctions GeoSPARQL (`geof:distance`, `geof:relate`, `geof:sfIntersects`,
+     etc.) sont fournies ici (shapely, distances en Lambert-93). rdflib n'est plus utilisé pour les requêtes : sur 465 000 triplets, son
      ordre des motifs (il part de « ?x a piirrite:AreaOfInterest ») rendait certaines requêtes interminables ;
   5. questions de compétence étendues (`queries/xcq/XCQ_*.rq`, décrites dans `Competency Questions/XCQs.md`) : chaque
      requête porte sa réponse attendue (`# attendu : …`) et reçoit un verdict ; magasin = ABox, vocabulaire et jeu
@@ -195,7 +195,7 @@ def summarise(results: Graph, shapes: Graph, data: Graph, report: Report, exampl
     """Regroupe les résultats par (gravité, forme, chemin, message) avec quelques exemples."""
     parent = {ps: ns for ns, ps in shapes.subject_objects(SH.property)}
     groups: dict[tuple, list] = defaultdict(list)
-    for r in results.subjects(RDF.type, SH.ValidationResult):
+    for r in top_results(results):
         source = results.value(r, SH.sourceShape)
         node_shape = parent.get(source, source)
         key = (short(results.value(r, SH.resultSeverity), shapes), short(node_shape, shapes),
@@ -221,12 +221,19 @@ def run_shacl(data: Graph, shapes: Graph, ontology: Graph):
     return conforms, results
 
 
+def top_results(results: Graph) -> list:
+    """Les résultats de validation de premier niveau : pySHACL (mode avancé) rapporte aussi, en `sh:detail`, la
+    violation imbriquée d'un `sh:node`, attachée au nœud imbriqué ; ce n'est pas une violation de plus."""
+    details = set(results.objects(None, SH.detail))
+    return [r for r in results.subjects(RDF.type, SH.ValidationResult) if r not in details]
+
+
 def shape_tests(core: Graph, tbox: Graph, got: Graph, report: Report) -> bool:
     """Les jeux d'essai, complétés par le GoT (les propriétés visées y sont typées saref:Property)."""
     report.title('Jeux d’essai des formes de PIIRRITE (shapes/tests)')
     ok = Graph().parse(SHAPES / 'tests' / 'conditions-ok.ttl')
     conforms, results = run_shacl(ok + got, core, tbox)
-    flagged = {results.value(r, SH.focusNode) for r in results.subjects(RDF.type, SH.ValidationResult)}
+    flagged = {results.value(r, SH.focusNode) for r in top_results(results)}
     report(f'  conditions-ok.ttl : {"conforme" if conforms else "NON CONFORME"} '
            f'({len(flagged)} nœud(s) signalé(s), 0 attendu)')
     for node in sorted(flagged, key=str):
@@ -235,7 +242,7 @@ def shape_tests(core: Graph, tbox: Graph, got: Graph, report: Report) -> bool:
     ko = Graph().parse(SHAPES / 'tests' / 'conditions-ko.ttl')
     expected = set(ko.subjects(test.expected, Literal(True)))
     _, results = run_shacl(ko + got, core, tbox)
-    flagged_ko = {results.value(r, SH.focusNode) for r in results.subjects(RDF.type, SH.ValidationResult)}
+    flagged_ko = {results.value(r, SH.focusNode) for r in top_results(results)}
     caught, missed, extra = expected & flagged_ko, expected - flagged_ko, flagged_ko - expected
     report(f'  conditions-ko.ttl : {len(caught)}/{len(expected)} cas fautifs repérés, '
            f'{len(missed)} manqué(s), {len(extra)} fausse(s) alerte(s)')
@@ -281,7 +288,14 @@ def geof_length(a: ox.Literal, units: ox.NamedNode) -> ox.Literal | None:
     return ox.Literal(repr(projected(a.value).length), datatype=OX_DOUBLE)
 
 
+def geof_relate(a: ox.Literal, b: ox.Literal, matrix: ox.Literal) -> ox.Literal:
+    """GeoSPARQL : les géométries vérifient-elles la matrice DE-9IM donnée (ex. T******** : intérieurs sécants) ?"""
+    return ox.Literal('true' if projected(a.value).relate_pattern(projected(b.value), matrix.value) else 'false',
+                      datatype=OX_BOOLEAN)
+
+
 GEOF_FUNCTIONS = {ox.NamedNode(GEOF + 'distance'): geof_distance,
+                  ox.NamedNode(GEOF + 'relate'): geof_relate,
                   ox.NamedNode(GEOF + 'sfIntersects'): geof_sf_intersects,
                   ox.NamedNode(GEOF + 'sfWithin'): geof_sf_within,
                   ox.NamedNode(GEOF + 'length'): geof_length}

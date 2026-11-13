@@ -1,0 +1,53 @@
+# XCQ_D6. Les liens de contexte du graphe sont-ils exactement ceux que définit la règle publiée ?
+# Are the context links of the graph exactly those defined by the published rule?
+# Vérifie : rules/context-links.rq (geof:relate en T********) contre les piirrite:isContextualisedBy matérialisés par context.py, dans les deux sens.
+# attendu : lignes = 0
+PREFIX piirrite: <https://w3id.org/piirrite/core#>
+PREFIX saref:    <https://saref.etsi.org/core/>
+PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
+PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
+PREFIX sf:       <http://www.opengis.net/ont/sf#>
+PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
+PREFIX time:     <http://www.w3.org/2006/time#>
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX qudt:     <http://qudt.org/schema/qudt/>
+PREFIX rule:     <http://example.org/piirrite-test/rule/>
+PREFIX profile:  <http://example.org/piirrite-test/profile/>
+
+SELECT ?edge ?zone ?problem
+FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+WHERE {
+  {
+    SELECT ?edge ?zone ("prévu par la règle, absent du graphe" AS ?problem) WHERE {
+        VALUES ?kind { pcv:PollenZone pcv:WeatherZone }
+        ?zone a piirrite:AreaOfInterest ;
+              saref:hasFeatureKind ?kind ;
+              geo:hasGeometry/geo:asWKT ?zoneWkt .
+        ?edge a piirrite:NavigablePath ;
+              geo:hasGeometry/geo:asWKT ?edgeWkt .
+        FILTER (geof:relate(?edgeWkt, ?zoneWkt, "T********"))
+        MINUS { ?edge piirrite:isContextualisedBy ?zone }
+    }
+  } UNION {
+    SELECT ?edge ?zone ("dans le graphe, non prévu par la règle" AS ?problem) WHERE {
+        ?edge piirrite:isContextualisedBy ?zone .
+        MINUS {
+        VALUES ?kind { pcv:PollenZone pcv:WeatherZone }
+        ?zone a piirrite:AreaOfInterest ;
+              saref:hasFeatureKind ?kind ;
+              geo:hasGeometry/geo:asWKT ?zoneWkt .
+        ?edge a piirrite:NavigablePath ;
+              geo:hasGeometry/geo:asWKT ?edgeWkt .
+        FILTER (geof:relate(?edgeWkt, ?zoneWkt, "T********"))
+        }
+    }
+  }
+}
+ORDER BY ?problem ?edge ?zone

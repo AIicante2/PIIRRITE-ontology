@@ -3,7 +3,7 @@
 Sorties (dans le modelet) :
   ABox/environment/<source>.ttl   triplets d'une source        -> graphe …/graph/environment (fusion de toutes les
                                                                   sources, le seul graphe requêté de l'environnement)
-  ABox/derived/context-links.ttl  liens arête -> zone de contexte (pollen, météo), recalculés à chaque assemblage
+  ABox/derived/context-links.ttl  liens de contexte arête -> zone (pollen, météo), recalculés à chaque assemblage
                                                                -> graphe …/graph/environment
   ABox/metadata/<source>.ttl      description de cette source  -> graphe …/graph/metadata
                                   (jeu de données …/data/dataset/<source>, partie de …/graph/environment)
@@ -103,8 +103,10 @@ def links_metadata(links: Graph, sources: list[str]) -> Graph:
     g.add((ds, DCTERMS.title, Literal('Arêtes et zones de contexte traversées (liens déduits)', lang='fr')))
     g.add((ds, DCTERMS.title, Literal('Edges and the context zones they cross (derived links)', lang='en')))
     g.add((ds, DCTERMS.description, Literal(
-        "geo:sfIntersects de chaque arête du graphe de navigation vers chaque zone de contexte (pollen, météo) dont "
-        "elle traverse l'intérieur ; recalculé à chaque assemblage.", lang='fr')))
+        "piirrite:isContextualisedBy (et geo:sfIntersects, dont il est un cas particulier) de chaque arête du graphe "
+        "de navigation vers chaque zone de contexte (pollen, météo) dont elle traverse l'intérieur : l'arête hérite des "
+        "valeurs de la zone (piirrite:inheritsPropertyValue). Règle de dérivation : rules/context-links.rq ; "
+        "recalculé à chaque assemblage.", lang='fr')))
     g.add((ds, DCTERMS.license, ODBL))
     for source_id in sources:
         g.add((ds, PROV.wasDerivedFrom, SOURCES[source_id].dataset))

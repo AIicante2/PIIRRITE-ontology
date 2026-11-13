@@ -89,7 +89,13 @@ CONTEXT_KINDS = (pcv.PollenZone, pcv.WeatherZone)
 
 
 def derive_context_links(env: Graph) -> Graph:
-    """geo:sfIntersects de chaque arête (NavigablePath) vers chaque zone de contexte dont elle traverse l'intérieur.
+    """Lien de contexte de chaque arête (NavigablePath) vers chaque zone de contexte dont elle traverse l'intérieur :
+    `piirrite:isContextualisedBy` (l'arête hérite des valeurs de la zone, `piirrite:inheritsPropertyValue`) et
+    `geo:sfIntersects`, dont il est un cas particulier (écrit aussi, les requêtes tournant sans raisonneur).
+
+    C'est la mise en œuvre de la règle publiée avec l'ontologie, `rules/context-links.rq` (SPARQL CONSTRUCT,
+    `geof:relate` en T********), avec un index spatial au lieu de la comparaison de toutes les paires ; XCQ_D6 vérifie
+    que les deux donnent les mêmes liens.
 
     Les arêtes et les zones viennent de sources différentes : le lien est calculé sur l'environnement assemblé et
     écrit dans un fichier dérivé à part. Une zone de contexte n'a pas d'étage : elle vaut pour tous les étages (savoir
@@ -107,6 +113,7 @@ def derive_context_links(env: Graph) -> Graph:
         s = shape(e)
         for k in tree.query(s, predicate='intersects'):
             if s.relate_pattern(shapes[k], 'T********'):
+                g.add((e, piirrite.isContextualisedBy, zones[k]))
                 g.add((e, geo.sfIntersects, zones[k]))
     return g
 

@@ -1,5 +1,7 @@
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix unit:     <http://qudt.org/vocab/unit/> .
+@prefix saref:    <https://saref.etsi.org/core/> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
 @prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
 @prefix rule:     <http://example.org/piirrite-test/rule/> .
@@ -81,10 +83,11 @@
         piirrite:hasDistanceFactor rule:near-bench\/distance .
     rule:near-bench\/value a piirrite:RequiredValue ; piirrite:hasValue "bench" .
     rule:near-bench\/distance a piirrite:DistanceFactor ;
-        piirrite:hasDistanceType "From bird's flight" ;
+        piirrite:hasDistanceType piirrite:STRAIGHT_LINE ;
         piirrite:hasOperator piirrite:GREATER_THAN ;
         piirrite:hasRequiredValue rule:near-bench\/distance\/value .
-    rule:near-bench\/distance\/value a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal .
+    rule:near-bench\/distance\/value a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal ;
+        saref:isMeasuredIn unit:M .
 
     # Condition orpheline : écrite, mais utilisée par aucune exigence (XCQ_E3)
     rule:gravel a piirrite:AtomicCondition ;
