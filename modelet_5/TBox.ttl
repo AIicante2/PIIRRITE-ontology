@@ -10,7 +10,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
-@prefix saref: <https://saref.etsi.org/core/v4.1.1/> .
+@prefix saref: <https://saref.etsi.org/core/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
 @base <https://w3id.org/piirrite/core#> .
@@ -20,7 +20,7 @@
                                                 owl:imports qudt: ,
                                                             <http://schemas.opengis.net/geosparql/1.0/geosparql_vocab_all.rdf> ,
                                                             skos: ,
-                                                            saref: ;
+                                                            <https://saref.etsi.org/core/v4.1.1/> ;
                                                 dcterms:created "2026-07-20"^^xsd:date ;
                                                 dcterms:creator "Salomon van Ginneken" ;
                                                 dcterms:contributor "Nadia Yacoubi-Ayadi",
@@ -28,7 +28,7 @@
                                                                     "Gilles Gesquière" ;
                                                 dcterms:description "PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements."@en ,
                                                                     "PIIRRITE (Pedestrion InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensembe de questions de compétences qui reflètent des exigences utilisateurs."@fr ;
-                                                dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                                dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
                                                 dcterms:title "Ontologie PIIRRITE Core"@fr ,
                                                               "PIIRRITE Core Ontology"@en ;
                                                 vann:preferredNamespacePrefix "piirrite" ;
@@ -89,6 +89,20 @@ piirrite:hasImportance rdf:type owl:ObjectProperty ;
                                   "has importance"@en .
 
 
+###  https://w3id.org/piirrite/core#hasOperator
+piirrite:hasOperator rdf:type owl:ObjectProperty ;
+                     rdfs:domain [ rdf:type owl:Class ;
+                                   owl:unionOf ( piirrite:Condition
+                                                 piirrite:DistanceFactor
+                                               )
+                                 ] ;
+                     rdfs:range piirrite:Operator ;
+                     rdfs:comment "Lie une condition à l'opérateur qui doit être employé lors du matching avec les propriétés contextuelles de l'environnement. Par convention, la valeur exigée est l'opérande de gauche et la valeur observée l'opérande de droite."@fr ,
+                                  "Links a condition to the operator to use for the matching with contextual environmental properties. By convention, the required value is the left operand and the actual value the right operand."@en ;
+                     rdfs:label "a pour opérateur"@fr ,
+                                "has operator"@en .
+
+
 ###  https://w3id.org/piirrite/core#hasOperand
 piirrite:hasOperand rdf:type owl:ObjectProperty ;
                     rdfs:domain piirrite:ComposedCondition ;
@@ -97,6 +111,20 @@ piirrite:hasOperand rdf:type owl:ObjectProperty ;
                                  "Links a composed condition to one of its operands."@en ;
                     rdfs:label "a pour opérande"@fr ,
                                "has operand"@en .
+
+
+###  https://w3id.org/piirrite/core#hasRequiredValue
+piirrite:hasRequiredValue rdf:type owl:ObjectProperty ;
+                          rdfs:domain [ rdf:type owl:Class ;
+                                        owl:unionOf ( piirrite:AtomicCondition
+                                                      piirrite:DistanceFactor
+                                                    )
+                                      ] ;
+                          rdfs:range piirrite:RequiredValue ;
+                          rdfs:comment "Lie une condition ou un facteur de distance à la valeur exigée, comparée à la valeur observée grâce à l'opérateur."@fr ,
+                                       "Links a condition or a distance factor to the required value, compared to the actual value using the operator."@en ;
+                          rdfs:label "a pour valeur exigée"@fr ,
+                                     "has required value"@en .
 
 
 ###  https://w3id.org/piirrite/core#hasRequirement
@@ -143,22 +171,12 @@ piirrite:passesBy rdf:type owl:ObjectProperty ;
                              "passes by"@en .
 
 
-###  https://w3id.org/piirrite/core#usesOperator
-piirrite:usesOperator rdf:type owl:ObjectProperty ;
-                      rdfs:domain [ rdf:type owl:Class ;
-                                    owl:unionOf ( piirrite:Condition
-                                                  piirrite:DistanceFactor
-                                                )
-                                  ] ;
-                      rdfs:range piirrite:Operator ;
-                      rdfs:comment "Lie une condition à l'opérateur qui doit être employé lors du matching avec les propriétés contextulles de l'environnement."@fr ,
-                                   "Links a condition to the operator to use for the matching with contextual environmental properties."@en ;
-                      rdfs:label "uses operator"@en ,
-                                 "utilise l'opérateur"@fr .
-
-
-###  https://saref.etsi.org/core/v4.1.1/hasPropertyValue
+###  https://saref.etsi.org/core/hasPropertyValue
 saref:hasPropertyValue rdf:type owl:ObjectProperty .
+
+
+###  https://saref.etsi.org/core/isValueOfProperty
+saref:isValueOfProperty rdf:type owl:ObjectProperty .
 
 
 ###  http://www.opengis.net/ont/geosparql#hasGeometry
@@ -179,29 +197,16 @@ piirrite:hasDistanceType rdf:type owl:DatatypeProperty ;
                                     "has distance type"@en .
 
 
-###  https://w3id.org/piirrite/core#hasRequiredValue
-piirrite:hasRequiredValue rdf:type owl:DatatypeProperty ;
-                          rdfs:domain [ rdf:type owl:Class ;
-                                        owl:unionOf ( piirrite:AtomicCondition
-                                                      piirrite:DistanceFactor
-                                                    )
-                                      ] ;
-                          rdfs:range xsd:anySimpleType ;
-                          rdfs:comment "Lie une condition à une valeur considérée comme valide."@fr ,
-                                       "Links a condition to a value that is considered valid."@en ;
-                          rdfs:label "a pour valeur exigée"@fr ,
-                                     "has required value"@en .
-
-
 ###  https://w3id.org/piirrite/core#hasValue
 piirrite:hasValue rdf:type owl:DatatypeProperty ;
                   rdfs:domain [ rdf:type owl:Class ;
                                 owl:unionOf ( piirrite:Flexibility
                                               piirrite:Importance
+                                              piirrite:RequiredValue
                                             )
                               ] ;
-                  rdfs:comment "Lie une enveloppe de valeur à sa valeur."@fr ,
-                               "Links a value wrapper to its value."@en ;
+                  rdfs:comment "Lie une enveloppe de valeur à sa valeur. Une valeur exigée peut en porter plusieurs (ensemble de valeurs, pour l'opérateur IN)."@fr ,
+                               "Links a value wrapper to its value. A required value may carry several of them (set of values, for the IN operator)."@en ;
                   rdfs:label "a pour valeur"@fr ,
                              "has value"@en .
 
@@ -240,7 +245,7 @@ piirrite:AtomicCondition rdf:type owl:Class ;
                                            owl:onClass saref:Property
                                          ] ,
                                          [ rdf:type owl:Restriction ;
-                                           owl:onProperty piirrite:usesOperator ;
+                                           owl:onProperty piirrite:hasOperator ;
                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                            owl:onClass piirrite:ComparisonOperator
                                          ] ,
@@ -252,7 +257,7 @@ piirrite:AtomicCondition rdf:type owl:Class ;
                                          [ rdf:type owl:Restriction ;
                                            owl:onProperty piirrite:hasRequiredValue ;
                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                           owl:onDataRange xsd:anySimpleType
+                                           owl:onClass piirrite:RequiredValue
                                          ] ;
                          owl:disjointWith piirrite:ComposedCondition ;
                          rdfs:comment "A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint."@en ,
@@ -266,7 +271,8 @@ piirrite:ComparisonOperator rdf:type owl:Class ;
                             owl:equivalentClass [ rdf:type owl:Class ;
                                                   owl:oneOf ( piirrite:EQUALS
                                                               piirrite:GREATER_THAN
-                                                              piirrite:LESSER_THAN
+                                                              piirrite:IN
+                                                              piirrite:LESS_THAN
                                                             )
                                                 ] ;
                             rdfs:subClassOf piirrite:Operator ;
@@ -285,7 +291,7 @@ piirrite:ComposedCondition rdf:type owl:Class ;
                                              owl:onClass piirrite:Condition
                                            ] ,
                                            [ rdf:type owl:Restriction ;
-                                             owl:onProperty piirrite:usesOperator ;
+                                             owl:onProperty piirrite:hasOperator ;
                                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                              owl:onClass piirrite:LogicalOperator
                                            ] ,
@@ -321,7 +327,7 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                           owl:onClass piirrite:PointOfInterest
                                         ] ,
                                         [ rdf:type owl:Restriction ;
-                                          owl:onProperty piirrite:usesOperator ;
+                                          owl:onProperty piirrite:hasOperator ;
                                           owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                           owl:onClass piirrite:ComparisonOperator
                                         ] ,
@@ -333,7 +339,7 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                         [ rdf:type owl:Restriction ;
                                           owl:onProperty piirrite:hasRequiredValue ;
                                           owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                          owl:onDataRange xsd:anySimpleType
+                                          owl:onClass piirrite:RequiredValue
                                         ] ;
                         rdfs:comment "A distance factor for the corresponding condition to be considered respected."@en ,
                                      "Un facteur de distance pour que la condition correspondante soit considérée respectée."@fr ;
@@ -366,13 +372,20 @@ piirrite:Importance rdf:type owl:Class ;
                     rdfs:subClassOf [ rdf:type owl:Restriction ;
                                       owl:onProperty piirrite:hasValue ;
                                       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      # un réel de [0, 1], ou INF pour une exigence obligatoire (ajouté le 2026-11-12)
                                       owl:onDataRange [ rdf:type rdfs:Datatype ;
-                                                        owl:onDatatype xsd:double ;
-                                                        owl:withRestrictions ( [ xsd:minInclusive 0.0
-                                                                               ]
-                                                                               [ xsd:maxInclusive 1.0
-                                                                               ]
-                                                                             )
+                                                        owl:unionOf ( [ rdf:type rdfs:Datatype ;
+                                                                        owl:onDatatype xsd:double ;
+                                                                        owl:withRestrictions ( [ xsd:minInclusive 0.0
+                                                                                               ]
+                                                                                               [ xsd:maxInclusive 1.0
+                                                                                               ]
+                                                                                             )
+                                                                      ]
+                                                                      [ rdf:type rdfs:Datatype ;
+                                                                        owl:oneOf ( "INF"^^xsd:double )
+                                                                      ]
+                                                                    )
                                                       ]
                                     ] ;
                     rdfs:comment "A value wrapper representing the importance of a requirement using a float between 0 and 1. The importance can also be equal to INF if the requirement is mandatory."@en ,
@@ -457,6 +470,19 @@ piirrite:PolylineOfInterest rdf:type owl:Class ;
                                        "Polyline Of Interest"@en .
 
 
+###  https://w3id.org/piirrite/core#RequiredValue
+piirrite:RequiredValue rdf:type owl:Class ;
+                       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                         owl:onProperty piirrite:hasValue ;
+                                         owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                         owl:onDataRange xsd:anySimpleType
+                                       ] ;
+                       rdfs:comment "A value wrapper specifying the value a contextual property must take for a condition to be satisfied (e.g. 60), or the set of admissible values when the operator is IN (e.g. \"low\", \"none\")."@en ,
+                                    "Une enveloppe de valeur précisant la valeur que doit prendre une propriété contextuelle pour qu'une condition soit satisfaite (ex. 60), ou l'ensemble des valeurs admises quand l'opérateur est IN (ex. \"low\", \"none\")."@fr ;
+                       rdfs:label "Required value"@en ,
+                                  "Valeur exigée"@fr .
+
+
 ###  https://w3id.org/piirrite/core#Requirement
 piirrite:Requirement rdf:type owl:Class ;
                      rdfs:subClassOf [ rdf:type owl:Restriction ;
@@ -522,16 +548,28 @@ rdfs:Datatype rdf:type owl:Class .
 time:Interval rdf:type owl:Class .
 
 
-###  https://saref.etsi.org/core/v4.1.1/FeatureOfInterest
+###  https://saref.etsi.org/core/FeatureOfInterest
 saref:FeatureOfInterest rdf:type owl:Class .
 
 
-###  https://saref.etsi.org/core/v4.1.1/Property
+###  https://saref.etsi.org/core/Property
 saref:Property rdf:type owl:Class .
 
 
-###  https://saref.etsi.org/core/v4.1.1/PropertyValue
-saref:PropertyValue rdf:type owl:Class .
+###  https://saref.etsi.org/core/PropertyValue
+saref:PropertyValue rdf:type owl:Class ;
+                    # RCQ_3 : une valeur se rapporte à exactement une propriété (ajouté le 2026-11-12)
+                    rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                      owl:onProperty saref:isValueOfProperty ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onClass saref:Property
+                                    ] ,
+                                    # RCQ_4 : au plus une fenêtre de validité ; sans fenêtre, la valeur est éternelle
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty piirrite:hasTemporalValidity ;
+                                      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onClass time:Interval
+                                    ] .
 
 
 #################################################################
@@ -559,11 +597,20 @@ piirrite:GREATER_THAN rdf:type owl:NamedIndividual ,
                                  "supérieur à"@fr .
 
 
-###  https://w3id.org/piirrite/core#LESSER_THAN
-piirrite:LESSER_THAN rdf:type owl:NamedIndividual ,
-                              piirrite:ComparisonOperator ;
-                     rdfs:label "inférieur à"@fr ,
-                                "less than"@en .
+###  https://w3id.org/piirrite/core#IN
+piirrite:IN rdf:type owl:NamedIndividual ,
+                     piirrite:ComparisonOperator ;
+            rdfs:comment "The actual value belongs to the set of required values."@en ,
+                         "La valeur observée appartient à l'ensemble des valeurs exigées."@fr ;
+            rdfs:label "in"@en ,
+                       "appartient à"@fr .
+
+
+###  https://w3id.org/piirrite/core#LESS_THAN
+piirrite:LESS_THAN rdf:type owl:NamedIndividual ,
+                            piirrite:ComparisonOperator ;
+                   rdfs:label "inférieur à"@fr ,
+                              "less than"@en .
 
 
 ###  https://w3id.org/piirrite/core#NOT

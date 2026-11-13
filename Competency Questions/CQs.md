@@ -27,6 +27,7 @@ Which navigable polylines pass by a given point of interest on the campus?
 What geometric types are associated with each spatial entity class?
 *Expected answer:* `sf:Point` for points of interest, `sf:LineString` for polylines, `sf:Polygon` for areas.
 
+
 # Group 2 — Contextual Characterization of Spatial Entities
 
 ## Scoping CQs
@@ -47,6 +48,7 @@ Which areas of interest are wheelchair-accessible? *Reflects:* $R_1$, $R_6$ — 
 
 ### $VCQ_4$
 Where is the nearest vending machine to a bicycle parking with a capacity of at least 20? *Reflects:* $R_5​$ — requires (i) feature kind filtering, (ii) quantitative property value filtering (`xsd:integer` $\geq 20$), and (iii) spatial proximity computation via `geof:distance`.
+
 
 # Group 3 — Temporal Validity of Contextual Properties
 
@@ -73,6 +75,7 @@ Has it rained on the campus during the past two days?
 Which navigable paths pass through the area with the highest pollen levels on 1 May 2026?
 *Reflects:* $R_2$​ — requires joint reasoning over (i) temporally valid pollen-level property values on the target date, (ii) ranking by pollen concentration, and (iii) geometric intersection of path and area geometries via `geof:sfIntersects`.
 
+
 # Group 4 — Matching user requirements with environmental context by profiling users
 
 ## Scoping CQ
@@ -86,7 +89,7 @@ This distinction emerged from feedback gathered during workshops designed to int
 
 ### $SCQ_8$
 When comparing the value expected by a user with the value of an environmental property, do the position of these two operands matter?
-*Expected answer:* Yes, operators like > or < are asymmetric. The ontology assumes that i. the left operand is the environmental value and ii. the right operand is the expected value.
+*Expected answer:* Yes, operators like > or < are asymmetric. The ontology assumes that i. the left operand is the expected (required) value and ii. the right operand is the environmental (actual) value, as stated by the comment of `piirrite:hasOperator`.
 
 ### $SCQ_9$
 Could a couple (`piirrite:TargetProperty` ; `piirrite:ExpectedValue`) be understood as an equivalent to a `saref:PropertyValue`?
@@ -109,6 +112,7 @@ What set of properties is used to describe Anna's requirements?
 ### $VCQ_{8}$
 What is the average flexibility over all requirements of all user?
 This CQ requires the PIIRRITE ontology to have the capacity to model users and requirements, as well as being able to link a user to his own set of requirements.
+
 
 # Group 5 ​— Advanced user profiling through complex requirements
 

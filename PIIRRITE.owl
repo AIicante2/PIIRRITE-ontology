@@ -19,7 +19,7 @@
     <Prefix name="skos" IRI="http://www.w3.org/2004/02/skos/core#"/>
     <Prefix name="time" IRI="http://www.w3.org/2006/time#"/>
     <Prefix name="vann" IRI="http://purl.org/vocab/vann/"/>
-    <Prefix name="saref" IRI="https://saref.etsi.org/core/v4.1.1/"/>
+    <Prefix name="saref" IRI="https://saref.etsi.org/core/"/>
     <Prefix name="dcterms" IRI="http://purl.org/dc/terms/"/>
     <Prefix name="piirrite" IRI="https://w3id.org/piirrite/core#"/>
     <Import>http://qudt.org/2.1/schema/qudt#</Import>
@@ -56,7 +56,7 @@
     </Annotation>
     <Annotation>
         <AnnotationProperty abbreviatedIRI="dcterms:license"/>
-        <IRI>https://creativecommons.org/licenses/by/4.0/</IRI>
+        <IRI>https://creativecommons.org/licenses/by-sa/4.0/</IRI>
     </Annotation>
     <Annotation>
         <AnnotationProperty abbreviatedIRI="dcterms:title"/>
@@ -101,6 +101,9 @@
     </Declaration>
     <Declaration>
         <Class IRI="Importance"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="RequiredValue"/>
     </Declaration>
     <Declaration>
         <Class IRI="LogicalOperator"/>
@@ -184,7 +187,7 @@
         <ObjectProperty IRI="passesBy"/>
     </Declaration>
     <Declaration>
-        <ObjectProperty IRI="usesOperator"/>
+        <ObjectProperty IRI="hasOperator"/>
     </Declaration>
     <Declaration>
         <ObjectProperty abbreviatedIRI="geo:hasGeometry"/>
@@ -196,7 +199,7 @@
         <DataProperty IRI="hasDistanceType"/>
     </Declaration>
     <Declaration>
-        <DataProperty IRI="hasRequiredValue"/>
+        <ObjectProperty IRI="hasRequiredValue"/>
     </Declaration>
     <Declaration>
         <DataProperty IRI="hasValue"/>
@@ -211,7 +214,10 @@
         <NamedIndividual IRI="GREATER_THAN"/>
     </Declaration>
     <Declaration>
-        <NamedIndividual IRI="LESSER_THAN"/>
+        <NamedIndividual IRI="IN"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="LESS_THAN"/>
     </Declaration>
     <Declaration>
         <NamedIndividual IRI="NOT"/>
@@ -626,7 +632,8 @@
         <ObjectOneOf>
             <NamedIndividual IRI="EQUALS"/>
             <NamedIndividual IRI="GREATER_THAN"/>
-            <NamedIndividual IRI="LESSER_THAN"/>
+            <NamedIndividual IRI="IN"/>
+            <NamedIndividual IRI="LESS_THAN"/>
         </ObjectOneOf>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -687,7 +694,7 @@
     <SubClassOf>
         <Class IRI="AtomicCondition"/>
         <ObjectExactCardinality cardinality="1">
-            <ObjectProperty IRI="usesOperator"/>
+            <ObjectProperty IRI="hasOperator"/>
             <Class IRI="ComparisonOperator"/>
         </ObjectExactCardinality>
     </SubClassOf>
@@ -700,10 +707,10 @@
     </SubClassOf>
     <SubClassOf>
         <Class IRI="AtomicCondition"/>
-        <DataExactCardinality cardinality="1">
-            <DataProperty IRI="hasRequiredValue"/>
-            <Datatype abbreviatedIRI="xsd:anySimpleType"/>
-        </DataExactCardinality>
+        <ObjectExactCardinality cardinality="1">
+            <ObjectProperty IRI="hasRequiredValue"/>
+            <Class IRI="RequiredValue"/>
+        </ObjectExactCardinality>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="ComparisonOperator"/>
@@ -723,7 +730,7 @@
     <SubClassOf>
         <Class IRI="ComposedCondition"/>
         <ObjectExactCardinality cardinality="1">
-            <ObjectProperty IRI="usesOperator"/>
+            <ObjectProperty IRI="hasOperator"/>
             <Class IRI="LogicalOperator"/>
         </ObjectExactCardinality>
     </SubClassOf>
@@ -744,7 +751,7 @@
     <SubClassOf>
         <Class IRI="DistanceFactor"/>
         <ObjectMaxCardinality cardinality="1">
-            <ObjectProperty IRI="usesOperator"/>
+            <ObjectProperty IRI="hasOperator"/>
             <Class IRI="ComparisonOperator"/>
         </ObjectMaxCardinality>
     </SubClassOf>
@@ -757,10 +764,10 @@
     </SubClassOf>
     <SubClassOf>
         <Class IRI="DistanceFactor"/>
-        <DataMaxCardinality cardinality="1">
-            <DataProperty IRI="hasRequiredValue"/>
-            <Datatype abbreviatedIRI="xsd:anySimpleType"/>
-        </DataMaxCardinality>
+        <ObjectMaxCardinality cardinality="1">
+            <ObjectProperty IRI="hasRequiredValue"/>
+            <Class IRI="RequiredValue"/>
+        </ObjectMaxCardinality>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="Flexibility"/>
@@ -776,6 +783,13 @@
                 </FacetRestriction>
             </DatatypeRestriction>
         </DataExactCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="RequiredValue"/>
+        <DataMinCardinality cardinality="1">
+            <DataProperty IRI="hasValue"/>
+            <Datatype abbreviatedIRI="xsd:anySimpleType"/>
+        </DataMinCardinality>
     </SubClassOf>
     <SubClassOf>
         <Class IRI="Importance"/>
@@ -909,7 +923,11 @@
     </ClassAssertion>
     <ClassAssertion>
         <Class IRI="ComparisonOperator"/>
-        <NamedIndividual IRI="LESSER_THAN"/>
+        <NamedIndividual IRI="IN"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="ComparisonOperator"/>
+        <NamedIndividual IRI="LESS_THAN"/>
     </ClassAssertion>
     <ClassAssertion>
         <Class IRI="LogicalOperator"/>
@@ -963,7 +981,7 @@
         </ObjectUnionOf>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
-        <ObjectProperty IRI="usesOperator"/>
+        <ObjectProperty IRI="hasOperator"/>
         <ObjectUnionOf>
             <Class IRI="Condition"/>
             <Class IRI="DistanceFactor"/>
@@ -1010,35 +1028,36 @@
         <Class IRI="PointOfInterest"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
-        <ObjectProperty IRI="usesOperator"/>
+        <ObjectProperty IRI="hasOperator"/>
         <Class IRI="Operator"/>
     </ObjectPropertyRange>
     <DataPropertyDomain>
         <DataProperty IRI="hasDistanceType"/>
         <Class IRI="DistanceFactor"/>
     </DataPropertyDomain>
-    <DataPropertyDomain>
-        <DataProperty IRI="hasRequiredValue"/>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="hasRequiredValue"/>
         <ObjectUnionOf>
             <Class IRI="AtomicCondition"/>
             <Class IRI="DistanceFactor"/>
         </ObjectUnionOf>
-    </DataPropertyDomain>
+    </ObjectPropertyDomain>
     <DataPropertyDomain>
         <DataProperty IRI="hasValue"/>
         <ObjectUnionOf>
             <Class IRI="Flexibility"/>
             <Class IRI="Importance"/>
+            <Class IRI="RequiredValue"/>
         </ObjectUnionOf>
     </DataPropertyDomain>
     <DataPropertyRange>
         <DataProperty IRI="hasDistanceType"/>
         <Datatype abbreviatedIRI="xsd:string"/>
     </DataPropertyRange>
-    <DataPropertyRange>
-        <DataProperty IRI="hasRequiredValue"/>
-        <Datatype abbreviatedIRI="xsd:anySimpleType"/>
-    </DataPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="hasRequiredValue"/>
+        <Class IRI="RequiredValue"/>
+    </ObjectPropertyRange>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>AND</IRI>
@@ -1230,13 +1249,33 @@
         <Literal xml:lang="fr">Importance</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>IN</IRI>
+        <Literal xml:lang="en">The actual value belongs to the set of required values.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>IN</IRI>
+        <Literal xml:lang="fr">La valeur observée appartient à l&apos;ensemble des valeurs exigées.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>LESSER_THAN</IRI>
+        <IRI>IN</IRI>
+        <Literal xml:lang="en">in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>IN</IRI>
+        <Literal xml:lang="fr">appartient à</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>LESS_THAN</IRI>
         <Literal xml:lang="fr">inférieur à</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>LESSER_THAN</IRI>
+        <IRI>LESS_THAN</IRI>
         <Literal xml:lang="en">less than</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
@@ -1541,13 +1580,33 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>hasRequiredValue</IRI>
-        <Literal xml:lang="fr">Lie une condition à une valeur considérée comme valide.</Literal>
+        <IRI>RequiredValue</IRI>
+        <Literal xml:lang="en">A value wrapper specifying the value a contextual property must take for a condition to be satisfied (e.g. 60), or the set of admissible values when the operator is IN (e.g. &quot;low&quot;, &quot;none&quot;).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>RequiredValue</IRI>
+        <Literal xml:lang="fr">Une enveloppe de valeur précisant la valeur que doit prendre une propriété contextuelle pour qu&apos;une condition soit satisfaite (ex. 60), ou l&apos;ensemble des valeurs admises quand l&apos;opérateur est IN (ex. &quot;low&quot;, &quot;none&quot;).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>RequiredValue</IRI>
+        <Literal xml:lang="en">Required value</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>RequiredValue</IRI>
+        <Literal xml:lang="fr">Valeur exigée</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>hasRequiredValue</IRI>
-        <Literal xml:lang="en">Links a condition to a value that is considered valid.</Literal>
+        <Literal xml:lang="fr">Lie une condition ou un facteur de distance à la valeur exigée, comparée à la valeur observée grâce à l&apos;opérateur.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>hasRequiredValue</IRI>
+        <Literal xml:lang="en">Links a condition or a distance factor to the required value, compared to the actual value using the operator.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -1622,12 +1681,12 @@
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>hasValue</IRI>
-        <Literal xml:lang="fr">Lie une enveloppe de valeur à sa valeur.</Literal>
+        <Literal xml:lang="fr">Lie une enveloppe de valeur à sa valeur. Une valeur exigée peut en porter plusieurs (ensemble de valeurs, pour l&apos;opérateur IN).</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
         <IRI>hasValue</IRI>
-        <Literal xml:lang="en">Links a value wrapper to its value.</Literal>
+        <Literal xml:lang="en">Links a value wrapper to its value. A required value may carry several of them (set of values, for the IN operator).</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
@@ -1661,23 +1720,23 @@
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>usesOperator</IRI>
-        <Literal xml:lang="fr">Lie une condition à l&apos;opérateur qui doit être employé lors du matching avec les propriétés contextulles de l&apos;environnement.</Literal>
+        <IRI>hasOperator</IRI>
+        <Literal xml:lang="fr">Lie une condition à l&apos;opérateur qui doit être employé lors du matching avec les propriétés contextuelles de l&apos;environnement. Par convention, la valeur exigée est l&apos;opérande de gauche et la valeur observée l&apos;opérande de droite.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
-        <IRI>usesOperator</IRI>
-        <Literal xml:lang="en">Links a condition to the operator to use for the matching with contextual environmental properties.</Literal>
+        <IRI>hasOperator</IRI>
+        <Literal xml:lang="en">Links a condition to the operator to use for the matching with contextual environmental properties. By convention, the required value is the left operand and the actual value the right operand.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>usesOperator</IRI>
-        <Literal xml:lang="en">uses operator</Literal>
+        <IRI>hasOperator</IRI>
+        <Literal xml:lang="en">has operator</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
-        <IRI>usesOperator</IRI>
-        <Literal xml:lang="fr">utilise l&apos;opérateur</Literal>
+        <IRI>hasOperator</IRI>
+        <Literal xml:lang="fr">a pour opérateur</Literal>
     </AnnotationAssertion>
 </Ontology>
 
