@@ -1,0 +1,37 @@
+Entités OSM : 11110 (dont 1197 nommées dans OSM, 9913 à libellé composé)
+arête → zone traversée (geo:sfIntersects) : 9198
+inclusions (geo:sfContains) : 14468
+inclusions osm2rdf démenties par la géométrie : écartées : 1
+node sans géométrie unique : ignoré : 111
+node → PointOfInterest : 3523
+passesBy : 11091
+relation de géométrie GEOMETRYCOLLECTION : ignoré : 11
+relation multipolygone découpé en zones indépendantes : 15
+relation → AreaOfInterest : 33
+way fermée linéaire : polygone rendu en ligne : 8
+way sans géométrie unique : ignoré : 12
+way sans étiquette : ignoré : 18
+way → AreaOfInterest : 3330
+way → NavigablePath : 3542
+way → PolylineOfInterest : 513
+zones issues du découpage des multipolygones : 184
+
+Graphe de navigation :
+arêtes de la composante principale : 7594
+ascenseurs (points) non reliés : sans étages ni couloirs à relier : 7
+ascenseurs (zones) non reliés : 1
+ascenseurs (zones) reliés : 27
+chemins OSM découpés : 1378
+composantes connexes : 62
+entrées reliées : aucun côté : 128
+entrées reliées : extérieur : 84
+entrées reliées : intérieur : 69
+entrées reliées : intérieur et extérieur : 131
+escaliers (zones) non reliés : 19
+escaliers (zones) reliés : 96
+liaisons déduites (ascenseur) : 73
+liaisons déduites (entrée) : 407
+liaisons déduites (escalier) : 170
+tronçons : 7168
+îlots d'une seule arête : 37
+éléments à corriger dans OSM : 446 (ABox/reports/osm-a-corriger.csv)

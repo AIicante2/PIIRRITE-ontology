@@ -1,0 +1,34 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix freq: <http://publications.europa.eu/resource/authority/frequency/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://piirrite.univ-lyon1.fr/data/dataset/pollen> a dcat:Dataset ;
+    dcterms:accrualPeriodicity freq:NEVER ;
+    dcterms:description "Synthetic circular pollen zones on the campus, with type, intensity and validity period. Temporary data, until a real source is available."@en,
+        "Zones circulaires de pollen simulées sur le campus, avec type, intensité et durée de validité. Données temporaires, en attendant une source réelle."@fr ;
+    dcterms:isPartOf <http://piirrite.univ-lyon1.fr/graph/environment> ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:rightsHolder "PIIRRITE" ;
+    dcterms:title "Pollen (synthetic data)"@en,
+        "Pollen (données simulées)"@fr ;
+    void:triples 300 ;
+    dcat:distribution <http://piirrite.univ-lyon1.fr/data/dataset/pollen/distribution> ;
+    dcat:keyword "synthetic data"@en,
+        "données simulées"@fr ;
+    prov:generatedAtTime "2026-11-12T22:58:10+01:00"^^xsd:dateTimeStamp ;
+    prov:wasDerivedFrom <http://piirrite.univ-lyon1.fr/data/dataset/pollen/distribution> .
+
+<http://piirrite.univ-lyon1.fr/data/dataset/pollen/distribution/checksum> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "adbba1a874a169dab095f5307b1c1bcac764be214ab94d0038868f3108d8fe6f"^^xsd:hexBinary .
+
+<http://piirrite.univ-lyon1.fr/data/dataset/pollen/distribution> a dcat:Distribution ;
+    dcterms:identifier "scripts/data/pollen.csv" ;
+    spdx:checksum <http://piirrite.univ-lyon1.fr/data/dataset/pollen/distribution/checksum> ;
+    dcat:byteSize "824"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+

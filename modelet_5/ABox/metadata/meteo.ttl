@@ -1,0 +1,34 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix freq: <http://publications.europa.eu/resource/authority/frequency/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://piirrite.univ-lyon1.fr/data/dataset/meteo> a dcat:Dataset ;
+    dcterms:accrualPeriodicity freq:NEVER ;
+    dcterms:description "Synthetic hourly weather measurements on the campus (temperature, humidity, wind, precipitation, cloud cover, pressure). Temporary data, until a real source is available."@en,
+        "Mesures météorologiques horaires simulées sur le campus (température, humidité, vent, précipitations, nébulosité, pression). Données temporaires, en attendant une source réelle."@fr ;
+    dcterms:isPartOf <http://piirrite.univ-lyon1.fr/graph/environment> ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:rightsHolder "PIIRRITE" ;
+    dcterms:title "Weather (synthetic data)"@en,
+        "Météo (données simulées)"@fr ;
+    void:triples 4906 ;
+    dcat:distribution <http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution> ;
+    dcat:keyword "synthetic data"@en,
+        "données simulées"@fr ;
+    prov:generatedAtTime "2026-11-12T22:58:10+01:00"^^xsd:dateTimeStamp ;
+    prov:wasDerivedFrom <http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution> .
+
+<http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution/checksum> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "982c229decd9d7ba143774b2f68d1bba263e281710805dd6c37b9045f790c5c7"^^xsd:hexBinary .
+
+<http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution> a dcat:Distribution ;
+    dcterms:identifier "scripts/data/meteo.json" ;
+    spdx:checksum <http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution/checksum> ;
+    dcat:byteSize "42644"^^xsd:nonNegativeInteger ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> .
+

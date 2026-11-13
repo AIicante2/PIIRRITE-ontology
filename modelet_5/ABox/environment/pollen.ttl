@@ -1,0 +1,394 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix pcv: <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix saref: <https://saref.etsi.org/core/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z007 (alder)"@en,
+        "Zone pollinique Z007 (aulne)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z009 (ragweed)"@en,
+        "Zone pollinique Z009 (ambroisie)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z005 (alder)"@en,
+        "Zone pollinique Z005 (aulne)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z010 (alder)"@en,
+        "Zone pollinique Z010 (aulne)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z001 (grasses)"@en,
+        "Zone pollinique Z001 (graminées)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z008 (alder)"@en,
+        "Zone pollinique Z008 (aulne)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z011 (hazel)"@en,
+        "Zone pollinique Z011 (noisetier)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z003 (oak)"@en,
+        "Zone pollinique Z003 (chêne)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z006 (birch)"@en,
+        "Zone pollinique Z006 (bouleau)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z012 (birch)"@en,
+        "Zone pollinique Z012 (bouleau)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z002 (birch)"@en,
+        "Zone pollinique Z002 (bouleau)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09> a piirrite:AreaOfInterest ;
+    rdfs:label "Pollen zone Z004 (oak)"@en,
+        "Zone pollinique Z004 (chêne)"@fr ;
+    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    geo:hasGeometry <http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/geometry> ;
+    saref:hasFeatureKind pcv:PollenZone ;
+    saref:hasPropertyValue <http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/value/PollenIntensity>,
+        <http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/value/PollenType> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.87482196681158 45.78134, 4.874793983196835 45.78156306584088, 4.874710882620574 45.78177935393906, 4.874575190051756 45.78198229249012, 4.874391028440421 45.782165715308885, 4.874163993443937 45.782324049185824, 4.8739009834057905 45.78245248322621, 4.8736099897528975 45.7825471150267, 4.8732998541801535 45.78260506924794, 4.87298 45.78262458498024, 4.872660145819847 45.78260506924794, 4.872350010247103 45.7825471150267, 4.87205901659421 45.78245248322621, 4.871796006556063 45.782324049185824, 4.871568971559579 45.782165715308885, 4.871384809948244 45.78198229249012, 4.871249117379426 45.78177935393906, 4.871166016803165 45.78156306584088, 4.87113803318842 45.78134, 4.871166016803165 45.78111693415912, 4.871249117379426 45.78090064606094, 4.871384809948244 45.78069770750988, 4.871568971559579 45.780514284691115, 4.871796006556063 45.780355950814176, 4.87205901659421 45.78022751677379, 4.872350010247103 45.7801328849733, 4.872660145819847 45.78007493075206, 4.87298 45.78005541501976, 4.8732998541801535 45.78007493075206, 4.8736099897528975 45.7801328849733, 4.8739009834057905 45.78022751677379, 4.874163993443937 45.780355950814176, 4.874391028440421 45.780514284691115, 4.874575190051756 45.78069770750988, 4.874710882620574 45.78090064606094, 4.874793983196835 45.78111693415912, 4.87482196681158 45.78134))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/instant/2026-04-11> a time:Instant ;
+    time:inXSDDate "2026-04-11"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/instant/2026-04-19> a time:Instant ;
+    time:inXSDDate "2026-04-19"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.42 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "aulne" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.875841168960183 45.78267, 4.875820033977738 45.7828384693064, 4.87575727120615 45.78300181975817, 4.875654787660475 45.7831550880345, 4.875515697251388 45.78329361715637, 4.875344226170586 45.7834131979865, 4.875145584480092 45.78351019712189, 4.874925807807152 45.78358166729289, 4.874691573954763 45.783625436914534, 4.87445 45.78364017606899, 4.874208426045238 45.783625436914534, 4.873974192192849 45.78358166729289, 4.873754415519909 45.78351019712189, 4.873555773829414 45.7834131979865, 4.873384302748613 45.78329361715637, 4.873245212339525 45.7831550880345, 4.873142728793851 45.78300181975817, 4.873079966022263 45.7828384693064, 4.873058831039818 45.78267, 4.873079966022263 45.78250153069361, 4.873142728793851 45.78233818024184, 4.873245212339525 45.78218491196551, 4.873384302748613 45.78204638284364, 4.873555773829414 45.78192680201351, 4.873754415519909 45.781829802878114, 4.873974192192849 45.78175833270711, 4.874208426045238 45.78171456308547, 4.87445 45.781699823931014, 4.874691573954763 45.78171456308547, 4.874925807807152 45.78175833270711, 4.875145584480092 45.781829802878114, 4.875344226170586 45.78192680201351, 4.875515697251388 45.78204638284364, 4.875654787660475 45.78218491196551, 4.87575727120615 45.78233818024184, 4.875820033977738 45.78250153069361, 4.875841168960183 45.78267))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/instant/2026-05-23> a time:Instant ;
+    time:inXSDDate "2026-05-23"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/instant/2026-05-26> a time:Instant ;
+    time:inXSDDate "2026-05-26"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.82 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "ambroisie" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.877000684357995 45.78356, 4.876972112536722 45.78378774554383, 4.876887265213235 45.78400857115456, 4.876748720430523 45.78421576715775, 4.876560687801702 45.784403038007675, 4.87632888060305 45.78456469357434, 4.876060342178997 45.78469582203515, 4.8757632319336714 45.78479243911817, 4.875446577411532 45.78485160916223, 4.87512 45.784871534315485, 4.874793422588468 45.78485160916223, 4.874476768066328 45.78479243911817, 4.874179657821003 45.78469582203515, 4.87391111939695 45.78456469357434, 4.8736793121982975 45.784403038007675, 4.8734912795694765 45.78421576715775, 4.8733527347867645 45.78400857115456, 4.873267887463278 45.78378774554383, 4.873239315642005 45.78356, 4.873267887463278 45.78333225445617, 4.8733527347867645 45.783111428845444, 4.8734912795694765 45.782904232842256, 4.8736793121982975 45.78271696199233, 4.87391111939695 45.782555306425664, 4.874179657821003 45.782424177964856, 4.874476768066328 45.78232756088183, 4.874793422588468 45.78226839083777, 4.87512 45.78224846568452, 4.875446577411532 45.78226839083777, 4.8757632319336714 45.78232756088183, 4.876060342178997 45.782424177964856, 4.87632888060305 45.782555306425664, 4.876560687801702 45.78271696199233, 4.876748720430523 45.782904232842256, 4.876887265213235 45.783111428845444, 4.876972112536722 45.78333225445617, 4.877000684357995 45.78356))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/instant/2026-04-06> a time:Instant ;
+    time:inXSDDate "2026-04-06"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/instant/2026-04-17> a time:Instant ;
+    time:inXSDDate "2026-04-17"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.36 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "aulne" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.871454592175441 45.7839, 4.871429151357508 45.78410278712807, 4.871353601910088 45.78429941267187, 4.871230239364911 45.784483902263744, 4.8710628120304875 45.78465065028081, 4.870856407101652 45.784794590168936, 4.870617296087721 45.78491134838746, 4.8703527442558565 45.784997377297, 4.870070789879601 45.78505006295268, 4.86978 45.78506780452749, 4.8694892101204 45.78505006295268, 4.869207255744144 45.784997377297, 4.86894270391228 45.78491134838746, 4.868703592898349 45.784794590168936, 4.868497187969513 45.78465065028081, 4.86832976063509 45.784483902263744, 4.868206398089913 45.78429941267187, 4.868130848642493 45.78410278712807, 4.86810540782456 45.7839, 4.868130848642493 45.783697212871935, 4.868206398089913 45.783500587328135, 4.86832976063509 45.78331609773626, 4.868497187969513 45.783149349719196, 4.868703592898349 45.78300540983107, 4.86894270391228 45.782888651612545, 4.869207255744144 45.782802622703, 4.8694892101204 45.78274993704733, 4.86978 45.78273219547251, 4.870070789879601 45.78274993704733, 4.8703527442558565 45.782802622703, 4.870617296087721 45.782888651612545, 4.870856407101652 45.78300540983107, 4.8710628120304875 45.783149349719196, 4.871230239364911 45.78331609773626, 4.871353601910088 45.783500587328135, 4.871429151357508 45.783697212871935, 4.871454592175441 45.7839))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/instant/2026-04-14> a time:Instant ;
+    time:inXSDDate "2026-04-14"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/instant/2026-04-27> a time:Instant ;
+    time:inXSDDate "2026-04-27"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.55 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "aulne" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.872775724990501 45.78201, 4.87275224195467 45.78219718811822, 4.8726825063673385 45.782378688620184, 4.872568637109038 45.782548986704995, 4.872414094039563 45.78270290795151, 4.872223572871877 45.782835775540555, 4.8720028624952505 45.78294355235766, 4.871758669082793 45.78302296365877, 4.8714984123277745 45.783071596571695, 4.87123 45.78308797340999, 4.870961587672225 45.783071596571695, 4.870701330917206 45.78302296365877, 4.870457137504749 45.78294355235766, 4.870236427128122 45.782835775540555, 4.870045905960437 45.78270290795151, 4.869891362890962 45.782548986704995, 4.869777493632661 45.782378688620184, 4.86970775804533 45.78219718811822, 4.869684275009498 45.78201, 4.86970775804533 45.78182281188178, 4.869777493632661 45.781641311379815, 4.869891362890962 45.781471013295004, 4.870045905960437 45.78131709204849, 4.870236427128122 45.781184224459444, 4.870457137504749 45.78107644764234, 4.870701330917206 45.780997036341226, 4.870961587672225 45.780948403428305, 4.87123 45.78093202659001, 4.8714984123277745 45.780948403428305, 4.871758669082793 45.780997036341226, 4.8720028624952505 45.78107644764234, 4.872223572871877 45.781184224459444, 4.872414094039563 45.78131709204849, 4.872568637109038 45.781471013295004, 4.8726825063673385 45.781641311379815, 4.87275224195467 45.78182281188178, 4.872775724990501 45.78201))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/instant/2026-04-16> a time:Instant ;
+    time:inXSDDate "2026-04-16"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/instant/2026-04-22> a time:Instant ;
+    time:inXSDDate "2026-04-22"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.23 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "graminées" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.873202734106655 45.78423, 4.873180815733769 45.78440470891034, 4.873115726593779 45.78457410937884, 4.873009444387269 45.784733054258, 4.872865198445301 45.78487671408808, 4.87268737160783 45.78500072383785, 4.872481367053328 45.785101315533815, 4.872253444125939 45.78517543274819, 4.872010528148478 45.78522082346692, 4.87176 45.78523610851599, 4.871509471851522 45.78522082346692, 4.871266555874061 45.78517543274819, 4.871038632946672 45.785101315533815, 4.87083262839217 45.78500072383785, 4.870654801554699 45.78487671408808, 4.870510555612731 45.784733054258, 4.870404273406221 45.78457410937884, 4.870339184266231 45.78440470891034, 4.870317265893346 45.78423, 4.870339184266231 45.784055291089665, 4.870404273406221 45.783885890621164, 4.870510555612731 45.783726945742, 4.870654801554699 45.783583285911924, 4.87083262839217 45.783459276162155, 4.871038632946672 45.78335868446619, 4.871266555874061 45.78328456725181, 4.871509471851522 45.78323917653308, 4.87176 45.78322389148401, 4.872010528148478 45.78323917653308, 4.872253444125939 45.78328456725181, 4.872481367053328 45.78335868446619, 4.87268737160783 45.783459276162155, 4.872865198445301 45.783583285911924, 4.873009444387269 45.783726945742, 4.873115726593779 45.783885890621164, 4.873180815733769 45.784055291089665, 4.873202734106655 45.78423))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/instant/2026-04-11> a time:Instant ;
+    time:inXSDDate "2026-04-11"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/instant/2026-04-21> a time:Instant ;
+    time:inXSDDate "2026-04-21"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.44 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "aulne" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.876078735335182 45.78156, 4.876042141233041 45.78185170148422, 4.875933470819897 45.78213453976645, 4.875756025991261 45.78239992094861, 4.87551519831846 45.78263978155777, 4.8752183052284686 45.78284683355069, 4.874874367667591 45.783014785757345, 4.874493836004572 45.783138535034915, 4.874088272501436 45.78321432132423, 4.87367 45.783239841897235, 4.873251727498563 45.78321432132423, 4.872846163995427 45.783138535034915, 4.872465632332409 45.783014785757345, 4.872121694771531 45.78284683355069, 4.871824801681539 45.78263978155777, 4.871583974008739 45.78239992094861, 4.871406529180103 45.78213453976645, 4.871297858766958 45.78185170148422, 4.871261264664818 45.78156, 4.871297858766958 45.781268298515776, 4.871406529180103 45.780985460233545, 4.871583974008739 45.780720079051385, 4.871824801681539 45.78048021844223, 4.872121694771531 45.780273166449305, 4.872465632332409 45.78010521424265, 4.872846163995427 45.77998146496508, 4.873251727498563 45.77990567867577, 4.87367 45.77988015810276, 4.874088272501436 45.77990567867577, 4.874493836004572 45.77998146496508, 4.874874367667591 45.78010521424265, 4.8752183052284686 45.780273166449305, 4.87551519831846 45.78048021844223, 4.875756025991261 45.780720079051385, 4.875933470819897 45.780985460233545, 4.876042141233041 45.781268298515776, 4.876078735335182 45.78156))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/instant/2026-04-17> a time:Instant ;
+    time:inXSDDate "2026-04-17"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/instant/2026-05-01> a time:Instant ;
+    time:inXSDDate "2026-05-01"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.63 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "noisetier" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.874546961873284 45.78445, 4.874536981146243 45.78452955495024, 4.8745073422244625 45.78460669266358, 4.874458945671582 45.78467906934962, 4.8743932619923696 45.78474448587939, 4.8743122869521835 45.784800954604734, 4.874218480936642 45.784846759752, 4.87411469419406 45.784880509554974, 4.874004080232092 45.784901178542974, 4.87389 45.784908138699244, 4.873775919767908 45.784901178542974, 4.8736653058059405 45.784880509554974, 4.873561519063359 45.784846759752, 4.873467713047817 45.784800954604734, 4.873386738007631 45.78474448587939, 4.873321054328419 45.78467906934962, 4.873272657775538 45.78460669266358, 4.873243018853757 45.78452955495024, 4.873233038126717 45.78445, 4.873243018853757 45.78437044504976, 4.873272657775538 45.78429330733642, 4.873321054328419 45.78422093065038, 4.873386738007631 45.784155514120606, 4.873467713047817 45.784099045395266, 4.873561519063359 45.784053240248, 4.8736653058059405 45.784019490445026, 4.873775919767908 45.783998821457025, 4.87389 45.783991861300755, 4.874004080232092 45.783998821457025, 4.87411469419406 45.784019490445026, 4.874218480936642 45.784053240248, 4.8743122869521835 45.784099045395266, 4.8743932619923696 45.784155514120606, 4.874458945671582 45.78422093065038, 4.8745073422244625 45.78429330733642, 4.874536981146243 45.78437044504976, 4.874546961873284 45.78445))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/instant/2026-05-19> a time:Instant ;
+    time:inXSDDate "2026-05-19"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/instant/2026-05-24> a time:Instant ;
+    time:inXSDDate "2026-05-24"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.73 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "chêne" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.871731174449887 45.78289, 4.871710039384041 45.7830584693064, 4.871647276364785 45.78322181975817, 4.871544792414698 45.7833750880345, 4.871405701456745 45.783513617156366, 4.8712342296993 45.7836331979865, 4.871035587224943 45.78373019712189, 4.870815809684741 45.78380166729289, 4.87058157490804 45.78384543691453, 4.87034 45.78386017606899, 4.8700984250919594 45.78384543691453, 4.869864190315258 45.78380166729289, 4.869644412775056 45.78373019712189, 4.8694457703006995 45.7836331979865, 4.869274298543254 45.783513617156366, 4.869135207585301 45.7833750880345, 4.869032723635215 45.78322181975817, 4.868969960615958 45.7830584693064, 4.868948825550112 45.78289, 4.868969960615958 45.78272153069361, 4.869032723635215 45.782558180241836, 4.869135207585301 45.78240491196551, 4.869274298543254 45.78226638284364, 4.8694457703006995 45.78214680201351, 4.869644412775056 45.78204980287811, 4.869864190315258 45.78197833270711, 4.8700984250919594 45.78193456308547, 4.87034 45.78191982393101, 4.87058157490804 45.78193456308547, 4.870815809684741 45.78197833270711, 4.871035587224943 45.78204980287811, 4.8712342296993 45.78214680201351, 4.871405701456745 45.78226638284364, 4.871544792414698 45.78240491196551, 4.871647276364785 45.782558180241836, 4.871710039384041 45.78272153069361, 4.871731174449887 45.78289))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/instant/2026-05-20> a time:Instant ;
+    time:inXSDDate "2026-05-20"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/instant/2026-05-27> a time:Instant ;
+    time:inXSDDate "2026-05-27"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.99 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "bouleau" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.874577175963675 45.78478, 4.8745427324664705 45.785054542573384, 4.874440448523089 45.785320743309605, 4.874273431979392 45.78557051383399, 4.874046757548546 45.78579626499555, 4.87376731261843 45.785991137459476, 4.873443587981837 45.786149210124556, 4.8730854198480404 45.78626568003286, 4.872703690974542 45.78633700830515, 4.87231 45.78636102766798, 4.871916309025457 45.78633700830515, 4.871534580151959 45.78626568003286, 4.871176412018162 45.786149210124556, 4.87085268738157 45.785991137459476, 4.870573242451453 45.78579626499555, 4.870346568020607 45.78557051383399, 4.870179551476911 45.785320743309605, 4.870077267533529 45.785054542573384, 4.870042824036324 45.78478, 4.870077267533529 45.78450545742661, 4.870179551476911 45.78423925669039, 4.870346568020607 45.78398948616601, 4.870573242451453 45.78376373500445, 4.87085268738157 45.78356886254052, 4.871176412018162 45.78341078987544, 4.871534580151959 45.78329431996713, 4.871916309025457 45.78322299169484, 4.87231 45.783198972332016, 4.872703690974542 45.78322299169484, 4.8730854198480404 45.78329431996713, 4.873443587981837 45.78341078987544, 4.87376731261843 45.78356886254052, 4.874046757548546 45.78376373500445, 4.874273431979392 45.78398948616601, 4.874440448523089 45.78423925669039, 4.8745427324664705 45.78450545742661, 4.874577175963675 45.78478))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/instant/2026-04-06> a time:Instant ;
+    time:inXSDDate "2026-04-06"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/instant/2026-04-09> a time:Instant ;
+    time:inXSDDate "2026-04-09"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.87 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "bouleau" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.873944061487241 45.78312, 4.87392273063834 45.78329002920738, 4.87385938621869 45.783454892163334, 4.873755952916426 45.78360957959037, 4.873615573500098 45.783749391389286, 4.8734425133272365 45.78387007944933, 4.87324203074362 45.78396797672487, 4.873020217311104 45.78404010865671, 4.872783812718591 45.78408428355262, 4.87254 45.784099159180734, 4.872296187281409 45.78408428355262, 4.872059782688896 45.78404010865671, 4.871837969256379 45.78396797672487, 4.871637486672763 45.78387007944933, 4.871464426499902 45.783749391389286, 4.871324047083574 45.78360957959037, 4.871220613781309 45.783454892163334, 4.871157269361659 45.78329002920738, 4.871135938512759 45.78312, 4.871157269361659 45.782949970792615, 4.871220613781309 45.78278510783666, 4.871324047083574 45.782630420409625, 4.871464426499902 45.78249060861071, 4.871637486672763 45.782369920550664, 4.871837969256379 45.78227202327513, 4.872059782688896 45.78219989134328, 4.872296187281409 45.78215571644737, 4.87254 45.78214084081926, 4.872783812718591 45.78215571644737, 4.873020217311104 45.78219989134328, 4.87324203074362 45.78227202327513, 4.8734425133272365 45.782369920550664, 4.873615573500098 45.78249060861071, 4.873755952916426 45.782630420409625, 4.87385938621869 45.78278510783666, 4.87392273063834 45.782949970792615, 4.873944061487241 45.78312))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/instant/2026-05-03> a time:Instant ;
+    time:inXSDDate "2026-05-03"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/instant/2026-05-15> a time:Instant ;
+    time:inXSDDate "2026-05-15"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.12 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "bouleau" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/geometry> a sf:Polygon ;
+    geo:asWKT "POLYGON((4.86985031215677 45.78178, 4.869836026702239 45.78189387277192, 4.869793604394952 45.78200428557728, 4.869724334215251 45.78210788357887, 4.869630320902491 45.782201519003834, 4.869514421003609 45.78228234678717, 4.869380156078385 45.782347911017574, 4.869231605698629 45.78239621955908, 4.869073283492461 45.782425804581116, 4.86891 45.78243576715774, 4.868746716507538 45.782425804581116, 4.86858839430137 45.78239621955908, 4.868439843921614 45.782347911017574, 4.86830557899639 45.78228234678717, 4.868189679097508 45.782201519003834, 4.8680956657847485 45.78210788357887, 4.868026395605047 45.78200428557728, 4.86798397329776 45.78189387277192, 4.867969687843229 45.78178, 4.86798397329776 45.78166612722808, 4.868026395605047 45.781555714422716, 4.8680956657847485 45.78145211642113, 4.868189679097508 45.78135848099616, 4.86830557899639 45.781277653212825, 4.868439843921614 45.78121208898242, 4.86858839430137 45.78116378044091, 4.868746716507538 45.78113419541888, 4.86891 45.78112423284225, 4.869073283492461 45.78113419541888, 4.869231605698629 45.78116378044091, 4.869380156078385 45.78121208898242, 4.869514421003609 45.781277653212825, 4.869630320902491 45.78135848099616, 4.869724334215251 45.78145211642113, 4.869793604394952 45.781555714422716, 4.869836026702239 45.78166612722808, 4.86985031215677 45.78178))"^^geo:wktLiteral .
+
+<http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/instant/2026-04-25> a time:Instant ;
+    time:inXSDDate "2026-04-25"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/instant/2026-04-29> a time:Instant ;
+    time:inXSDDate "2026-04-29"^^xsd:date .
+
+<http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/value/PollenIntensity> a saref:PropertyValue ;
+    saref:hasValue 0.42 ;
+    saref:isValueOfProperty pcv:PollenIntensity ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/value/PollenType> a saref:PropertyValue ;
+    saref:hasValue "chêne" ;
+    saref:isValueOfProperty pcv:PollenType ;
+    piirrite:hasTemporalValidity <http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/validity> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/instant/2026-04-11> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/instant/2026-04-19> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/instant/2026-05-23> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/instant/2026-05-26> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/instant/2026-04-06> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/instant/2026-04-17> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/instant/2026-04-14> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/518b4e30-983a-52ea-9055-54669daeb205/instant/2026-04-27> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/instant/2026-04-16> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/instant/2026-04-22> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/instant/2026-04-11> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/instant/2026-04-21> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/instant/2026-04-17> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/instant/2026-05-01> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/instant/2026-05-19> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/instant/2026-05-24> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/instant/2026-05-20> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/instant/2026-05-27> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/instant/2026-04-06> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/instant/2026-04-09> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/instant/2026-05-03> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/instant/2026-05-15> .
+
+<http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/validity> a time:Interval ;
+    time:hasBeginning <http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/instant/2026-04-25> ;
+    time:hasEnd <http://piirrite.univ-lyon1.fr/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/instant/2026-04-29> .
+

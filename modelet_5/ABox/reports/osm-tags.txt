@@ -1,0 +1,10 @@
+Bilan global : chaîne 30995, type d'entité 13686, typée 8870, inconnue, ignorée 120, non conforme, gardée en chaîne 5
+capacity : inconnue, ignorée 6 (ex. '?')
+female : inconnue, ignorée 45 (ex. '?')
+indoor : inconnue, ignorée 1 (ex. )
+levels : inconnue, ignorée 1 (ex. )
+male : inconnue, ignorée 44 (ex. '?')
+maxheight : non conforme, gardée en chaîne 3 (ex. 'default')
+name : inconnue, ignorée 2 (ex. '?')
+toilets : non conforme, gardée en chaîne 2 (ex. 'menstrual_products')
+wheelchair : inconnue, ignorée 21 (ex. '?')
