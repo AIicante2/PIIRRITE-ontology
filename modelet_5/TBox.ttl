@@ -56,8 +56,8 @@ piirrite:hasAllowedValue rdf:type owl:ObjectProperty ;
 piirrite:hasCondition rdf:type owl:ObjectProperty ;
                       rdfs:domain piirrite:Requirement ;
                       rdfs:range piirrite:Condition ;
-                      rdfs:comment "Lie une exigence à une condition."@fr ,
-                                   "Links a requirement to a condition."@en ;
+                      rdfs:comment "Lie une exigence à une condition. Une exigence qui a plusieurs conditions est satisfaite si toutes le sont (conjonction implicite, comme une condition composée AND de ces conditions)."@fr ,
+                                   "Links a requirement to a condition. A requirement with several conditions is met if all of them are (implicit conjunction, like an AND composed condition of these conditions)."@en ;
                       rdfs:label "a pour condition de validité"@fr ,
                                  "has condition"@en .
 
@@ -507,8 +507,8 @@ piirrite:Requirement rdf:type owl:Class ;
                                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                        owl:onClass piirrite:Condition
                                      ] ;
-                     rdfs:comment "A user requirement, represented by its importance, its rigor and one or many validity conditions"@en ,
-                                  "Une exigence d'un utilisateur, représentée par son importance, sa rigueur et une ou plusieurs conditions de validité."@fr ;
+                     rdfs:comment "A user requirement, represented by its importance, its flexibility and one or many validity conditions, all of which must be met (see piirrite:hasCondition)."@en ,
+                                  "Une exigence d'un utilisateur, représentée par son importance, sa flexibilité et une ou plusieurs conditions de validité, qui doivent toutes être satisfaites (voir piirrite:hasCondition)."@fr ;
                      rdfs:label "Exigence"@fr ,
                                 "Requirement"@en .
 
