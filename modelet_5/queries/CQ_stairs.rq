@@ -3,11 +3,11 @@
 # une Condition « escalier » doit viser les deux)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX prov:     <http://www.w3.org/ns/prov#>
 
 SELECT ?property ?value ?derived (COUNT(DISTINCT ?edge) AS ?edges)
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     ?edge a piirrite:NavigablePath ;
           saref:hasPropertyValue [ saref:isValueOfProperty ?property ; saref:hasValue ?value ] .

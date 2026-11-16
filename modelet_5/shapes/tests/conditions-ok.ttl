@@ -3,7 +3,7 @@
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
 @prefix saref:    <https://saref.etsi.org/core/> .
 @prefix unit:     <http://qudt.org/vocab/unit/> .
-@prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix pcv:      <https://w3id.org/piirrite/vocabulary#> .
 @prefix t:        <http://example.org/piirrite-test/> .
 
 # Jeu d'essai des formes `piirrite.ttl` : tout ce qui suit est CONFORME à PIIRRITE (aucune violation attendue).

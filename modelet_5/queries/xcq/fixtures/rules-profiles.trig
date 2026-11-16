@@ -3,7 +3,7 @@
 @prefix unit:     <http://qudt.org/vocab/unit/> .
 @prefix saref:    <https://saref.etsi.org/core/> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
-@prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix pcv:      <https://w3id.org/piirrite/vocabulary#> .
 @prefix rule:     <http://example.org/piirrite-test/rule/> .
 @prefix profile:  <http://example.org/piirrite-test/profile/> .
 
@@ -20,7 +20,7 @@
 #   - deux exigences sont obligatoires, d'importance INF (XCQ_E4) ;
 #   - chaque condition vise une propriété observée et compatible (XCQ_E5, XCQ_E6) ; arités correctes (XCQ_E7).
 
-<http://piirrite.univ-lyon1.fr/graph/rules> {
+<https://w3id.org/piirrite/graph/rules> {
 
     # « escalier » : Highway = steps (escaliers extérieurs) ou Indoor = stairs (liaisons verticales déduites)
     rule:stairs a piirrite:ComposedCondition ;
@@ -98,7 +98,7 @@
     rule:gravel\/value a piirrite:RequiredValue ; piirrite:hasValue "gravel" .
 }
 
-<http://piirrite.univ-lyon1.fr/graph/profiles> {
+<https://w3id.org/piirrite/graph/profiles> {
 
     # Profil A : fauteuil roulant. Une Condition racine par exigence (choix de mise en œuvre d'Opaline).
     profile:a a piirrite:UserProfile ;

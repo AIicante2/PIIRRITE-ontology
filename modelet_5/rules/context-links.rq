@@ -14,7 +14,7 @@
 # index spatial ; XCQ_D6 vérifie que les deux donnent les mêmes liens.
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 
@@ -22,7 +22,7 @@ CONSTRUCT {
     ?edge piirrite:isContextualisedBy ?zone ;
           geo:sfIntersects ?zone .
 }
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     VALUES ?kind { pcv:PollenZone pcv:WeatherZone }
     ?zone a piirrite:AreaOfInterest ;

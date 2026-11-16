@@ -42,14 +42,14 @@ from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SKOS
 from utilities.utilities import get_current_path
 
 piirrite = Namespace('https://w3id.org/piirrite/core#')
-pcv = Namespace('http://piirrite.univ-lyon1.fr/vocabulary#')
+pcv = Namespace('https://w3id.org/piirrite/vocabulary#')
 saref = Namespace('https://saref.etsi.org/core/')
 qudt = Namespace('http://qudt.org/schema/qudt/')
 unit = Namespace('http://qudt.org/vocab/unit/')
 OSM_KEY = 'https://www.openstreetmap.org/wiki/Key:'
 OSM_TAG = 'https://wiki.openstreetmap.org/wiki/Tag:'
 OSM_WIKI_KEY = 'https://wiki.openstreetmap.org/wiki/Key:'
-DATASET = 'http://piirrite.univ-lyon1.fr/data/dataset/'   # jeu de données d'une source (sources/base.py)
+DATASET = 'https://w3id.org/piirrite/data/dataset/'   # jeu de données d'une source (sources/base.py)
 
 MODELET = Path(get_current_path()).parent
 DATA = MODELET / 'scripts' / 'data'
@@ -57,7 +57,7 @@ VOCAB = DATA / 'vocabulary'
 GOT_FILE = MODELET / 'GoT.ttl'
 WIKI_FILE = VOCAB / 'osm_wiki.json'          # instantané figé par fetch_osm_wiki.py
 WIKI_REVISION = 'https://wiki.openstreetmap.org/w/index.php?oldid='
-VOCABULARY = URIRef('http://piirrite.univ-lyon1.fr/vocabulary')
+VOCABULARY = URIRef('https://w3id.org/piirrite/vocabulary')
 CC_BY_SA = URIRef('https://creativecommons.org/licenses/by-sa/4.0/')
 
 DATATYPES = {'boolean', 'integer', 'decimal', 'enum', 'text', 'date'}

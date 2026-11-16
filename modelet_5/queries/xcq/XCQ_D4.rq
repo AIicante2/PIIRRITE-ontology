@@ -5,7 +5,7 @@
 # attendu : ?values = 96
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
@@ -23,7 +23,7 @@ PREFIX rule:     <http://example.org/piirrite-test/rule/>
 PREFIX profile:  <http://example.org/piirrite-test/profile/>
 
 SELECT (COUNT(?pv) AS ?values) (MIN(?begin) AS ?first) (MAX(?end) AS ?last) (SUM(?gap) AS ?gaps)
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     { SELECT (MAX(?e) AS ?lastEnd) WHERE {
         ?v saref:isValueOfProperty pcv:Temperature ;

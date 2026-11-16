@@ -4,7 +4,7 @@
 # attendu : ask = faux
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
@@ -22,11 +22,11 @@ PREFIX rule:     <http://example.org/piirrite-test/rule/>
 PREFIX profile:  <http://example.org/piirrite-test/profile/>
 
 ASK
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     VALUES ?class { piirrite:PointOfInterest piirrite:PolylineOfInterest piirrite:NavigablePath
                      piirrite:AreaOfInterest }
     ?entity a ?class .
     FILTER (!REGEX(STR(?entity),
-        "^http://piirrite\\.univ-lyon1\\.fr/data/environment/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
+        "^https://w3id\\.org/piirrite/data/environment/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"))
 }

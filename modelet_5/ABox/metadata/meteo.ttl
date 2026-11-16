@@ -1,34 +1,55 @@
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix freq: <http://publications.europa.eu/resource/authority/frequency/> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix spdx: <http://spdx.org/rdf/terms#> .
-@prefix void: <http://rdfs.org/ns/void#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix pcv: <https://w3id.org/piirrite/vocabulary#> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-<http://piirrite.univ-lyon1.fr/data/dataset/meteo> a dcat:Dataset ;
-    dcterms:accrualPeriodicity freq:NEVER ;
-    dcterms:description "Synthetic hourly weather measurements on the campus (temperature, humidity, wind, precipitation, cloud cover, pressure). Temporary data, until a real source is available."@en,
-        "Mesures météorologiques horaires simulées sur le campus (température, humidité, vent, précipitations, nébulosité, pression). Données temporaires, en attendant une source réelle."@fr ;
-    dcterms:isPartOf <http://piirrite.univ-lyon1.fr/graph/environment> ;
-    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
-    dcterms:rightsHolder "PIIRRITE" ;
-    dcterms:title "Weather (synthetic data)"@en,
-        "Météo (données simulées)"@fr ;
-    void:triples 4906 ;
-    dcat:distribution <http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution> ;
-    dcat:keyword "synthetic data"@en,
-        "données simulées"@fr ;
-    prov:generatedAtTime "2026-11-12T22:58:10+01:00"^^xsd:dateTimeStamp ;
-    prov:wasDerivedFrom <http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution> .
-
-<http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution/checksum> a spdx:Checksum ;
-    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-    spdx:checksumValue "982c229decd9d7ba143774b2f68d1bba263e281710805dd6c37b9045f790c5c7"^^xsd:hexBinary .
-
-<http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution> a dcat:Distribution ;
-    dcterms:identifier "scripts/data/meteo.json" ;
-    spdx:checksum <http://piirrite.univ-lyon1.fr/data/dataset/meteo/distribution/checksum> ;
-    dcat:byteSize "42644"^^xsd:nonNegativeInteger ;
-    dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> .
-
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix piirrite: <https://w3id.org/piirrite/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix saref: <https://saref.etsi.org/core/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcam: <http://purl.org/dc/dcam/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix schema: <https://schema.org/> .
+<https://w3id.org/piirrite/data/dataset/meteo/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+	spdx:checksumValue "982c229decd9d7ba143774b2f68d1bba263e281710805dd6c37b9045f790c5c7"^^xsd:hexBinary ;
+	a spdx:Checksum .
+<https://w3id.org/piirrite/data/dataset/meteo/distribution> dcterms:identifier "scripts/data/meteo.json" ;
+	spdx:checksum <https://w3id.org/piirrite/data/dataset/meteo/distribution/checksum> ;
+	a dcat:Distribution ;
+	dcat:byteSize "42644"^^xsd:nonNegativeInteger ;
+	dcat:mediaType <https://www.iana.org/assignments/media-types/application/json> .
+<https://w3id.org/piirrite/data/dataset/meteo> dcterms:accrualPeriodicity freq:NEVER ;
+	dcterms:description "Mesures météorologiques horaires simulées sur le campus (température, humidité, vent, précipitations, nébulosité, pression). Données temporaires, en attendant une source réelle."@fr , "Synthetic hourly weather measurements on the campus (temperature, humidity, wind, precipitation, cloud cover, pressure). Temporary data, until a real source is available."@en ;
+	dcterms:isPartOf <https://w3id.org/piirrite/graph/environment> ;
+	dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+	dcterms:rightsHolder "PIIRRITE" ;
+	dcterms:title "Météo (données simulées)"@fr , "Weather (synthetic data)"@en ;
+	void:triples 4906 ;
+	a dcat:Dataset ;
+	dcat:distribution <https://w3id.org/piirrite/data/dataset/meteo/distribution> ;
+	dcat:keyword "données simulées"@fr , "synthetic data"@en ;
+	prov:generatedAtTime "2026-11-16T10:39:12+01:00"^^xsd:dateTimeStamp ;
+	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/meteo/distribution> .

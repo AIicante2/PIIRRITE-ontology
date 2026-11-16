@@ -1,6 +1,6 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix pcv: <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix pcv: <https://w3id.org/piirrite/vocabulary#> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -8,7 +8,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
 
-<http://piirrite.univ-lyon1.fr/vocabulary> a dcat:Dataset ;
+<https://w3id.org/piirrite/vocabulary> a dcat:Dataset ;
     dcterms:description "SKOS glossary of the contextual properties, their allowed values and the feature kinds of the environment, built from the campus data and the OpenStreetMap wiki."@en,
         "Glossaire SKOS des propriétés contextuelles, de leurs valeurs admises et des types d'entité de l'environnement, construit à partir des données du campus et du wiki OpenStreetMap."@fr ;
     dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
@@ -370,7 +370,7 @@ pcv:Athletics a skos:Concept,
 
 pcv:AtmosphericPressure a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     qudt:applicableUnit unit:HectoPA ;
     skos:definition "Atmospheric pressure."@en,
         "Pression atmosphérique."@fr ;
@@ -1002,7 +1002,7 @@ pcv:CheckDateSurface a skos:Concept,
 
 pcv:CloudCover a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     qudt:applicableUnit unit:PERCENT ;
     skos:definition "Fraction of the sky covered by clouds."@en,
         "Part du ciel couverte par les nuages."@fr ;
@@ -2338,7 +2338,7 @@ pcv:HotWater a skos:Concept,
 
 pcv:Humidity a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     qudt:applicableUnit unit:PERCENT ;
     skos:definition "Relative humidity of the air."@en,
         "Humidité relative de l'air."@fr ;
@@ -3731,7 +3731,7 @@ pcv:Phone a skos:Concept,
 
 pcv:PollenIntensity a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
     skos:definition "Pollen risk intensity, from 0 (none) to 1 (maximum)."@en,
         "Intensité du risque pollinique, de 0 (nul) à 1 (maximal)."@fr ;
     skos:inScheme pcv:Properties ;
@@ -3741,7 +3741,7 @@ pcv:PollenIntensity a skos:Concept,
 
 pcv:PollenType a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/pollen> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
     skos:definition "Plant emitting the pollen."@en,
         "Plante émettrice du pollen."@fr ;
     skos:inScheme pcv:Properties ;
@@ -3781,7 +3781,7 @@ pcv:Power a skos:Concept,
 
 pcv:Precipitation a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     qudt:applicableUnit unit:MilliM ;
     skos:definition "Precipitation depth over the hour."@en,
         "Hauteur de précipitations sur l'heure."@fr ;
@@ -5210,7 +5210,7 @@ pcv:Telecom a skos:Concept,
 
 pcv:Temperature a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     qudt:applicableUnit unit:DEG_C ;
     skos:definition "Air temperature."@en,
         "Température de l'air."@fr ;
@@ -5674,7 +5674,7 @@ pcv:WaterType a skos:Concept,
 
 pcv:WeatherCondition a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     skos:definition "General weather conditions."@en,
         "Conditions météorologiques générales."@fr ;
     skos:inScheme pcv:Properties ;
@@ -5808,7 +5808,7 @@ pcv:Wikipedia a skos:Concept,
 
 pcv:WindDirection a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     skos:definition "Direction the wind blows from (8-point compass rose)."@en,
         "Direction d'où vient le vent (rose des vents à 8 directions)."@fr ;
     skos:inScheme pcv:Properties ;
@@ -5826,7 +5826,7 @@ pcv:WindDirection a skos:Concept,
 
 pcv:WindSpeed a skos:Concept,
         saref:Property ;
-    dcterms:source <http://piirrite.univ-lyon1.fr/data/dataset/meteo> ;
+    dcterms:source <https://w3id.org/piirrite/data/dataset/meteo> ;
     qudt:applicableUnit unit:KiloM-PER-HR ;
     skos:definition "Average wind speed."@en,
         "Vitesse moyenne du vent."@fr ;

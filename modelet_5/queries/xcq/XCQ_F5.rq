@@ -4,7 +4,7 @@
 # attendu : lignes >= 1
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
@@ -22,15 +22,15 @@ PREFIX rule:     <http://example.org/piirrite-test/rule/>
 PREFIX profile:  <http://example.org/piirrite-test/profile/>
 
 SELECT ?bench ?distance
-FROM <http://piirrite.univ-lyon1.fr/graph/rules>
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/rules>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     rule:near-bench piirrite:hasTargetProperty ?property ;
                     piirrite:hasRequiredValue/piirrite:hasValue ?required ;
                     piirrite:hasDistanceFactor ?factor .
     ?factor piirrite:hasOperator piirrite:GREATER_THAN ;
             piirrite:hasRequiredValue/piirrite:hasValue ?maximum .
-    <http://piirrite.univ-lyon1.fr/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> geo:hasGeometry/geo:asWKT ?line .
+    <https://w3id.org/piirrite/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> geo:hasGeometry/geo:asWKT ?line .
     ?bench a piirrite:PointOfInterest ;
            saref:hasPropertyValue ?pv ;
            geo:hasGeometry/geo:asWKT ?point .

@@ -1,6 +1,6 @@
 """Source pollen : zones de pollen simulées (scripts/data/pollen.csv), temporaires.
 
-Jeu de données : http://piirrite.univ-lyon1.fr/data/dataset/pollen (triplets dans le graphe …/graph/environment)
+Jeu de données : https://w3id.org/piirrite/data/dataset/pollen (triplets dans le graphe …/graph/environment)
 
 Contexte dynamique (sous-étape 2.7) : une zone pollinique par ligne du fichier (`pcv:PollenZone`, cercle converti
 en polygone), avec son intensité (`pcv:PollenIntensity`, décimal de 0 à 1) et son type (`pcv:PollenType`), valables
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from rdflib import Graph
 
-from .base import CC_BY_SA, BuildContext, FileSource, circle_to_polygon_wkt, entity_iri, init_graph, pcv
+from .base import CC_BY_SA, BuildContext, FileSource, circle_to_polygon_wkt, entity_iri, init_graph, legacy_origin, pcv
 from .context import add_interval, add_value, add_zone, fields, value_labels
 
 
@@ -40,7 +40,7 @@ class PollenSource(FileSource):
         spec = fields(self.id)
         type_labels = value_labels('pollen_type')
         for line in raw:
-            zone = entity_iri(f'{self.dataset}#{line["zone_id"]}')
+            zone = entity_iri(f'{legacy_origin(self.dataset)}#{line["zone_id"]}')
             fr, en = type_labels.get(line['pollen_type'], (line['pollen_type'],) * 2)
             add_zone(g, zone, pcv.PollenZone, circle_to_polygon_wkt(line['shape']),
                      (f'Zone pollinique {line["zone_id"]} ({fr})', f'Pollen zone {line["zone_id"]} ({en})'), self.dataset)

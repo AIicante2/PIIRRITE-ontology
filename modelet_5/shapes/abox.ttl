@@ -11,8 +11,8 @@
 @prefix time:     <http://www.w3.org/2006/time#> .
 @prefix saref:    <https://saref.etsi.org/core/> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
-@prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
-@prefix sha:      <http://piirrite.univ-lyon1.fr/shapes/abox#> .
+@prefix pcv:      <https://w3id.org/piirrite/vocabulary#> .
+@prefix sha:      <https://w3id.org/piirrite/shapes/abox#> .
 
 # Formes SHACL de qualité de l'ABox du modelet 5 (pipeline `scripts/instanciation.py`).
 #
@@ -26,7 +26,7 @@ sha: rdfs:label "Formes SHACL de qualité de l'ABox du modelet 5"@fr, "Quality S
     sh:declare [ sh:prefix "geo" ; sh:namespace "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ] ,
                [ sh:prefix "time" ; sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI ] ,
                [ sh:prefix "saref" ; sh:namespace "https://saref.etsi.org/core/"^^xsd:anyURI ] ,
-               [ sh:prefix "pcv" ; sh:namespace "http://piirrite.univ-lyon1.fr/vocabulary#"^^xsd:anyURI ] .
+               [ sh:prefix "pcv" ; sh:namespace "https://w3id.org/piirrite/vocabulary#"^^xsd:anyURI ] .
 
 #################################################################
 # Entités de l'environnement : IRI opaque, libellés FR/EN, provenance, type d'entité
@@ -36,7 +36,7 @@ sha:Entity a sh:NodeShape ;
     sh:targetClass piirrite:PointOfInterest, piirrite:PolylineOfInterest, piirrite:AreaOfInterest ;
     sh:nodeKind sh:IRI ;
     # UUID v5 (décision du 2026-11-11 : l'IRI ne reflète jamais la source)
-    sh:pattern "^http://piirrite\\.univ-lyon1\\.fr/data/environment/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+    sh:pattern "^https://w3id\\.org/piirrite/data/environment/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
     # Libellés : un nom propre (OSM `name`) n'a pas de langue et reste sans étiquette de langue, éventuellement
     # accompagné de name:fr / name:en ; sans nom, osm.labels() fabrique un libellé FR et un libellé EN.
     sh:property [ sh:path rdfs:label ; sh:qualifiedValueShape [ sh:languageIn ( "fr" ) ] ; sh:qualifiedMaxCount 1 ;

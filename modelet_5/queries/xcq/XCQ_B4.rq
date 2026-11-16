@@ -4,7 +4,7 @@
 # attendu : ?reachable >= 7500
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
@@ -22,9 +22,9 @@ PREFIX rule:     <http://example.org/piirrite-test/rule/>
 PREFIX profile:  <http://example.org/piirrite-test/profile/>
 
 SELECT (COUNT(DISTINCT ?reached) AS ?reachable) ?total
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     { SELECT (COUNT(?edge) AS ?total) WHERE { ?edge a piirrite:NavigablePath } }
-    <http://piirrite.univ-lyon1.fr/data/environment/fff153bb-115a-58d4-bdb7-9a5dea4d099e> geo:sfTouches+ ?reached .
+    <https://w3id.org/piirrite/data/environment/fff153bb-115a-58d4-bdb7-9a5dea4d099e> geo:sfTouches+ ?reached .
 }
 GROUP BY ?total

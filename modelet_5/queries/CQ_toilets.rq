@@ -4,12 +4,12 @@
 # (bâtiment = zone qui porte une valeur de BuildingType ; inclusion = geo:sfContains, combinée avec l'étage Level)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?buildingLabel (COUNT(DISTINCT ?toilets) AS ?accessibleToilets)
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     # Un groupe { } par valeur de propriété : rdflib évalue chaque groupe à part puis les joint (43 s), au lieu
     # d'ordonner lui-même un motif unique (il partait des milliers de valeurs de Level, ou de toutes les zones avec

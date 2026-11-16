@@ -59,7 +59,7 @@ hors énumération : fee : {'24/7': 1}
 valeur inconnue (« ? ») : female x45
 valeur inconnue (« ? ») : indoor x1
 hors énumération : indoor : {'no': 2}
-hors énumération : information : {'Badge pour -1': 2, 'exit only': 2, 'petit pour fauteuil roulant': 1}
+hors énumération : information : {'exit only': 2, 'Badge pour -1': 2, 'petit pour fauteuil roulant': 1}
 valeur inconnue (« ? ») : levels x1
 valeur inconnue (« ? ») : male x44
 nombre illisible : maxheight : {'default': 3}

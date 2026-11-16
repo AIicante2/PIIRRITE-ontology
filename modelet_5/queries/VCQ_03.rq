@@ -3,11 +3,11 @@
 # (la valeur est la notation OSM de l'énumération Wheelchair : « yes » ou « designated »)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT DISTINCT ?aoi ?label ?wheelchair
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     # des valeurs de Wheelchair vers les zones ; le type est vérifié par FILTER EXISTS, car rdflib partirait sinon de
     # toutes les zones du campus (200 s au lieu de 2 s ; sans effet sur Fuseki)

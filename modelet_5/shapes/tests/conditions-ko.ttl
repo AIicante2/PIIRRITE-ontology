@@ -4,7 +4,7 @@
 @prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
 @prefix unit:     <http://qudt.org/vocab/unit/> .
-@prefix pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#> .
+@prefix pcv:      <https://w3id.org/piirrite/vocabulary#> .
 @prefix t:        <http://example.org/piirrite-test/> .
 @prefix test:     <http://example.org/piirrite-test#> .
 

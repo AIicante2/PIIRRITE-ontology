@@ -6,9 +6,9 @@
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 
 SELECT (MAX(?size) - 1 AS ?maxNestedConditions)
-FROM <http://piirrite.univ-lyon1.fr/graph/rules>
-FROM <http://piirrite.univ-lyon1.fr/graph/profiles>
-FROM <http://piirrite.univ-lyon1.fr/graph/templates>
+FROM <https://w3id.org/piirrite/graph/rules>
+FROM <https://w3id.org/piirrite/graph/profiles>
+FROM <https://w3id.org/piirrite/graph/templates>
 WHERE {
     {
         SELECT ?root (COUNT(DISTINCT ?node) AS ?size) WHERE {

@@ -1,8 +1,8 @@
 @prefix freq: <http://publications.europa.eu/resource/authority/frequency/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix pcv: <http://piirrite.univ-lyon1.fr/vocabulary#> .
 @prefix wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix pcv: <https://w3id.org/piirrite/vocabulary#> .
 @prefix brick: <https://brickschema.org/schema/Brick#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -33,23 +33,23 @@
 @prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix schema: <https://schema.org/> .
-<http://piirrite.univ-lyon1.fr/data/dataset/osm/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+<https://w3id.org/piirrite/data/dataset/osm/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
 	spdx:checksumValue "f3d59617440e91bc68979b3b6e36ef407900bc10f5e9c6a1feb6ba12cb3896c2"^^xsd:hexBinary ;
 	a spdx:Checksum .
-<http://piirrite.univ-lyon1.fr/data/dataset/osm/distribution> dcterms:identifier "scripts/data/osm.ttl" ;
-	spdx:checksum <http://piirrite.univ-lyon1.fr/data/dataset/osm/distribution/checksum> ;
+<https://w3id.org/piirrite/data/dataset/osm/distribution> dcterms:identifier "scripts/data/osm.ttl" ;
+	spdx:checksum <https://w3id.org/piirrite/data/dataset/osm/distribution/checksum> ;
 	a dcat:Distribution ;
 	dcat:byteSize "60653957"^^xsd:nonNegativeInteger ;
 	dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
-<http://piirrite.univ-lyon1.fr/data/dataset/osm> dcterms:accrualPeriodicity freq:NEVER ;
+<https://w3id.org/piirrite/data/dataset/osm> dcterms:accrualPeriodicity freq:NEVER ;
 	dcterms:description "Extrait OpenStreetMap du campus converti en RDF par osm2rdf, traduit dans le modèle PIIRRITE."@fr , "OpenStreetMap extract of the campus converted to RDF by osm2rdf, translated into the PIIRRITE model."@en ;
-	dcterms:isPartOf <http://piirrite.univ-lyon1.fr/graph/environment> ;
+	dcterms:isPartOf <https://w3id.org/piirrite/graph/environment> ;
 	dcterms:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
 	dcterms:modified "2025-07-12T11:34:22+00:00"^^xsd:dateTime ;
 	dcterms:rightsHolder "© OpenStreetMap contributors" ;
 	dcterms:title "OpenStreetMap : campus LyonTech-la Doua"@fr , "OpenStreetMap: LyonTech-la Doua campus"@en ;
 	void:triples 450861 ;
 	a dcat:Dataset ;
-	dcat:distribution <http://piirrite.univ-lyon1.fr/data/dataset/osm/distribution> ;
-	prov:generatedAtTime "2026-11-13T10:32:37+01:00"^^xsd:dateTimeStamp ;
-	prov:wasDerivedFrom <http://piirrite.univ-lyon1.fr/data/dataset/osm/distribution> .
+	dcat:distribution <https://w3id.org/piirrite/data/dataset/osm/distribution> ;
+	prov:generatedAtTime "2026-11-16T10:34:29+01:00"^^xsd:dateTimeStamp ;
+	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/osm/distribution> .

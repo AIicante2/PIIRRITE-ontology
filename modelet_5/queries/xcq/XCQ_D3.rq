@@ -4,7 +4,7 @@
 # attendu : lignes >= 9
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
@@ -22,11 +22,11 @@ PREFIX rule:     <http://example.org/piirrite-test/rule/>
 PREFIX profile:  <http://example.org/piirrite-test/profile/>
 
 SELECT ?holder ?property ?value
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
-    { <http://piirrite.univ-lyon1.fr/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> saref:hasPropertyValue ?pv . BIND (<http://piirrite.univ-lyon1.fr/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> AS ?holder) }
+    { <https://w3id.org/piirrite/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> saref:hasPropertyValue ?pv . BIND (<https://w3id.org/piirrite/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> AS ?holder) }
     UNION
-    { <http://piirrite.univ-lyon1.fr/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> geo:sfIntersects ?holder . ?holder saref:hasPropertyValue ?pv . }
+    { <https://w3id.org/piirrite/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> geo:sfIntersects ?holder . ?holder saref:hasPropertyValue ?pv . }
     ?pv saref:isValueOfProperty ?property ;
         saref:hasValue ?value .
     # OPTIONAL imbriqués : sans fenêtre, ?interval doit rester libre (sinon il se lie à n'importe quel intervalle)

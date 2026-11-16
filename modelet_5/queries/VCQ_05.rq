@@ -3,13 +3,13 @@
 # (« aujourd'hui » = 9 juin 2026, heure de Paris, comme dans l'ancienne requête ; une fenêtre de validité compte si
 # elle chevauche les deux jours ; les bornes sont des xsd:dateTimeStamp, avec fuseau horaire)
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX time:     <http://www.w3.org/2006/time#>
 PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
 
 ASK
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     ?zone saref:hasFeatureKind pcv:WeatherZone ;
           saref:hasPropertyValue ?pv .

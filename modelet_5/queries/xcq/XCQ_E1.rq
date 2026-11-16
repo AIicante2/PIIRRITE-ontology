@@ -4,7 +4,7 @@
 # attendu : lignes = 2
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
@@ -22,8 +22,8 @@ PREFIX rule:     <http://example.org/piirrite-test/rule/>
 PREFIX profile:  <http://example.org/piirrite-test/profile/>
 
 SELECT ?leaf ?property ?operator ?required
-FROM <http://piirrite.univ-lyon1.fr/graph/rules>
-FROM <http://piirrite.univ-lyon1.fr/graph/profiles>
+FROM <https://w3id.org/piirrite/graph/rules>
+FROM <https://w3id.org/piirrite/graph/profiles>
 WHERE {
     <http://example.org/piirrite-test/profile/a/requirement/1> piirrite:hasCondition/piirrite:hasOperand* ?leaf .
     ?leaf a piirrite:AtomicCondition ;

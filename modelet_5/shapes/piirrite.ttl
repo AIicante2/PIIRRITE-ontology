@@ -9,7 +9,7 @@
 @prefix saref:    <https://saref.etsi.org/core/> .
 @prefix piirrite: <https://w3id.org/piirrite/core#> .
 @prefix unit:     <http://qudt.org/vocab/unit/> .
-@prefix shp:      <http://piirrite.univ-lyon1.fr/shapes/core#> .
+@prefix shp:      <https://w3id.org/piirrite/shapes/core#> .
 
 # Formes SHACL de PIIRRITE : la TBox (et les restrictions de SAREF qu'elle réutilise) lue en monde fermé.
 #

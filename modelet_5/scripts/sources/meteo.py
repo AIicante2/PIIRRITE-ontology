@@ -1,6 +1,6 @@
 """Source météo : mesures horaires simulées (scripts/data/meteo.json), temporaires.
 
-Jeu de données : http://piirrite.univ-lyon1.fr/data/dataset/meteo (triplets dans le graphe …/graph/environment)
+Jeu de données : https://w3id.org/piirrite/data/dataset/meteo (triplets dans le graphe …/graph/environment)
 
 Contexte dynamique (sous-étape 2.7) : **une seule zone météorologique** (`pcv:WeatherZone`), un cercle de
 `RADIUS` mètres centré sur la position moyenne des relevés (les positions simulées varient de quelques centaines de
@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 from rdflib import Graph
 
-from .base import CC_BY_SA, BuildContext, FileSource, entity_iri, init_graph, pcv, point_to_polygon_wkt
+from .base import CC_BY_SA, BuildContext, FileSource, entity_iri, init_graph, legacy_origin, pcv, point_to_polygon_wkt
 from .context import add_interval, add_value, add_zone, fields, stamp
 
 TIMEZONE = ZoneInfo('Europe/Paris')
@@ -47,7 +47,7 @@ class MeteoSource(FileSource):
     def build(self, raw: list[dict], context: BuildContext) -> Graph:
         g = init_graph()
         spec = fields(self.id)
-        zone = entity_iri(f'{self.dataset}#zone')
+        zone = entity_iri(f'{legacy_origin(self.dataset)}#zone')
         lat = fmean(r['location']['latitude'] for r in raw)
         lon = fmean(r['location']['longitude'] for r in raw)
         add_zone(g, zone, pcv.WeatherZone,

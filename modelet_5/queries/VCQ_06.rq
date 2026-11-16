@@ -8,14 +8,14 @@
 # une zone que parce qu'une borne tombait le 1er mai.
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX time:     <http://www.w3.org/2006/time#>
 PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?zone ?zoneLabel ?intensity (COUNT(DISTINCT ?path) AS ?paths)
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     {
         SELECT ?zone ?intensity WHERE {

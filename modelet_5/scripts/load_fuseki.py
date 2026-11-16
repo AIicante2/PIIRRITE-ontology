@@ -1,8 +1,8 @@
 """Charge PIIRRITE dans le jeu de données Fuseki `/PIIRRITE` de la VM opaline (sous-étape 2.10).
 
 Le jeu de données est **vidé** (`DROP ALL`) puis rechargé depuis les fichiers du modelet 5 :
-  TBox.ttl   -> graphe http://piirrite.univ-lyon1.fr/ontology/core
-  GoT.ttl    -> graphe http://piirrite.univ-lyon1.fr/vocabulary
+  TBox.ttl   -> graphe https://w3id.org/piirrite/core
+  GoT.ttl    -> graphe https://w3id.org/piirrite/vocabulary
   ABox.trig  -> ses graphes nommés (…/graph/environment, …/graph/metadata)
 Les graphes …/graph/rules et …/graph/profiles ne sont pas encore écrits (étapes 3 et 4) : ils restent vides.
 
@@ -39,8 +39,8 @@ import pyoxigraph as ox
 from utilities.utilities import get_current_path
 
 MODELET = Path(get_current_path()).parent
-BASE = 'http://piirrite.univ-lyon1.fr/'
-TURTLE_GRAPHS = {BASE + 'ontology/core': MODELET / 'TBox.ttl', BASE + 'vocabulary': MODELET / 'GoT.ttl'}
+BASE = 'https://w3id.org/piirrite/'
+TURTLE_GRAPHS = {BASE + 'core': MODELET / 'TBox.ttl', BASE + 'vocabulary': MODELET / 'GoT.ttl'}
 TRIG = MODELET / 'ABox.trig'
 
 COUNT_BY_GRAPH = ('SELECT ?g (COUNT(*) AS ?n) WHERE { { GRAPH ?g { ?s ?p ?o } } UNION { ?s ?p ?o } } '

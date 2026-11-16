@@ -26,12 +26,20 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, OWL, PROV, RDF, RDFS, SKOS, XSD
 
 piirrite = Namespace('https://w3id.org/piirrite/core#')
-pcv      = Namespace('http://piirrite.univ-lyon1.fr/vocabulary#')
-data    = Namespace('http://piirrite.univ-lyon1.fr/data/')   # IRI hiérarchiques en « / » (section 3 de l'architecture)
+pcv      = Namespace('https://w3id.org/piirrite/vocabulary#')
+data    = Namespace('https://w3id.org/piirrite/data/')   # IRI hiérarchiques en « / » (section 3 de l'architecture)
 environment = Namespace(data + 'environment/')
 datasets = Namespace(data + 'dataset/')       # un jeu de données par source : …/data/dataset/osm
-#: espace des UUID v5 des entités de l'environnement
-ENTITY_UUID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, str(environment))
+#: espace des UUID v5 des entités de l'environnement. Figé sur l'ancien espace de noms des données (avant le passage
+#: en w3id le 2026-11-16) pour que les UUID, opaques, restent stables d'une génération à l'autre.
+ENTITY_UUID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'http://piirrite.univ-lyon1.fr/data/environment/')
+#: ancien espace des jeux de données : les origines des zones de pollen et de météo y restent exprimées (même raison)
+LEGACY_DATASETS = 'http://piirrite.univ-lyon1.fr/data/dataset/'
+
+
+def legacy_origin(dataset) -> str:
+    """IRI d'un jeu de données dans l'ancien espace, pour calculer des UUID stables (voir ENTITY_UUID_NAMESPACE)."""
+    return LEGACY_DATASETS + str(dataset).removeprefix(str(datasets))
 osm      = Namespace('https://www.openstreetmap.org/')
 saref    = Namespace('https://saref.etsi.org/core/')
 geo      = Namespace('http://www.opengis.net/ont/geosparql#')
@@ -40,7 +48,7 @@ time     = Namespace('http://www.w3.org/2006/time#')
 spdx     = Namespace('http://spdx.org/rdf/terms#')
 freq     = Namespace('http://publications.europa.eu/resource/authority/frequency/')
 
-GRAPH = 'http://piirrite.univ-lyon1.fr/graph/'
+GRAPH = 'https://w3id.org/piirrite/graph/'
 ENVIRONMENT_GRAPH = URIRef(GRAPH + 'environment')
 METADATA_GRAPH = URIRef(GRAPH + 'metadata')
 TEMPLATES_GRAPH = URIRef(GRAPH + 'templates')

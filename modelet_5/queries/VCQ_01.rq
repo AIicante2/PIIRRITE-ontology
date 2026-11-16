@@ -8,7 +8,7 @@ PREFIX uom:      <http://www.opengis.net/def/uom/OGC/1.0/>
 PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?poi ?label ?distance
-FROM <http://piirrite.univ-lyon1.fr/graph/environment>
+FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     BIND ("POINT(4.8703 45.7823)"^^geo:wktLiteral AS ?user)
     ?poi a piirrite:PointOfInterest ;

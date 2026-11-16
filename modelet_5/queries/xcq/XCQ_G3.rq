@@ -4,7 +4,7 @@
 # attendu : lignes >= 4
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
-PREFIX pcv:      <http://piirrite.univ-lyon1.fr/vocabulary#>
+PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
 PREFIX sf:       <http://www.opengis.net/ont/sf#>
@@ -22,7 +22,7 @@ PREFIX rule:     <http://example.org/piirrite-test/rule/>
 PREFIX profile:  <http://example.org/piirrite-test/profile/>
 
 SELECT ?dataset ?modified ?generated
-FROM <http://piirrite.univ-lyon1.fr/graph/metadata>
+FROM <https://w3id.org/piirrite/graph/metadata>
 WHERE {
     ?dataset a dcat:Dataset .
     OPTIONAL { ?dataset dcterms:modified ?modified }

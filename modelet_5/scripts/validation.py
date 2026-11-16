@@ -52,7 +52,7 @@ QUERIES = MODELET / 'queries'
 REPORT = MODELET / 'ABox' / 'reports' / 'validation.txt'
 VALUE_SHAPES = SHAPES / 'values.ttl'
 
-shv = Namespace('http://piirrite.univ-lyon1.fr/shapes/values#')
+shv = Namespace('https://w3id.org/piirrite/shapes/values#')
 qudt = Namespace('http://qudt.org/schema/qudt/')
 unit = Namespace('http://qudt.org/vocab/unit/')
 test = Namespace('http://example.org/piirrite-test#')
@@ -347,7 +347,7 @@ def run_queries(abox: ox.Store, fixtures: ox.Store, data: Graph, report: Report,
 # ------------------------------------------------------------------------------------------------ XCQ
 
 XCQ = QUERIES / 'xcq'
-VOCABULARY_GRAPH = ox.NamedNode('http://piirrite.univ-lyon1.fr/vocabulary')
+VOCABULARY_GRAPH = ox.NamedNode('https://w3id.org/piirrite/vocabulary')
 EXPECTED = re.compile(r'^#\s*attendu\s*:\s*(.+?)\s*$', re.MULTILINE)
 ROWS_RULE = re.compile(r'^lignes\s*(=|>=|<=)\s*(\d+)$')
 ASK_RULE = re.compile(r'^ask\s*=\s*(vrai|faux)$')

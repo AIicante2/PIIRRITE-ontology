@@ -3,9 +3,9 @@
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 
 SELECT DISTINCT ?profile ?requirement
-FROM <http://piirrite.univ-lyon1.fr/graph/rules>
-FROM <http://piirrite.univ-lyon1.fr/graph/profiles>
-FROM <http://piirrite.univ-lyon1.fr/graph/templates>
+FROM <https://w3id.org/piirrite/graph/rules>
+FROM <https://w3id.org/piirrite/graph/profiles>
+FROM <https://w3id.org/piirrite/graph/templates>
 WHERE {
     ?profile a piirrite:UserProfile ;
              piirrite:hasRequirement ?requirement .

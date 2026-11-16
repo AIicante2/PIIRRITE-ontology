@@ -1,10 +1,10 @@
 """Source OpenStreetMap : extrait osm2rdf du campus LyonTech-la Doua (scripts/data/osm.ttl).
 
-Jeu de données : http://piirrite.univ-lyon1.fr/data/dataset/osm (triplets dans le graphe …/graph/environment)
+Jeu de données : https://w3id.org/piirrite/data/dataset/osm (triplets dans le graphe …/graph/environment)
 
 Entités (sous-étape 2.5) :
   - un élément OSM étiqueté (node, way ou relation) donne au plus une entité, d'IRI opaque
-    `http://piirrite.univ-lyon1.fr/data/environment/<uuid>` (`base.entity_iri` : l'IRI ne reflète pas la source) ;
+    `https://w3id.org/piirrite/data/environment/<uuid>` (`base.entity_iri` : l'IRI ne reflète pas la source) ;
     ses parties ont des IRI dérivés, `<entité>/geometry` et `<entité>/value/<Propriété>[/<n>]` (aucun nœud blanc,
     D4) ;
   - la classe dépend d'abord du type de géométrie : point → PointOfInterest, polygone → AreaOfInterest, ligne →
