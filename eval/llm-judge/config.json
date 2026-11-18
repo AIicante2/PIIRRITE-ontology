@@ -1,0 +1,59 @@
+{
+  "protocole": "piirrite-llm-judge/1",
+  "decide_le": "2026-11-18",
+  "tache": "Vérification des questions de compétence (CQ) : le juge dit si une CQ est modélisée par PIIRRITE (oui / non) et propose une requête SPARQL qui en extrait la réponse (partielle si non).",
+  "role": "Juge supplémentaire, jamais seul juge. Son verdict est comparé à celui de nos tests (requête et réponse attendue) et, sur un échantillon, à celui de l'auteur de l'ontologie. Tout désaccord déclenche une revue humaine ; le verdict final reste humain.",
+  "modele": {
+    "a_choisir": true,
+    "fournisseur": null,
+    "identifiant": null,
+    "version_ou_empreinte": null,
+    "criteres": [
+      "indépendance : un modèle d'une autre famille que celui qui a aidé à écrire les CQ, les requêtes et les tests",
+      "reproductibilité : version datée et immuable (ou poids ouverts identifiés par leur empreinte)",
+      "contexte suffisant pour la TBox entière et un extrait du vocabulaire (environ 60 000 jetons)"
+    ]
+  },
+  "parametres": {
+    "temperature": 0,
+    "top_p": 1,
+    "graine": 46,
+    "longueur_max_de_sortie": 2048
+  },
+  "executions_par_cq": 3,
+  "agregation": "Verdict majoritaire sur les 3 exécutions ; on garde la requête SPARQL de la première exécution majoritaire. La dispersion (3/3 ou 2/3) est rapportée.",
+  "prompt": {
+    "fichier": "eval/llm-judge/prompt-cq-verification.md",
+    "empreinte": "SHA-256 du prompt effectivement envoyé (gabarit rempli), calculée et journalisée à chaque appel"
+  },
+  "hypothese": "Monde clos : une CQ est modélisée si une requête SPARQL sur l'ontologie et des données conformes peut en extraire la réponse.",
+  "entrees": {
+    "ontologie": "modelet_5/TBox.ttl (texte intégral)",
+    "vocabulaire": "extrait de modelet_5/GoT.ttl : fiches des propriétés et types d'entité cités par la CQ ou par sa requête de référence",
+    "cq": "énoncé en langue naturelle seulement (Competency Questions/CQs.md, Competency Questions/XCQs.md) ; ni notre requête ni la réponse attendue ne sont montrées au juge",
+    "exemples": "deux exemples résolus (un oui, un non), écrits pour ce protocole sur une ontologie jouet sans rapport avec PIIRRITE"
+  },
+  "sortie_attendue": {
+    "format": "JSON",
+    "champs": {
+      "verdict": "oui | non",
+      "sparql": "requête SPARQL 1.1 (partielle si non)",
+      "justification": "trois phrases au plus, citant les termes de l'ontologie utilisés"
+    }
+  },
+  "execution_de_la_requete": "La requête du juge est exécutée (contrairement à OE-Assist, qui ne l'exécute pas) avec pyoxigraph sur le même magasin que modelet_5/scripts/validation.py (ABox.trig, GoT.ttl, jeu d'essai rules-profiles.trig). On rapporte : syntaxe valide, exécution sans erreur, résultat égal ou non à notre réponse attendue.",
+  "mesures": [
+    "accord brut et κ de Cohen entre le verdict du juge et celui de nos tests",
+    "accord brut et κ de Cohen entre le juge et l'auteur de l'ontologie, sur un échantillon tiré au hasard (graine 46)",
+    "F1 macro du juge, nos tests faisant référence",
+    "part des requêtes du juge valides, exécutables, et donnant la réponse attendue"
+  ],
+  "journal": "eval/llm-judge/runs/<AAAAMMJJTHHMMSSZ>_<commit court>/ : configuration, prompt rempli et son empreinte, réponse brute, verdict extrait, résultat de l'exécution de la requête, coût",
+  "donnees_envoyees": "TBox et vocabulaire, publics et sous CC BY-SA 4.0 ; énoncés des CQ. Aucun profil d'utilisateur réel, aucune donnée d'OPALE, aucun secret. Le premier envoi à un service extérieur se fait avec l'accord de l'utilisateur.",
+  "references": [
+    "Lippolis, Saeedizade, Keskisärkkä, Gangemi, Blomqvist & Nuzzolese (2025), Large Language Models Assisting Ontology Evaluation, ISWC 2025 (arXiv 2507.14552) ; prompt OE-Assist (github.com/dersuchendee/OE-Assist, prompts/eval-prompt.MD)",
+    "Tsaneva, Vasic & Sabou (2024), LLM-driven Ontology Evaluation: Verifying Ontology Restrictions with ChatGPT, DQMLKG@ESWC 2024",
+    "Alharbi, Tamma, Payne & de Berardinis (2025), A Comparative Study of Competency Question Elicitation Methods from Ontology Requirements (arXiv 2507.02989)",
+    "Rebboud, Tailhardat, Lisena & Troncy (2024), Can LLMs Generate Competency Questions?, ESWC 2024 (hal-04564055)"
+  ]
+}
