@@ -4,7 +4,8 @@ inclusions (geo:sfContains) : 14468
 inclusions osm2rdf démenties par la géométrie : écartées : 1
 node sans géométrie unique : ignoré : 111
 node → PointOfInterest : 3523
-passesBy : 11091
+passesBy : 10572
+passesBy écartés : point et arête de part et d’autre d’un mur : 519
 relation de géométrie GEOMETRYCOLLECTION : ignoré : 11
 relation multipolygone découpé en zones indépendantes : 15
 relation → AreaOfInterest : 33

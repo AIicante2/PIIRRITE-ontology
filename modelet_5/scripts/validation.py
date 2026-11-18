@@ -488,7 +488,7 @@ def indicators(data: Graph, got: Graph, blank: int, report: Report) -> None:
     line('Graphe de navigation (C1, B14)', 'aucun', f'{len(edges)} arêtes, '
          f'{sum(1 for _ in data.triples((None, geo.sfTouches, None)))} geo:sfTouches')
     line('passesBy (B8)', '11 790, sans filtre d’étage', f'{sum(1 for _ in data.triples((None, piirrite.passesBy, None)))}'
-         ', même étage, 5 m')
+         ', même étage, même côté, 5 m')
     line('Instants horodatés (B11)', 'xsd:dateTime sans fuseau',
          f'{sum(1 for s in stamps if s.datatype == XSD.dateTimeStamp)}/{len(stamps)} xsd:dateTimeStamp')
     line('Zones de contexte (C7)', '96 zones météo + 12 pollen',

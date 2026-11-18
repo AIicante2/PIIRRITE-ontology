@@ -26,7 +26,7 @@ Entités (sous-étape 2.5) :
 Graphe de navigation (sous-étape 2.6, module `navigation`) : les chemins navigables sont remplacés par leurs
 tronçons et complétés par des liaisons déduites ; `geo:sfTouches` entre arêtes voisines ; `geo:sfIntersects` d'une
 arête vers chaque zone qu'elle traverse (à un étage compatible) ; `passesBy` vers les points d'intérêt à moins de
-5 m, au même étage. La lecture des étiquettes (2.4) est dans `osm_tags`.
+5 m, au même étage et du même côté d'un mur (intérieur ou extérieur ; les entrées valent des deux côtés). La lecture des étiquettes (2.4) est dans `osm_tags`.
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ from shapely.strtree import STRtree
 from utilities.utilities import display_progress_bar
 
 from .base import ODBL, BuildContext, FileSource, entity_iri, geo, init_graph, osm, piirrite, sf
-from .navigation import Edge, Network, build_network, declared_levels, levels_or_ground, projection
+from .navigation import Edge, Network, build_network, declared_levels, is_indoor, levels_or_ground, projection
 from .osm_tags import UNKNOWN, TagTranslator, Translated
 
 #: espace (non standard) des relations topologiques calculées par osm2rdf
@@ -393,15 +393,47 @@ def add_context_links(network: Network, areas: list[Entity], g: Graph, stats: Co
                 stats['arête → zone traversée (geo:sfIntersects)'] += 1
 
 
-def add_passes_by(network: Network, points: list[Entity], g: Graph, stats: Counter) -> None:
-    """passesBy d'une arête vers chaque point d'intérêt à moins de PASSES_BY_DISTANCE mètres, au même étage."""
+def edge_side(ed: Edge) -> bool | None:
+    """True à l'intérieur, False à l'extérieur, None des deux côtés. Une liaison d'entrée traverse le mur ; une liaison
+    d'ascenseur ou d'escalier est toujours intérieure."""
+    if ed.kind == 'entrée':
+        return None
+    return ed.kind in ('ascenseur', 'escalier') or is_indoor(dict(ed.tags))
+
+
+def point_sides(points: list[Entity], areas: list[Entity]) -> list[bool | None]:
+    """Côté de chaque point : None pour une entrée ou une porte (elle est dans le mur), True pour un point étiqueté
+    `indoor` ou posé dans l'emprise d'un bâtiment, False sinon (un banc contre la façade est dehors)."""
+    footprints = [shapely_wkt.loads(a.wkt) for a in areas if 'building' in dict(a.tags)]
+    tree = STRtree(footprints)
+    sides: list[bool | None] = []
+    for p in points:
+        tags = dict(p.tags)
+        if 'entrance' in tags or 'door' in tags:
+            sides.append(None)
+        elif is_indoor(tags):
+            sides.append(True)
+        else:
+            sides.append(len(tree.query(shapely_wkt.loads(p.wkt), predicate='within')) > 0)
+    return sides
+
+
+def add_passes_by(network: Network, points: list[Entity], areas: list[Entity], g: Graph, stats: Counter) -> None:
+    """passesBy d'une arête vers chaque point d'intérêt à moins de PASSES_BY_DISTANCE mètres, au même étage et du même
+    côté d'un mur (intérieur ou extérieur, voir `edge_side` et `point_sides`) : un couloir ne longe pas un banc posé
+    dehors contre la façade."""
     pts = [transform(projection, shapely_wkt.loads(p.wkt)) for p in points]
     pt_levels = [levels_or_ground(dict(p.tags)) for p in points]
+    pt_sides = point_sides(points, areas)
     tree = STRtree(pts)
     for ed in network.edges:
         line = transform(projection, edge_shape(ed))
+        side = edge_side(ed)
         for k in tree.query(line.buffer(PASSES_BY_DISTANCE)):
             if pt_levels[k] & ed.levels and line.distance(pts[k]) < PASSES_BY_DISTANCE:
+                if side is not None and pt_sides[k] is not None and side != pt_sides[k]:
+                    stats['passesBy écartés : point et arête de part et d’autre d’un mur'] += 1
+                    continue
                 g.add((ed.iri, piirrite.passesBy, points[k].iri))
                 stats['passesBy'] += 1
 
@@ -476,7 +508,7 @@ def use_osm_data_to_fill_in_data_graph(
     # Passe 5 : contexte et points d'intérêt longés, par arête et par étage
     print('Zones traversées et points d\'intérêt longés…')
     add_context_links(network, areas, data_graph, stats)
-    add_passes_by(network, points, data_graph, stats)
+    add_passes_by(network, points, areas, data_graph, stats)
 
     named = sum(1 for e in entities if dict(e.tags).get('name', '').strip() not in UNKNOWN)
     lines = [f'Entités OSM : {len(entities)} (dont {named} nommées dans OSM, {len(entities) - named} à libellé composé)']
