@@ -41,7 +41,22 @@ t:indoor-stairs a piirrite:AtomicCondition ;
 # … et une importance INF : exigence obligatoire (admise par la TBox depuis le 2026-11-12)
 t:two-conditions a piirrite:Requirement ;
     piirrite:hasImportance "INF"^^xsd:double ;
-    piirrite:hasCondition t:smooth, t:near-bench .
+    piirrite:hasFlexibility "0.2"^^xsd:double ;
+    piirrite:hasCondition t:smooth, t:near-bench, t:toilets-on-the-way, t:gentle-slope .
+
+# Facteur de distance PASSES_BY : sans valeur exigée (ni opérateur)
+t:toilets-on-the-way a piirrite:AtomicCondition ;
+    piirrite:hasTargetProperty pcv:Amenity ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "toilets" ] ;
+    piirrite:hasDistanceFactor [ a piirrite:DistanceFactor ; piirrite:hasDistanceType piirrite:PASSES_BY ] .
+
+# Comparaison numérique : « pente inférieure à 5 % » s'écrit 5 GREATER_THAN pente (valeur exigée à gauche)
+t:gentle-slope a piirrite:AtomicCondition ;
+    piirrite:hasTargetProperty pcv:Incline ;
+    piirrite:hasOperator piirrite:GREATER_THAN ;
+    piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "5"^^xsd:decimal ;
+                                saref:isMeasuredIn unit:PERCENT ] .
 
 # Ensemble de valeurs admises (opérateur IN)
 t:smooth a piirrite:AtomicCondition ;

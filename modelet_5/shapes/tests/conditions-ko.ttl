@@ -52,39 +52,57 @@ t:ko-both-kinds a piirrite:AtomicCondition, piirrite:ComposedCondition ; test:ex
 
 t:ko-no-condition a piirrite:Requirement ; test:expected true ;
     rdfs:comment "exigence sans condition" ;
-    piirrite:hasImportance "0.5"^^xsd:double .
+    piirrite:hasImportance "0.5"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
 
 t:ko-importance-high a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance hors de [0 ; 1]" ;
     piirrite:hasCondition t:ok-atom-1 ;
-    piirrite:hasImportance "1.5"^^xsd:double .
+    piirrite:hasImportance "1.5"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
 
 # INF est admis (exigence obligatoire, voir conditions-ok.ttl) ; -INF et NaN ne le sont pas
 t:ko-importance-minus-inf a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance -INF" ;
     piirrite:hasCondition t:ok-atom-1 ;
-    piirrite:hasImportance "-INF"^^xsd:double .
+    piirrite:hasImportance "-INF"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
 
 t:ko-importance-nan a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance NaN" ;
     piirrite:hasCondition t:ok-atom-1 ;
-    piirrite:hasImportance "NaN"^^xsd:double .
+    piirrite:hasImportance "NaN"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
 
 # en Turtle, 0.5 sans type est un xsd:decimal, hors de piirrite:ImportanceLevel (xsd:double)
 t:ko-importance-decimal a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance en xsd:decimal (0.5 écrit sans type en Turtle)" ;
     piirrite:hasCondition t:ok-atom-1 ;
-    piirrite:hasImportance 0.5 .
+    piirrite:hasImportance 0.5 ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
 
 t:ko-importance-wrapped a piirrite:Requirement ; test:expected true ;
     rdfs:comment "importance enveloppée dans un nœud (ancienne forme, avant la 1.1.0)" ;
     piirrite:hasCondition t:ok-atom-1 ;
-    piirrite:hasImportance [ piirrite:hasValue "0.5"^^xsd:double ] .
+    piirrite:hasImportance [ piirrite:hasValue "0.5"^^xsd:double ] ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
 
 t:ko-flexibility-high a piirrite:Requirement ; test:expected true ;
     rdfs:comment "flexibilité hors de [0 ; 1]" ;
     piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "0.5"^^xsd:double ;
     piirrite:hasFlexibility "1.2"^^xsd:double .
+
+# AX5 (2026-11-18) : importance et flexibilité obligatoires
+t:ko-no-importance a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "exigence sans importance" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
+
+t:ko-no-flexibility a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "exigence sans flexibilité" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "0.5"^^xsd:double .
 
 t:ko-value-two-properties a saref:PropertyValue ; test:expected true ;
     rdfs:comment "valeur rattachée à deux propriétés (RCQ_3)" ;
@@ -116,12 +134,84 @@ t:ko-distance-type-text a piirrite:DistanceFactor ; test:expected true ;
 t:ko-distance-in-cm a piirrite:DistanceFactor ; test:expected true ;
     rdfs:comment "valeur exigée d'un facteur de distance en centimètres (elle est en mètres)" ;
     piirrite:hasDistanceType piirrite:STRAIGHT_LINE ;
+    piirrite:hasOperator piirrite:GREATER_THAN ;
     piirrite:hasRequiredValue t:value-5000-cm .
 
 t:ko-two-importances a piirrite:Requirement ; test:expected true ;
     rdfs:comment "deux importances (hasImportance est fonctionnelle)" ;
     piirrite:hasCondition t:ok-atom-1 ;
-    piirrite:hasImportance "0.5"^^xsd:double, "0.7"^^xsd:double .
+    piirrite:hasImportance "0.5"^^xsd:double, "0.7"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
+
+# AX1 (2026-11-18) : classes de premier niveau disjointes
+t:ko-requirement-and-condition a piirrite:Requirement, piirrite:AtomicCondition ; test:expected true ;
+    rdfs:comment "à la fois exigence et condition (classes disjointes)" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "0.5"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue t:value-steps .
+
+t:ko-profile-and-requirement a piirrite:UserProfile, piirrite:Requirement ; test:expected true ;
+    rdfs:comment "à la fois profil et exigence (classes disjointes)" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "0.5"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double .
+
+# AX2 (2026-11-18) : un opérande pour NOT, deux pour AND et OR
+t:ko-not-two-operands a piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "NOT à deux opérandes" ;
+    piirrite:hasOperator piirrite:NOT ;
+    piirrite:hasOperand t:ok-atom-1, t:ok-atom-2 .
+
+t:ko-and-one-operand a piirrite:ComposedCondition ; test:expected true ;
+    rdfs:comment "AND à un seul opérande" ;
+    piirrite:hasOperator piirrite:AND ;
+    piirrite:hasOperand t:ok-atom-1 .
+
+# AX3 (2026-11-18) : une seule valeur sauf avec IN ; une valeur numérique avec LESS_THAN et GREATER_THAN et pour un
+# facteur de distance
+t:ko-equals-two-values a piirrite:AtomicCondition ; test:expected true ;
+    rdfs:comment "EQUALS avec deux valeurs exigées (réservé à IN)" ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:EQUALS ;
+    piirrite:hasRequiredValue t:value-two-texts .
+
+t:ko-less-than-text a piirrite:AtomicCondition ; test:expected true ;
+    rdfs:comment "LESS_THAN avec une valeur textuelle" ;
+    piirrite:hasTargetProperty pcv:Highway ;
+    piirrite:hasOperator piirrite:LESS_THAN ;
+    piirrite:hasRequiredValue t:value-steps .
+
+t:ko-distance-text-value a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "facteur de distance à valeur textuelle" ;
+    piirrite:hasDistanceType piirrite:STRAIGHT_LINE ;
+    piirrite:hasOperator piirrite:GREATER_THAN ;
+    piirrite:hasRequiredValue t:value-far-m .
+
+t:ko-distance-two-values a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "facteur de distance à deux valeurs" ;
+    piirrite:hasDistanceType piirrite:ALONG_PATHS ;
+    piirrite:hasOperator piirrite:GREATER_THAN ;
+    piirrite:hasRequiredValue t:value-two-numbers-m .
+
+# AX4 (2026-11-18) : PASSES_BY sans valeur exigée ; STRAIGHT_LINE et ALONG_PATHS avec opérateur et valeur exigée
+t:ko-passes-by-with-value a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "facteur PASSES_BY avec une valeur exigée (interdite)" ;
+    piirrite:hasDistanceType piirrite:PASSES_BY ;
+    piirrite:hasOperator piirrite:GREATER_THAN ;
+    piirrite:hasRequiredValue t:value-50-m .
+
+t:ko-straight-line-no-value a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "facteur STRAIGHT_LINE sans valeur exigée" ;
+    piirrite:hasDistanceType piirrite:STRAIGHT_LINE ;
+    piirrite:hasOperator piirrite:GREATER_THAN .
+
+t:ko-along-paths-no-operator a piirrite:DistanceFactor ; test:expected true ;
+    rdfs:comment "facteur ALONG_PATHS sans opérateur" ;
+    piirrite:hasDistanceType piirrite:ALONG_PATHS ;
+    piirrite:hasRequiredValue t:value-50-m .
 
 t:ko-self-operand a piirrite:ComposedCondition ; test:expected true ;
     rdfs:comment "condition opérande d'elle-même (hasOperand asymétrique)" ;
@@ -157,6 +247,11 @@ t:interval-2 a time:Interval .
 t:value-steps a piirrite:RequiredValue ; piirrite:hasValue "steps" .
 t:value-50 a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal .
 t:value-5000-cm a piirrite:RequiredValue ; piirrite:hasValue "5000"^^xsd:decimal ; saref:isMeasuredIn unit:CentiM .
+t:value-50-m a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal ; saref:isMeasuredIn unit:M .
+t:value-far-m a piirrite:RequiredValue ; piirrite:hasValue "far" ; saref:isMeasuredIn unit:M .
+t:value-two-numbers-m a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal, "80"^^xsd:decimal ;
+    saref:isMeasuredIn unit:M .
+t:value-two-texts a piirrite:RequiredValue ; piirrite:hasValue "steps", "path" .
 t:ok-atom-1 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;
     piirrite:hasOperator piirrite:EQUALS ; piirrite:hasRequiredValue t:value-steps .
 t:ok-atom-2 a piirrite:AtomicCondition ; piirrite:hasTargetProperty pcv:Highway ;

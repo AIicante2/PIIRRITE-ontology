@@ -30,8 +30,8 @@
                                                 dcterms:description "PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements."@en ,
                                                                     "PIIRRITE (Pedestrion InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensembe de questions de compétences qui reflètent des exigences utilisateurs."@fr ;
                                                 dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
-                                                rdfs:comment "Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint unions and distinct operators. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion. Values: a value is reified (value wrapper) only when it carries something besides itself. A required value is, as it carries its unit; the importance and the flexibility of a requirement are dimensionless and are plain literals, typed by the named datatypes piirrite:ImportanceLevel and piirrite:FlexibilityLevel."@en ,
-                                                             "Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des unions disjointes et des opérateurs distincts. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion. Valeurs : une valeur n'est réifiée (enveloppe de valeur) que si elle porte autre chose qu'elle-même. C'est le cas d'une valeur exigée, qui porte son unité ; l'importance et la flexibilité d'une exigence, sans dimension, sont de simples littéraux, typés par les types de données nommés piirrite:ImportanceLevel et piirrite:FlexibilityLevel."@fr ;
+                                                rdfs:comment "Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint classes and disjoint unions, distinct operators, and axioms that tie the form of a condition to its operator (one operand for NOT, two for AND and OR; a single value for EQUALS, LESS_THAN and GREATER_THAN, a numeric one for the last two) and the form of a distance factor to its distance type. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion. Values: a value is reified (value wrapper) only when it carries something besides itself. A required value is, as it carries its unit; the importance and the flexibility of a requirement are dimensionless and are plain literals, typed by the named datatypes piirrite:ImportanceLevel and piirrite:FlexibilityLevel."@en ,
+                                                             "Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des classes disjointes et des unions disjointes, des opérateurs distincts, et des axiomes qui lient la forme d'une condition à son opérateur (un opérande pour NOT, deux pour AND et OR ; une seule valeur pour EQUALS, LESS_THAN et GREATER_THAN, numérique pour les deux derniers) et la forme d'un facteur de distance à son type de distance. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion. Valeurs : une valeur n'est réifiée (enveloppe de valeur) que si elle porte autre chose qu'elle-même. C'est le cas d'une valeur exigée, qui porte son unité ; l'importance et la flexibilité d'une exigence, sans dimension, sont de simples littéraux, typés par les types de données nommés piirrite:ImportanceLevel et piirrite:FlexibilityLevel."@fr ;
                                                 dcterms:title "Ontologie PIIRRITE Core"@fr ,
                                                               "PIIRRITE Core Ontology"@en ;
                                                 vann:preferredNamespacePrefix "piirrite" ;
@@ -264,8 +264,6 @@ piirrite:AreaOfInterest rdf:type owl:Class ;
                                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                           owl:onClass sf:Polygon
                                         ] ;
-                        owl:disjointWith piirrite:PointOfInterest ,
-                                         piirrite:PolylineOfInterest ;
                         rdfs:comment "A 2D area over a geographic space, represented as a polygon and contextualised by properties. Its property values are inherited by the entities it contextualises (see piirrite:isContextualisedBy)."@en ,
                                      "Une région 2D d'un espace géographique, représentée par un polygone et contextualisée par des propriétés. Ses valeurs de propriété sont héritées par les entités qu'elle contextualise (voir piirrite:isContextualisedBy)."@fr ;
                         rdfs:label "Area of Interest"@en ,
@@ -294,9 +292,47 @@ piirrite:AtomicCondition rdf:type owl:Class ;
                                            owl:onProperty piirrite:hasRequiredValue ;
                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                            owl:onClass piirrite:RequiredValue
+                                         ] ,
+                                         # sauf avec IN, la valeur exigée est une seule valeur
+                                         [ rdf:type owl:Class ;
+                                           owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                           owl:onProperty piirrite:hasOperator ;
+                                                           owl:hasValue piirrite:IN
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty piirrite:hasRequiredValue ;
+                                                           owl:allValuesFrom [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty piirrite:hasValue ;
+                                                                               owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                                             ]
+                                                         ]
+                                                       )
+                                         ] ,
+                                         # avec LESS_THAN et GREATER_THAN, la valeur exigée est numérique
+                                         [ rdf:type owl:Class ;
+                                           owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                           owl:onProperty piirrite:hasOperator ;
+                                                           owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                owl:oneOf ( piirrite:EQUALS
+                                                                                            piirrite:IN
+                                                                                          )
+                                                                              ]
+                                                         ]
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty piirrite:hasRequiredValue ;
+                                                           owl:allValuesFrom [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty piirrite:hasValue ;
+                                                                               owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                   owl:unionOf ( xsd:decimal
+                                                                                                                 xsd:double
+                                                                                                               )
+                                                                                                 ]
+                                                                             ]
+                                                         ]
+                                                       )
                                          ] ;
-                         rdfs:comment "A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint."@en ,
-                                      "Une condition qu'un élément spatial doit respecter pour être considéré valide du point de vue de la propriété correspondante."@fr ;
+                         rdfs:comment "A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint. Except with IN, the required value is a single value; with LESS_THAN and GREATER_THAN it is a number."@en ,
+                                      "Une condition qu'un élément spatial doit respecter pour être considéré valide du point de vue de la propriété correspondante. Sauf avec IN, la valeur exigée est une seule valeur ; avec LESS_THAN et GREATER_THAN, c'est un nombre."@fr ;
                          rdfs:label "Atomic condition"@en ,
                                     "Condition atomique"@fr .
 
@@ -321,22 +357,44 @@ piirrite:ComparisonOperator rdf:type owl:Class ;
 piirrite:ComposedCondition rdf:type owl:Class ;
                            rdfs:subClassOf piirrite:Condition ,
                                            [ rdf:type owl:Restriction ;
-                                             owl:onProperty piirrite:hasOperand ;
-                                             owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                             owl:onClass piirrite:Condition
-                                           ] ,
-                                           [ rdf:type owl:Restriction ;
                                              owl:onProperty piirrite:hasOperator ;
                                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                              owl:onClass piirrite:LogicalOperator
                                            ] ,
-                                           [ rdf:type owl:Restriction ;
-                                             owl:onProperty piirrite:hasOperand ;
-                                             owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-                                             owl:onClass piirrite:Condition
+                                           # arité : un opérande pour NOT, deux pour AND et OR
+                                           [ rdf:type owl:Class ;
+                                             owl:unionOf ( [ rdf:type owl:Class ;
+                                                             owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty piirrite:hasOperator ;
+                                                                                    owl:hasValue piirrite:NOT
+                                                                                  ]
+                                                                                  [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty piirrite:hasOperand ;
+                                                                                    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                    owl:onClass piirrite:Condition
+                                                                                  ]
+                                                                                )
+                                                           ]
+                                                           [ rdf:type owl:Class ;
+                                                             owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty piirrite:hasOperator ;
+                                                                                    owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                                         owl:oneOf ( piirrite:AND
+                                                                                                                     piirrite:OR
+                                                                                                                   )
+                                                                                                       ]
+                                                                                  ]
+                                                                                  [ rdf:type owl:Restriction ;
+                                                                                    owl:onProperty piirrite:hasOperand ;
+                                                                                    owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                                                    owl:onClass piirrite:Condition
+                                                                                  ]
+                                                                                )
+                                                           ]
+                                                         )
                                            ] ;
-                           rdfs:comment "A condition composed of a logical operator and one or two operands that are themselves conditions."@en ,
-                                        "Une condition composée d'un opérateur logique et d'un ou deux opérande étant eux-mêmes des conditions."@fr ;
+                           rdfs:comment "A condition composed of a logical operator and operands that are themselves conditions: one operand for NOT, two for AND and OR."@en ,
+                                        "Une condition composée d'un opérateur logique et d'opérandes qui sont eux-mêmes des conditions : un opérande pour NOT, deux pour AND et OR."@fr ;
                            rdfs:label "Composed condition"@en ,
                                       "Condition composée"@fr .
 
@@ -369,10 +427,60 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                           owl:onClass piirrite:DistanceType
                                         ] ,
+                                        # PASSES_BY : pas de valeur exigée ; STRAIGHT_LINE, ALONG_PATHS : un opérateur et une valeur exigée
+                                        [ rdf:type owl:Class ;
+                                          owl:unionOf ( [ rdf:type owl:Class ;
+                                                          owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty piirrite:hasDistanceType ;
+                                                                                 owl:hasValue piirrite:PASSES_BY
+                                                                               ]
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty piirrite:hasRequiredValue ;
+                                                                                 owl:maxCardinality "0"^^xsd:nonNegativeInteger
+                                                                               ]
+                                                                             )
+                                                        ]
+                                                        [ rdf:type owl:Class ;
+                                                          owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty piirrite:hasDistanceType ;
+                                                                                 owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                                      owl:oneOf ( piirrite:ALONG_PATHS
+                                                                                                                  piirrite:STRAIGHT_LINE
+                                                                                                                )
+                                                                                                    ]
+                                                                               ]
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty piirrite:hasOperator ;
+                                                                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                 owl:onClass piirrite:ComparisonOperator
+                                                                               ]
+                                                                               [ rdf:type owl:Restriction ;
+                                                                                 owl:onProperty piirrite:hasRequiredValue ;
+                                                                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                 owl:onClass piirrite:RequiredValue
+                                                                               ]
+                                                                             )
+                                                        ]
+                                                      )
+                                        ] ,
+                                        # la valeur exigée d'un facteur de distance est un seul nombre
                                         [ rdf:type owl:Restriction ;
                                           owl:onProperty piirrite:hasRequiredValue ;
-                                          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                          owl:onClass piirrite:RequiredValue
+                                          owl:allValuesFrom [ rdf:type owl:Class ;
+                                                              owl:intersectionOf ( [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty piirrite:hasValue ;
+                                                                                     owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                                                   ]
+                                                                                   [ rdf:type owl:Restriction ;
+                                                                                     owl:onProperty piirrite:hasValue ;
+                                                                                     owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                         owl:unionOf ( xsd:decimal
+                                                                                                                       xsd:double
+                                                                                                                     )
+                                                                                                       ]
+                                                                                   ]
+                                                                                 )
+                                                            ]
                                         ] ,
                                         # la valeur exigée d'un facteur de distance est en mètres (comme geof:distance)
                                         [ rdf:type owl:Restriction ;
@@ -384,8 +492,8 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                                                                 ]
                                                             ]
                                         ] ;
-                        rdfs:comment "A distance factor for the corresponding condition to be considered respected."@en ,
-                                     "Un facteur de distance pour que la condition correspondante soit considérée respectée."@fr ;
+                        rdfs:comment "A distance factor for the corresponding condition to be considered respected. With PASSES_BY it has no required value; with STRAIGHT_LINE and ALONG_PATHS it has an operator and a required value, a single number in metres."@en ,
+                                     "Un facteur de distance pour que la condition correspondante soit considérée respectée. Avec PASSES_BY, il n'a pas de valeur exigée ; avec STRAIGHT_LINE et ALONG_PATHS, il a un opérateur et une valeur exigée, un seul nombre, en mètres."@fr ;
                         rdfs:label "Distance factor"@en ,
                                    "Facteur de distance"@fr .
 
@@ -452,7 +560,6 @@ piirrite:PointOfInterest rdf:type owl:Class ;
                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                            owl:onClass sf:Point
                                          ] ;
-                         owl:disjointWith piirrite:PolylineOfInterest ;
                          rdfs:comment "A dimensionless entity located in a geographic space and contextualised by properties"@en ,
                                       "Une entité sans dimension localisée dans un espace géographique et contextualisée par des propriétés"@fr ;
                          rdfs:label "Point d'intérêt"@fr ,
@@ -506,6 +613,17 @@ piirrite:Requirement rdf:type owl:Class ;
                                        owl:onProperty piirrite:hasCondition ;
                                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                        owl:onClass piirrite:Condition
+                                     ] ,
+                                     # importance et flexibilité obligatoires (décision du 2026-11-18)
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty piirrite:hasImportance ;
+                                       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange piirrite:ImportanceLevel
+                                     ] ,
+                                     [ rdf:type owl:Restriction ;
+                                       owl:onProperty piirrite:hasFlexibility ;
+                                       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                       owl:onDataRange piirrite:FlexibilityLevel
                                      ] ;
                      rdfs:comment "A user requirement, represented by its importance, its flexibility and one or many validity conditions, all of which must be met (see piirrite:hasCondition)."@en ,
                                   "Une exigence d'un utilisateur, représentée par son importance, sa flexibilité et une ou plusieurs conditions de validité, qui doivent toutes être satisfaites (voir piirrite:hasCondition)."@fr ;
@@ -643,6 +761,28 @@ piirrite:ScalarValue rdf:type rdfs:Datatype ;
 
 
 #################################################################
+#    Disjoint classes
+#################################################################
+
+###  Les classes de premier niveau de PIIRRITE sont deux à deux disjointes (remplace, depuis le 2026-11-18, les
+###  owl:disjointWith entre points, polylignes et régions d'intérêt). Avec les domaines et les portées, un raisonneur
+###  repère ainsi une propriété employée sur la mauvaise sorte de nœud.
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( piirrite:UserProfile
+                piirrite:Requirement
+                piirrite:Condition
+                piirrite:DistanceFactor
+                piirrite:RequiredValue
+                piirrite:Operator
+                piirrite:DistanceType
+                piirrite:PointOfInterest
+                piirrite:PolylineOfInterest
+                piirrite:AreaOfInterest
+              )
+] .
+
+
+#################################################################
 #    Individuals
 #################################################################
 
@@ -674,8 +814,8 @@ piirrite:ALONG_PATHS rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/piirrite/core#PASSES_BY
 piirrite:PASSES_BY rdf:type owl:NamedIndividual ,
                             piirrite:DistanceType ;
-                   rdfs:comment "Zero distance when the navigable path passes by the point of interest (piirrite:passesBy); no required value is then needed."@en ,
-                                "Distance nulle quand le chemin navigable passe par le point d'intérêt (piirrite:passesBy) ; aucune valeur exigée n'est alors nécessaire."@fr ;
+                   rdfs:comment "Zero distance when the navigable path passes by the point of interest (piirrite:passesBy); the distance factor then has no required value."@en ,
+                                "Distance nulle quand le chemin navigable passe par le point d'intérêt (piirrite:passesBy) ; le facteur de distance n'a alors pas de valeur exigée."@fr ;
                    rdfs:label "passes by"@en ,
                               "par la relation « passe par »"@fr .
 
