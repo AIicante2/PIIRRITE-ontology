@@ -1,13 +1,22 @@
 """Charge PIIRRITE dans le jeu de données Fuseki `/PIIRRITE` de la VM opaline (sous-étape 2.10).
 
-Le jeu de données est **vidé** (`DROP ALL`) puis rechargé depuis les fichiers du modelet 5 :
+Seuls les graphes que ce script charge sont **remplacés** ; les autres ne sont jamais touchés :
   TBox.ttl   -> graphe https://w3id.org/piirrite/core
   GoT.ttl    -> graphe https://w3id.org/piirrite/vocabulary
-  ABox.trig  -> ses graphes nommés (…/graph/environment, …/graph/metadata)
-Les graphes …/graph/rules et …/graph/profiles ne sont pas encore écrits (étapes 3 et 4) : ils restent vides.
+  ABox.trig  -> ses graphes nommés (…/graph/environment, …/graph/metadata aujourd'hui), lus dans le fichier
+  le graphe par défaut, vidé (personne n'y écrit : pas de unionDefaultGraph)
+Les graphes …/graph/rules et …/graph/profiles sont écrits par OPALE (étapes 3 et 4) : le script les conserve, et
+refuse de se lancer si les fichiers du modelet en contiennent un. Jusqu'au 2026-11-18, il faisait un `DROP ALL`, qui
+les aurait effacés.
+
+Les graphes remplacés sont supprimés en une seule requête SPARQL Update (`DROP SILENT GRAPH` par graphe), puis
+rechargés par le Graph Store Protocol.
 
 Le résultat est vérifié en rejouant les mêmes requêtes de comptage sur Fuseki et sur une copie locale des fichiers
-(pyoxigraph) : triplets par graphe, et littéraux xsd:dateTimeStamp conservés. Code de sortie 1 au moindre écart.
+(pyoxigraph) : triplets par graphe remplacé, et littéraux xsd:dateTimeStamp conservés. On vérifie aussi que les
+graphes conservés ont le même nombre de triplets avant et après. Code de sortie 1 au moindre écart.
+
+`--dry-run` n'appelle pas Fuseki : il affiche les graphes qui seraient remplacés et la requête de suppression.
 
 Le mot de passe est demandé au lancement, sans écho ; il n'est ni affiché ni écrit nulle part. Compte par défaut :
 piirrite_admin (seul compte autorisé à écrire par le Graph Store Protocol). Prérequis : VPN ou réseau de
@@ -19,6 +28,7 @@ sur la VM.
 
 Usage, depuis la racine du dépôt :
   python -m modelet_5.scripts.load_fuseki --ca <certificat épinglé de la VM> [--user piirrite_admin] [--url …]
+  python -m modelet_5.scripts.load_fuseki --dry-run
 """
 import argparse
 import base64
@@ -42,15 +52,29 @@ MODELET = Path(get_current_path()).parent
 BASE = 'https://w3id.org/piirrite/'
 TURTLE_GRAPHS = {BASE + 'core': MODELET / 'TBox.ttl', BASE + 'vocabulary': MODELET / 'GoT.ttl'}
 TRIG = MODELET / 'ABox.trig'
+# Graphes écrits par OPALE (PHP) : ce script ne les supprime ni ne les écrit jamais.
+PROTECTED = (BASE + 'graph/rules', BASE + 'graph/profiles')
 
 COUNT_BY_GRAPH = ('SELECT ?g (COUNT(*) AS ?n) WHERE { { GRAPH ?g { ?s ?p ?o } } UNION { ?s ?p ?o } } '
                   'GROUP BY ?g ORDER BY ?g')
-CHECKS = {
-    'littéraux xsd:dateTimeStamp': 'SELECT (COUNT(*) AS ?n) WHERE { GRAPH ?g { ?s ?p ?o } '
-                                   'FILTER (DATATYPE(?o) = <http://www.w3.org/2001/XMLSchema#dateTimeStamp>) }',
-    'littéraux geo:wktLiteral': 'SELECT (COUNT(*) AS ?n) WHERE { GRAPH ?g { ?s ?p ?o } '
-                                'FILTER (DATATYPE(?o) = <http://www.opengis.net/ont/geosparql#wktLiteral>) }',
+DATATYPES = {
+    'littéraux xsd:dateTimeStamp': 'http://www.w3.org/2001/XMLSchema#dateTimeStamp',
+    'littéraux geo:wktLiteral': 'http://www.opengis.net/ont/geosparql#wktLiteral',
 }
+
+
+def count_datatype(datatype: str, graphs: list[str]) -> str:
+    """Littéraux d'un type donné, comptés dans les seuls graphes remplacés (les graphes d'OPALE n'entrent pas dans la
+    comparaison avec les fichiers)."""
+    values = ' '.join(f'<{g}>' for g in graphs)
+    return (f'SELECT (COUNT(*) AS ?n) WHERE {{ VALUES ?g {{ {values} }} GRAPH ?g {{ ?s ?p ?o }} '
+            f'FILTER (DATATYPE(?o) = <{datatype}>) }}')
+
+
+def drop_update(graphs: list[str]) -> str:
+    """Une seule requête, donc une seule transaction Fuseki : soit tous les graphes remplacés sont supprimés, soit
+    aucun."""
+    return ' ;\n'.join(['DROP SILENT DEFAULT', *(f'DROP SILENT GRAPH <{g}>' for g in graphs)])
 
 
 def count_datetimestamps() -> str:
@@ -133,41 +157,70 @@ def show(title: str, rows: list[tuple[str, str]]):
         print(f'  {int(n):>9}  {graph or "(graphe par défaut)"}')
 
 
+def split(rows: list[tuple[str, str]], replaced: set[str]):
+    """Sépare les comptes par graphe en (graphes remplacés, graphes conservés). Le graphe par défaut ('') est remplacé."""
+    mine = [row for row in rows if row[0] in replaced or row[0] == '']
+    kept = [row for row in rows if row not in mine]
+    return mine, kept
+
+
 def main():
-    parser = argparse.ArgumentParser(description='Vide puis charge PIIRRITE dans Fuseki (sous-étape 2.10).')
-    parser.add_argument('--ca', type=Path, required=True, help='certificat auto-signé épinglé de la VM')
+    parser = argparse.ArgumentParser(description='Remplace dans Fuseki les graphes de PIIRRITE chargés depuis les '
+                                                 'fichiers du modelet 5, sans toucher aux graphes d’OPALE.')
+    parser.add_argument('--ca', type=Path, help='certificat auto-signé épinglé de la VM (obligatoire sauf --dry-run)')
     parser.add_argument('--user', default='piirrite_admin')
     parser.add_argument('--url', default='https://opaline.liris.cnrs.fr/fuseki/PIIRRITE')
+    parser.add_argument('--dry-run', action='store_true', help='n’appelle pas Fuseki ; affiche ce qui serait fait')
     args = parser.parse_args()
-    if not args.ca.is_file():
+    if not args.dry_run and (args.ca is None or not args.ca.is_file()):
         raise SystemExit(f'certificat introuvable : {args.ca}')
 
     print('Lecture des fichiers locaux…')
     store = local_store()
+    replaced = sorted({*TURTLE_GRAPHS, *(g.value for g in store.named_graphs())})
+    forbidden = [g for g in replaced if g in PROTECTED]
+    if forbidden:
+        raise SystemExit(f'Les fichiers du modelet contiennent un graphe d’OPALE, que ce script ne doit pas écrire : '
+                         f'{", ".join(forbidden)}. Abandon : rien n’a été modifié.')
     expected = local_rows(store, COUNT_BY_GRAPH)
-    expected_checks = {name: local_rows(store, q) for name, q in CHECKS.items()}
+    expected_checks = {name: local_rows(store, count_datatype(dt, replaced)) for name, dt in DATATYPES.items()}
     expected_checks['littéraux xsd:dateTimeStamp'] = [('', count_datetimestamps())]
     show('Attendu (fichiers locaux)', expected)
+    print('== Graphes remplacés')
+    for graph in ['(graphe par défaut)', *replaced]:
+        print(f'  {graph}')
+    if args.dry_run:
+        print('== Requête de suppression (non envoyée)')
+        print(drop_update(replaced))
+        for name, want in expected_checks.items():
+            print(f'  {name} attendus : {want[0][1]}')
+        return
 
     fuseki = Fuseki(args.url, args.user, getpass.getpass(f'Mot de passe Fuseki du compte {args.user} : '), args.ca)
-    show(f'Fuseki avant chargement ({args.url})', fuseki.rows(COUNT_BY_GRAPH))
+    before = fuseki.rows(COUNT_BY_GRAPH)
+    show(f'Fuseki avant chargement ({args.url})', before)
+    _, kept_before = split(before, set(replaced))
+    show('Graphes conservés (non touchés)', kept_before)
 
-    if input('Vider tout le jeu de données /PIIRRITE puis le recharger ? Taper OUI : ').strip() != 'OUI':
+    if input('Remplacer les graphes listés plus haut ? Taper OUI : ').strip() != 'OUI':
         raise SystemExit('Abandon : rien n’a été modifié.')
 
     print('== Chargement')
-    fuseki.update('DROP ALL')
-    print('  DROP ALL fait')
+    fuseki.update(drop_update(replaced))
+    print(f'  {len(replaced)} graphes et le graphe par défaut supprimés')
     for graph, path in TURTLE_GRAPHS.items():
         fuseki.upload(path, 'text/turtle', graph)
     fuseki.upload(TRIG, 'application/trig')
 
-    actual = fuseki.rows(COUNT_BY_GRAPH)
-    show('Fuseki après chargement', actual)
+    actual, kept_after = split(fuseki.rows(COUNT_BY_GRAPH), set(replaced))
+    show('Fuseki après chargement (graphes remplacés)', actual)
     ok = sorted(actual) == sorted(expected)
     print(f'  triplets par graphe : {"identiques aux fichiers" if ok else "ÉCART avec les fichiers"}')
-    for name, query in CHECKS.items():
-        got, want = fuseki.rows(query), expected_checks[name]
+    same_kept = sorted(kept_after) == sorted(kept_before)
+    ok &= same_kept
+    print(f'  graphes conservés : {"inchangés" if same_kept else "MODIFIÉS pendant le chargement"}')
+    for name, datatype in DATATYPES.items():
+        got, want = fuseki.rows(count_datatype(datatype, replaced)), expected_checks[name]
         same = got == want
         ok &= same
         print(f'  {name} : Fuseki {got[0][1]}, fichiers {want[0][1]}{"" if same else "  <- ÉCART"}')
