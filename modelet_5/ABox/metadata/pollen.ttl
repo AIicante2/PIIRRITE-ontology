@@ -34,12 +34,12 @@
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix schema: <https://schema.org/> .
 <https://w3id.org/piirrite/data/dataset/pollen/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-	spdx:checksumValue "adbba1a874a169dab095f5307b1c1bcac764be214ab94d0038868f3108d8fe6f"^^xsd:hexBinary ;
+	spdx:checksumValue "bbf667629b624f69dedcbde6cab4449928de64d0be74ccbee44f9cb94987755b"^^xsd:hexBinary ;
 	a spdx:Checksum .
 <https://w3id.org/piirrite/data/dataset/pollen/distribution> dcterms:identifier "scripts/data/pollen.csv" ;
 	spdx:checksum <https://w3id.org/piirrite/data/dataset/pollen/distribution/checksum> ;
 	a dcat:Distribution ;
-	dcat:byteSize "824"^^xsd:nonNegativeInteger ;
+	dcat:byteSize "892"^^xsd:nonNegativeInteger ;
 	dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
 <https://w3id.org/piirrite/data/dataset/pollen> dcterms:accrualPeriodicity freq:NEVER ;
 	dcterms:description "Synthetic circular pollen zones on the campus, with type, intensity and validity period. Temporary data, until a real source is available."@en , "Zones circulaires de pollen simulées sur le campus, avec type, intensité et durée de validité. Données temporaires, en attendant une source réelle."@fr ;
@@ -47,9 +47,9 @@
 	dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
 	dcterms:rightsHolder "PIIRRITE" ;
 	dcterms:title "Pollen (données simulées)"@fr , "Pollen (synthetic data)"@en ;
-	void:triples 300 ;
+	void:triples 325 ;
 	a dcat:Dataset ;
 	dcat:distribution <https://w3id.org/piirrite/data/dataset/pollen/distribution> ;
 	dcat:keyword "données simulées"@fr , "synthetic data"@en ;
-	prov:generatedAtTime "2026-11-16T10:39:12+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-11-24T12:16:46+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/pollen/distribution> .

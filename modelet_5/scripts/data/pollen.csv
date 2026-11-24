@@ -1,4 +1,5 @@
 zone_id,shape,valid_from,valid_duration_days,intensity,pollen_type
+Z000,"CIRCLE(45.78320,4.87307,1100)",2026-04-01,61,0.15,graminées
 Z001,"CIRCLE(45.78201,4.87123,120)",2026-04-16,6,0.23,graminées
 Z002,"CIRCLE(45.78312,4.87254,109)",2026-05-03,12,0.12,bouleau
 Z003,"CIRCLE(45.78445,4.87389,51)",2026-05-19,5,0.73,chêne
