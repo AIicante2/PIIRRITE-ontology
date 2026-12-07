@@ -2566,6 +2566,9 @@
 <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -2578,8 +2581,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/f58e3bb0-d639-58db-8f6d-72bde86a83e0> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Highway> , <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Level/1> , <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Highway> , <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Indoor> , <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Level/1> , <https://w3id.org/piirrite/data/environment/01ee7343-6bf6-5c8c-b45d-698236e36518/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/01f9ab8b-5beb-5145-aba7-89b1019df414/geometry> geo:asWKT "POINT(4.880688 45.783098)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/01f9ab8b-5beb-5145-aba7-89b1019df414/value/Railway> a saref:PropertyValue ;
@@ -3624,6 +3627,9 @@
 <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -3636,8 +3642,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/f58e3bb0-d639-58db-8f6d-72bde86a83e0> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Highway> , <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Level/1> , <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Highway> , <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Indoor> , <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Level/1> , <https://w3id.org/piirrite/data/environment/02a542da-b5da-58ad-99ba-488225902f0b/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/02a749db-873d-5a8f-aae2-188fe980696f/geometry> geo:asWKT "POLYGON((4.8663259 45.7818199,4.8663652 45.7816549,4.8666012 45.7816933,4.8666253 45.7816069,4.8668662 45.7817392,4.8669987 45.781819,4.8670985 45.7819025,4.867055 45.7819304,4.8669388 45.7819114,4.8669006 45.781925,4.8667852 45.7819081,4.8666533 45.7822066,4.8663361 45.7821583,4.8663361 45.7820358,4.8663259 45.7818199))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/02a749db-873d-5a8f-aae2-188fe980696f/value/Landuse> a saref:PropertyValue ;
@@ -11350,6 +11356,9 @@
 <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -11362,8 +11371,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9e9f1fbc-b9cf-5627-bb0d-f24c86d97b3b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Highway> , <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Level/1> , <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Highway> , <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Indoor> , <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Level/1> , <https://w3id.org/piirrite/data/environment/0845b19c-9f7b-5309-a289-33186ec72c61/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/084b75fa-c803-5087-9756-2e898ef2199c/geometry> geo:asWKT "LINESTRING(4.8829616 45.7866688,4.882941 45.7867126)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/084b75fa-c803-5087-9756-2e898ef2199c/value/Highway> a saref:PropertyValue ;
@@ -13934,6 +13943,9 @@
 <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -13946,8 +13958,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9614a568-0f1a-5317-a7b8-35b730e0e80d> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Highway> , <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Level/1> , <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Highway> , <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Indoor> , <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Level/1> , <https://w3id.org/piirrite/data/environment/0a6824b9-ca88-5792-a610-ef7d83565832/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/0a682823-dbbb-5dba-b659-8a142387635b/geometry> geo:asWKT "LINESTRING(4.884392 45.786735,4.8844146 45.7867399)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/0a682823-dbbb-5dba-b659-8a142387635b/value/Highway> a saref:PropertyValue ;
@@ -14557,6 +14569,9 @@
 <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "-1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -14569,8 +14584,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -1→0): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, -1→0) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/a3451114-991b-5a82-b27e-8eb78c58fcd9> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Highway> , <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Level/1> , <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Highway> , <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Indoor> , <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Level/1> , <https://w3id.org/piirrite/data/environment/0aeee247-6f75-5fbc-a682-4b326093006d/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/0af0dae9-af46-540c-9dc3-becc262e3923/geometry> geo:asWKT "POLYGON((4.8672798 45.7813717,4.8672832 45.7813642,4.8673051 45.7813181,4.867321 45.7813218,4.8673325 45.7813244,4.8673471 45.7813276,4.8673201 45.7813856,4.8673127 45.7813839,4.8673056 45.7813824,4.8673076 45.7813779,4.8672875 45.7813734,4.8672798 45.7813717))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/0af0dae9-af46-540c-9dc3-becc262e3923/value/Indoor> a saref:PropertyValue ;
@@ -17373,6 +17388,9 @@
 <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -17385,8 +17403,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→2): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→2) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/70dabbf0-cc05-5e17-9db2-969bfa722f94> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Highway> , <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Level/1> , <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Highway> , <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Indoor> , <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Level/1> , <https://w3id.org/piirrite/data/environment/0cbd2e5d-7232-515f-9bf0-c225c1dce103/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/0cc1c78a-1f85-5c47-ade1-0b2fd72f68e2/geometry> geo:asWKT "LINESTRING(4.8660799 45.7822962,4.8660867 45.7822803)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/0cc1c78a-1f85-5c47-ade1-0b2fd72f68e2/value/Highway> a saref:PropertyValue ;
@@ -37372,6 +37390,9 @@
 <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -37384,8 +37405,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9552579d-5811-50e6-8b4c-ff69d761eb71> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Highway> , <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Level/1> , <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Highway> , <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Indoor> , <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Level/1> , <https://w3id.org/piirrite/data/environment/1be9ad59-84a3-558a-9798-1c45610e4113/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/1bea43d4-518b-59fb-8682-21526051a5b3/geometry> geo:asWKT "POLYGON((4.8742033 45.7836652,4.8742427 45.7835784,4.8749211 45.7837294,4.8749135 45.7837483,4.8745524 45.7836735,4.8745333 45.7837111,4.8743383 45.7837636,4.8743183 45.7837371,4.8742925 45.7837127,4.8742713 45.7836976,4.8742153 45.7836687,4.8742033 45.7836652))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/1bea43d4-518b-59fb-8682-21526051a5b3/value/Landuse> a saref:PropertyValue ;
@@ -40385,6 +40406,9 @@
 <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Information> a saref:PropertyValue ;
 	saref:hasValue "petit pour fauteuil roulant" ;
 	saref:isValueOfProperty pcv:Information .
@@ -40400,8 +40424,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8ad43c27-6539-59e1-b28d-2ed4a78c61cb> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Highway> , <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Information> , <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Level/1> , <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Highway> , <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Indoor> , <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Information> , <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Level/1> , <https://w3id.org/piirrite/data/environment/1e840c01-0d59-533f-9843-379b338ffc20/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/1e85c016-106d-5da8-9258-19856327e6e2/geometry> geo:asWKT "LINESTRING(4.8679669 45.7827865,4.8679752 45.7827688,4.8681754 45.7823304)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/1e85c016-106d-5da8-9258-19856327e6e2/value/ArcadeLeft> a saref:PropertyValue ;
@@ -43263,6 +43287,9 @@
 <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -43275,8 +43302,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/d3cc5760-9cc4-548d-99f7-c0573436aec3> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Highway> , <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Level/1> , <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Highway> , <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Indoor> , <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Level/1> , <https://w3id.org/piirrite/data/environment/208c8630-ec0b-53db-839f-cbbb5349a0c5/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/40b86bde-7bcf-561e-ba72-62da7b2b8718> .
 <https://w3id.org/piirrite/data/environment/208c9a2a-e001-560e-a1bd-3a1c83ce920f/geometry> geo:asWKT "POINT(4.883461 45.786554)"^^geo:wktLiteral ;
 	a sf:Point .
@@ -43302,6 +43329,9 @@
 <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -43314,8 +43344,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/589d819f-064a-5aec-bf22-65c26c45c936> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Highway> , <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Level/1> , <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Highway> , <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Indoor> , <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Level/1> , <https://w3id.org/piirrite/data/environment/208dba41-cda2-5246-aec5-c055470bf99d/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/2091d4ff-1e4a-5262-901e-aa18998d6dbc/geometry> geo:asWKT "POINT(4.871717 45.784544)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/2091d4ff-1e4a-5262-901e-aa18998d6dbc/value/ManMade> a saref:PropertyValue ;
@@ -44964,6 +44994,9 @@
 <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -44976,8 +45009,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/5bdf36bc-316e-596c-839e-dd6befda07c4> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Highway> , <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Level/1> , <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Highway> , <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Indoor> , <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Level/1> , <https://w3id.org/piirrite/data/environment/221b6adb-de6a-5799-a7ce-2bc987ec9c23/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/221d00e7-65fe-5bba-ab65-8f5c2041966b/geometry> geo:asWKT "LINESTRING(4.8694292 45.7799477,4.8693996 45.7799418)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/221d00e7-65fe-5bba-ab65-8f5c2041966b/value/Highway> a saref:PropertyValue ;
@@ -47408,6 +47441,9 @@
 <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -47420,8 +47456,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/45a1d1f9-775f-55b2-a6a9-e905651295ba> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Highway> , <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Level/1> , <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Highway> , <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Indoor> , <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Level/1> , <https://w3id.org/piirrite/data/environment/23d216de-6493-58b7-85dd-d0ed7fbaf36d/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/23d74330-5a5e-5aae-84c1-3584744d4354/geometry> geo:asWKT "POINT(4.864848 45.782099)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/23d74330-5a5e-5aae-84c1-3584744d4354/value/CrossingIsland> a saref:PropertyValue ;
@@ -56917,6 +56953,9 @@
 <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue -0.5 ;
 	saref:isValueOfProperty pcv:Level .
@@ -56929,8 +56968,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -0.5→0): Elevator, levels -0.5, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, -0.5→0) : Ascenseur, niveaux -0.5, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/68f212dd-f035-5634-bd43-8359efc82833> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Highway> , <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Level/1> , <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Highway> , <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Indoor> , <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Level/1> , <https://w3id.org/piirrite/data/environment/2a8c3c1b-13cc-5ae6-ade1-42862da922b5/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/10a673f3-bf49-5711-a062-a5eae875827c> , <https://w3id.org/piirrite/data/environment/63ebb071-7142-5a3d-a853-58309e8dbf48> .
 <https://w3id.org/piirrite/data/environment/2a939fa4-db85-5490-ac0b-bda552b9ffe7/geometry> geo:asWKT "LINESTRING(4.8646825 45.7793933,4.8648241 45.7793822,4.8648496 45.7794059)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -59045,6 +59084,9 @@
 <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -59057,8 +59099,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/7ced0fc9-a51d-502e-aa7b-2bfb8118de59> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Highway> , <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Level/1> , <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Highway> , <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Indoor> , <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Level/1> , <https://w3id.org/piirrite/data/environment/2bf7842a-d001-54c8-a840-f7947b033161/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/4e980a52-0771-5fb6-8a60-b33a4722fca8> , <https://w3id.org/piirrite/data/environment/93960938-4bc4-53ae-be17-55c5f577c0d9> .
 <https://w3id.org/piirrite/data/environment/2bfac5de-c8a8-5967-937d-1185e2dbc6e1/geometry> geo:asWKT "LINESTRING(4.8681478 45.782045,4.868163 45.7820129)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -61192,6 +61234,9 @@
 <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -61204,8 +61249,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/589d819f-064a-5aec-bf22-65c26c45c936> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Highway> , <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Level/1> , <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Highway> , <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Indoor> , <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Level/1> , <https://w3id.org/piirrite/data/environment/2d86e7cf-7117-5fd6-a11c-00056b6249fe/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/2d890f66-6dfc-51a3-894a-2d56140d8f2d/geometry> geo:asWKT "LINESTRING(4.8702665 45.7821626,4.8702694 45.7821561)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/2d890f66-6dfc-51a3-894a-2d56140d8f2d/value/Highway> a saref:PropertyValue ;
@@ -63136,6 +63181,9 @@
 <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -63148,8 +63196,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/45a1d1f9-775f-55b2-a6a9-e905651295ba> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Highway> , <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Level/1> , <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Highway> , <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Indoor> , <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Level/1> , <https://w3id.org/piirrite/data/environment/2eccd340-5f46-52e7-b45b-76044b3a9743/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/2ecfe8bd-3091-5d39-b3de-49bb28de2a55/geometry> geo:asWKT "POLYGON((4.8652401 45.7821754,4.865259 45.7821341,4.8652776 45.7821382,4.865302 45.7821436,4.8652832 45.782185,4.8652401 45.7821754))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/2ecfe8bd-3091-5d39-b3de-49bb28de2a55/value/Indoor> a saref:PropertyValue ;
@@ -70510,6 +70558,9 @@
 <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -70522,8 +70573,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -0.5, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -0.5, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/68f212dd-f035-5634-bd43-8359efc82833> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Highway> , <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Level/1> , <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Highway> , <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Indoor> , <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Level/1> , <https://w3id.org/piirrite/data/environment/340bab0d-beb3-5b58-bb6b-db276e23e31f/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/340bd32f-aa2a-500f-9b7f-85e2e861cc29/geometry> geo:asWKT "POLYGON((4.8713746 45.7805201,4.8713861 45.7804936,4.8714654 45.7805104,4.8714583 45.7805268,4.8714539 45.7805368,4.8713746 45.7805201))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/340bd32f-aa2a-500f-9b7f-85e2e861cc29/value/Indoor> a saref:PropertyValue ;
@@ -80519,6 +80570,9 @@
 <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "-1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -80531,8 +80585,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -1→0): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, -1→0) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9e9f1fbc-b9cf-5627-bb0d-f24c86d97b3b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Highway> , <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Level/1> , <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Highway> , <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Indoor> , <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Level/1> , <https://w3id.org/piirrite/data/environment/3b946d09-1c6e-52e8-8cc1-900f7474f64a/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/3b969bbc-d821-53e0-8482-bf32a3c06344/geometry> geo:asWKT "POINT(4.869369 45.783167)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/3b969bbc-d821-53e0-8482-bf32a3c06344/value/Name> a saref:PropertyValue ;
@@ -84509,6 +84563,9 @@
 <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -84521,8 +84578,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels -0.5, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux -0.5, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/68f212dd-f035-5634-bd43-8359efc82833> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Highway> , <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Level/1> , <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Highway> , <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Indoor> , <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Level/1> , <https://w3id.org/piirrite/data/environment/3e5c342a-56a7-58d7-ab77-7f5eb1e83ee9/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/3e5c9196-b460-5655-976b-8049b67c9cb9/geometry> geo:asWKT "POINT(4.879656 45.784083)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/3e5c9196-b460-5655-976b-8049b67c9cb9/value/EntranceType> a saref:PropertyValue ;
@@ -86620,6 +86677,9 @@
 <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "3"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -86632,8 +86692,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 3→4): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 3→4) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8e2e502b-45fe-5570-9f94-c3d2778a7735> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Highway> , <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Level/1> , <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Highway> , <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Indoor> , <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Level/1> , <https://w3id.org/piirrite/data/environment/4068c20d-1b0f-5d84-822a-887b48ff10d0/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/406b013f-cac2-583d-a029-ed404638b8cb/geometry> geo:asWKT "POLYGON((4.8640283 45.7812297,4.8640504 45.7811816,4.8640553 45.78117,4.8640639 45.781172,4.8641227 45.7811853,4.8641674 45.7811955,4.8641403 45.7812548,4.8640283 45.7812297))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/406b013f-cac2-583d-a029-ed404638b8cb/value/Indoor> a saref:PropertyValue ;
@@ -91008,6 +91068,9 @@
 <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "-1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -91020,8 +91083,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -1→0): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, -1→0) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8e2e502b-45fe-5570-9f94-c3d2778a7735> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Highway> , <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Level/1> , <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Highway> , <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Indoor> , <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Level/1> , <https://w3id.org/piirrite/data/environment/43bdf21f-ea46-59b0-9bc4-31bcf637860f/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/73aa58dd-62b3-517f-8619-7551a8f429d1> , <https://w3id.org/piirrite/data/environment/96816f1d-ad77-575a-aae9-a591f95fb4b0> .
 <https://w3id.org/piirrite/data/environment/43bf2687-4837-5133-a17a-a003123c0ec4/geometry> geo:asWKT "LINESTRING(4.8713603 45.7833498,4.8714473 45.7833692)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -96576,6 +96639,9 @@
 <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -96588,8 +96654,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→2): Elevator, levels 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 0→2) : Ascenseur, niveaux 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8b9c3c3a-04d6-5b59-9e12-add7393b3ea8> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Highway> , <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Level/1> , <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Highway> , <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Indoor> , <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Level/1> , <https://w3id.org/piirrite/data/environment/47e20bc3-acb9-5286-abaa-e09a29f75c51/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/47e6f406-0ea0-5b51-acc2-51e370a78626/geometry> geo:asWKT "LINESTRING(4.8704834 45.7816041,4.87042 45.7815904,4.8703422 45.7815913,4.8703287 45.7815981)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/47e6f406-0ea0-5b51-acc2-51e370a78626/value/Bicycle> a saref:PropertyValue ;
@@ -97591,6 +97657,9 @@
 <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -97603,8 +97672,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/bfd8cb74-d43c-5ddc-9c20-1f0845d4849e> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Highway> , <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Level/1> , <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Highway> , <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Indoor> , <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Level/1> , <https://w3id.org/piirrite/data/environment/48c7476e-ac50-5187-81ab-1bb1cbe5c5b9/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/48cb8e7d-7763-53be-ba4c-541b24f98fcf/geometry> geo:asWKT "LINESTRING(4.8671018 45.781974,4.867075 45.78203,4.8669419 45.7823084)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/48cb8e7d-7763-53be-ba4c-541b24f98fcf/value/Bicycle> a saref:PropertyValue ;
@@ -105271,6 +105340,9 @@
 <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -105283,8 +105355,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels 0, 1, 2, 3, 4, 5"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux 0, 1, 2, 3, 4, 5"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/afcad4c8-f466-51a0-8f6d-9801ad8a3b0b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Highway> , <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Level/1> , <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Highway> , <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Indoor> , <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Level/1> , <https://w3id.org/piirrite/data/environment/4e7fac34-e3d1-5fe1-901d-0996fe63b08b/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/4e8da35e-57de-5e0f-b77b-536a0e3c832d/geometry> geo:asWKT "POINT(4.863745 45.781979)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/4e8da35e-57de-5e0f-b77b-536a0e3c832d/value/Amenity> a saref:PropertyValue ;
@@ -106209,6 +106281,9 @@
 <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -106221,8 +106296,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/a3451114-991b-5a82-b27e-8eb78c58fcd9> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Highway> , <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Level/1> , <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Highway> , <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Indoor> , <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Level/1> , <https://w3id.org/piirrite/data/environment/4f238d7d-15bb-5796-9127-18a79d02722d/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/4f2fa0d1-9798-5569-af4f-472ce9308a64/geometry> geo:asWKT "POLYGON((4.8841707 45.7870124,4.8841744 45.7870042,4.8841808 45.7869899,4.8841843 45.786982,4.8842151 45.7869889,4.8842069 45.7870064,4.8842366 45.7870131,4.8842312 45.7870256,4.8841707 45.7870124))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/4f2fa0d1-9798-5569-af4f-472ce9308a64/value/Indoor> a saref:PropertyValue ;
@@ -109839,6 +109914,9 @@
 <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "3"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -109851,8 +109929,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 3→4): Elevator, levels 0, 1, 2, 3, 4, 5"@en , "Liaison déduite (ascenseur, 3→4) : Ascenseur, niveaux 0, 1, 2, 3, 4, 5"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/afcad4c8-f466-51a0-8f6d-9801ad8a3b0b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Highway> , <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Level/1> , <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Highway> , <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Indoor> , <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Level/1> , <https://w3id.org/piirrite/data/environment/520e7d75-eaa2-5e7c-a8eb-7f2fa5604ab1/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/52181888-fd06-53c6-b443-8a7c73712875/geometry> geo:asWKT "LINESTRING(4.8674745 45.781427,4.8674551 45.7814226)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/52181888-fd06-53c6-b443-8a7c73712875/value/Highway> a saref:PropertyValue ;
@@ -113015,6 +113093,9 @@
 <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -113027,8 +113108,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9614a568-0f1a-5317-a7b8-35b730e0e80d> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Highway> , <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Level/1> , <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Highway> , <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Indoor> , <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Level/1> , <https://w3id.org/piirrite/data/environment/5493fb57-f7c0-5a17-ad46-cb40aeaf3db8/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/54940f68-ec73-5370-b36e-7b6fa9ae56c0/geometry> geo:asWKT "LINESTRING(4.8692482 45.779907,4.8693473 45.7799297)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/54940f68-ec73-5370-b36e-7b6fa9ae56c0/value/Highway> a saref:PropertyValue ;
@@ -113812,6 +113893,9 @@
 <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -113824,8 +113908,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/d4abe224-480b-57f5-907b-484f88cdc086> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Highway> , <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Level/1> , <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Highway> , <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Indoor> , <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Level/1> , <https://w3id.org/piirrite/data/environment/5513305f-49c1-5a55-b913-24e565fa5dfe/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/5518091d-52d3-598e-8775-0329cb1a735f/geometry> geo:asWKT "LINESTRING(4.8718109 45.7797721,4.8718139 45.7797729)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/5518091d-52d3-598e-8775-0329cb1a735f/value/Indoor> a saref:PropertyValue ;
@@ -115207,6 +115291,9 @@
 <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -115219,8 +115306,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8e2e502b-45fe-5570-9f94-c3d2778a7735> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Highway> , <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Level/1> , <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Highway> , <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Indoor> , <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Level/1> , <https://w3id.org/piirrite/data/environment/55f7e390-d9a5-5545-b455-44c3721c4028/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/73aa58dd-62b3-517f-8619-7551a8f429d1> , <https://w3id.org/piirrite/data/environment/acffb1d1-0e45-53a4-91d9-6027e6c558ab> .
 <https://w3id.org/piirrite/data/environment/55fcea7c-ed75-523f-907d-6453302ff2eb/geometry> geo:asWKT "LINESTRING(4.8664103 45.7823777,4.8664372 45.7823836)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -121399,6 +121486,9 @@
 <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "4"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -121411,8 +121501,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 4→5): Elevator, levels 0, 1, 2, 3, 4, 5"@en , "Liaison déduite (ascenseur, 4→5) : Ascenseur, niveaux 0, 1, 2, 3, 4, 5"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/afcad4c8-f466-51a0-8f6d-9801ad8a3b0b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Highway> , <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Level/1> , <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Highway> , <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Indoor> , <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Level/1> , <https://w3id.org/piirrite/data/environment/5b030b54-328a-5422-a763-3f4dca2acd74/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/5b05ced9-c57b-51a5-843e-927f3b6e474c/geometry> geo:asWKT "LINESTRING(4.8650978 45.7796838,4.8651119 45.7796869)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/5b05ced9-c57b-51a5-843e-927f3b6e474c/value/Highway> a saref:PropertyValue ;
@@ -128900,6 +128990,9 @@
 <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -128912,8 +129005,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/45a1d1f9-775f-55b2-a6a9-e905651295ba> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Highway> , <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Level/1> , <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Highway> , <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Indoor> , <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Level/1> , <https://w3id.org/piirrite/data/environment/5fd9c9b5-0fa1-5c4a-a3aa-762de9c388ec/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/69beb5fc-8339-593b-a26a-d680e0ff3e2c> .
 <https://w3id.org/piirrite/data/environment/5fda4bbb-05bc-5505-9b65-e7d6a2424df5/geometry> geo:asWKT "POINT(4.875216 45.782951)"^^geo:wktLiteral ;
 	a sf:Point .
@@ -132045,6 +132138,9 @@
 <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -132057,8 +132153,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/f58e3bb0-d639-58db-8f6d-72bde86a83e0> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Highway> , <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Level/1> , <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Highway> , <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Indoor> , <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Level/1> , <https://w3id.org/piirrite/data/environment/6259d068-fd9b-561e-bba2-c274af05fb55/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/6266dfd1-8765-5858-b80b-3a25f6537ca2/geometry> geo:asWKT "POLYGON((4.8673601 45.7813989,4.8673682 45.7813811,4.8673745 45.7813672,4.8674373 45.7813811,4.8674251 45.7814079,4.8674229 45.7814128,4.8673601 45.7813989))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/6266dfd1-8765-5858-b80b-3a25f6537ca2/value/Indoor> a saref:PropertyValue ;
@@ -141721,6 +141817,9 @@
 <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -141733,8 +141832,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/d4abe224-480b-57f5-907b-484f88cdc086> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Highway> , <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Level/1> , <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Highway> , <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Indoor> , <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Level/1> , <https://w3id.org/piirrite/data/environment/69f8d3c1-40fc-5adb-9607-7faa6478a369/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/9cbc9ea3-fdd5-5670-8442-4f3ce75c8dd9> .
 <https://w3id.org/piirrite/data/environment/6a007114-c146-5a90-9ac7-489b76b76728/geometry> geo:asWKT "LINESTRING(4.8692549 45.7828679,4.8693652 45.7828931)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -152264,6 +152363,9 @@
 <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Information> a saref:PropertyValue ;
 	saref:hasValue "petit pour fauteuil roulant" ;
 	saref:isValueOfProperty pcv:Information .
@@ -152279,8 +152381,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -1→0): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, -1→0) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8ad43c27-6539-59e1-b28d-2ed4a78c61cb> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Highway> , <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Information> , <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Level/1> , <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Highway> , <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Indoor> , <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Information> , <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Level/1> , <https://w3id.org/piirrite/data/environment/71d0b723-6ae8-5510-8a88-4df6a522076d/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/71d3e583-6f26-5bfc-a221-9d518858d692/geometry> geo:asWKT "LINESTRING(4.8676667 45.7838579,4.8676486 45.7838343,4.8676319 45.7838125,4.867615 45.7837904,4.867498 45.7835935,4.8675076 45.783543,4.8675138 45.7835101,4.8677151 45.7834539,4.8678068 45.7834268,4.8678613 45.7834107)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/71d3e583-6f26-5bfc-a221-9d518858d692/value/Highway> a saref:PropertyValue ;
@@ -152440,6 +152542,9 @@
 <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -152452,8 +152557,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/a3451114-991b-5a82-b27e-8eb78c58fcd9> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Highway> , <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Level/1> , <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Highway> , <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Indoor> , <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Level/1> , <https://w3id.org/piirrite/data/environment/720b1f77-ccd6-54cb-84b9-89373b5376ad/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/720b39dc-424f-5c86-9765-9c81c4870db0/geometry> geo:asWKT "POINT(4.870569 45.782006)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/720b39dc-424f-5c86-9765-9c81c4870db0/value/Indoor> a saref:PropertyValue ;
@@ -187525,6 +187630,9 @@
 <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -187537,8 +187645,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→3): Elevator, levels -1, 0, 1, 2, 3, 4, 5, 6"@en , "Liaison déduite (ascenseur, 0→3) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4, 5, 6"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/dd14e78c-5ea0-50e2-a782-97427ef3ef84> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Highway> , <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Level/1> , <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Highway> , <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Indoor> , <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Level/1> , <https://w3id.org/piirrite/data/environment/8b55f5bb-0999-53a6-95a2-3ae313bf2d03/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/f582b49f-2222-5d2e-a216-2929f4482cde> .
 <https://w3id.org/piirrite/data/environment/8b599625-0a7f-5e4e-bdd1-b4e78cac501b/geometry> geo:asWKT "LINESTRING(4.883582 45.786269,4.8835824 45.7862693)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -204523,6 +204631,9 @@
 <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -204535,8 +204646,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels 0, 1"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux 0, 1"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/5c2cc0cb-ea23-5db0-a12f-86f3a983e2a5> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Highway> , <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Level/1> , <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Highway> , <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Indoor> , <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Level/1> , <https://w3id.org/piirrite/data/environment/97772d22-ea36-5de4-a512-d8c693b4940b/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/f8ce27b6-b9f7-5753-9a01-f819cb212461> .
 <https://w3id.org/piirrite/data/environment/977abda7-20db-5b7d-b502-8f8350504494/geometry> geo:asWKT "POLYGON((4.8654938 45.7821297,4.8655196 45.7820725,4.865565 45.7820824,4.8655392 45.7821397,4.8655209 45.7821356,4.8654938 45.7821297))"^^geo:wktLiteral ;
 	a sf:Polygon .
@@ -207223,6 +207334,9 @@
 <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -207235,8 +207349,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -0.5, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -0.5, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/68f212dd-f035-5634-bd43-8359efc82833> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Highway> , <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Level/1> , <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Highway> , <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Indoor> , <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Level/1> , <https://w3id.org/piirrite/data/environment/996a25ac-a513-52a4-8469-126355518a1a/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/996d077d-2a32-5ba6-b097-3be33da28577/geometry> geo:asWKT "LINESTRING(4.8700419 45.7808688,4.8700592 45.7808606)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/996d077d-2a32-5ba6-b097-3be33da28577/value/Highway> a saref:PropertyValue ;
@@ -208244,6 +208358,9 @@
 <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -208256,8 +208373,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9552579d-5811-50e6-8b4c-ff69d761eb71> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Highway> , <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Level/1> , <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Highway> , <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Indoor> , <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Level/1> , <https://w3id.org/piirrite/data/environment/9a390057-e721-5cc4-9881-2991bfcd98e6/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/9a39a43f-2ff0-5329-93fb-4d283ad48d4e/geometry> geo:asWKT "LINESTRING(4.8771646 45.7824278,4.8771528 45.7824791)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/9a39a43f-2ff0-5329-93fb-4d283ad48d4e/value/Highway> a saref:PropertyValue ;
@@ -213825,6 +213942,9 @@
 <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -213837,8 +213957,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9614a568-0f1a-5317-a7b8-35b730e0e80d> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Highway> , <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Level/1> , <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Highway> , <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Indoor> , <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Level/1> , <https://w3id.org/piirrite/data/environment/9e5b2ac1-0be1-53d4-86cd-c2cc39a6e3ab/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/9e66d7db-6f42-5c33-b3d1-b61343ebb8bc/geometry> geo:asWKT "POINT(4.868080 45.782855)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/9e66d7db-6f42-5c33-b3d1-b61343ebb8bc/value/Highway> a saref:PropertyValue ;
@@ -223806,6 +223926,9 @@
 <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "-1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -223818,8 +223941,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -1→0): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, -1→0) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9552579d-5811-50e6-8b4c-ff69d761eb71> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Highway> , <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Level/1> , <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Highway> , <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Indoor> , <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Level/1> , <https://w3id.org/piirrite/data/environment/a5895b8f-63a7-56b6-b3a2-407515693156/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/9a769e46-fce1-5ca0-9eb2-49a08c463250> .
 <https://w3id.org/piirrite/data/environment/a58cb996-3c07-5c90-ac2f-9a07146c07cb/geometry> geo:asWKT "LINESTRING(4.8653188 45.7820758,4.8653149 45.7820853)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -230687,6 +230810,9 @@
 <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -230699,8 +230825,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9e9f1fbc-b9cf-5627-bb0d-f24c86d97b3b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Highway> , <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Level/1> , <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Highway> , <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Indoor> , <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Level/1> , <https://w3id.org/piirrite/data/environment/aad961cd-e1bc-58d1-a55b-9d1b34bb3bf8/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/aadb1e69-0aaa-57e7-966f-1e8d849efec5/geometry> geo:asWKT "POLYGON((4.8688903 45.7811706,4.8688933 45.781164,4.8689178 45.7811106,4.8689638 45.781121,4.8689365 45.7811808,4.8688903 45.7811706))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/aadb1e69-0aaa-57e7-966f-1e8d849efec5/value/Indoor> a saref:PropertyValue ;
@@ -232256,6 +232382,9 @@
 <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "3"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -232268,8 +232397,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 3→4): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 3→4) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/45a1d1f9-775f-55b2-a6a9-e905651295ba> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Highway> , <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Level/1> , <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Highway> , <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Indoor> , <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Level/1> , <https://w3id.org/piirrite/data/environment/abe9c48a-7189-59a6-81e5-76306d2ca986/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/abecd6c0-7da6-5ceb-9a8e-0d12b864ac2c/geometry> geo:asWKT "POINT(4.867430 45.781436)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/abecd6c0-7da6-5ceb-9a8e-0d12b864ac2c/value/Level> a saref:PropertyValue ;
@@ -233015,6 +233144,9 @@
 <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "-1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -233027,8 +233159,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -1→0): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, -1→0) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/bfd8cb74-d43c-5ddc-9c20-1f0845d4849e> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Highway> , <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Level/1> , <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Highway> , <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Indoor> , <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Level/1> , <https://w3id.org/piirrite/data/environment/ac7be69c-8bce-59fe-b5b8-ce2b3556a98f/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/ac8768a0-85e8-509b-9976-8df567d691cb/geometry> geo:asWKT "LINESTRING(4.8723301 45.7824199,4.8720798 45.7823676)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/ac8768a0-85e8-509b-9976-8df567d691cb/value/Highway> a saref:PropertyValue ;
@@ -234338,6 +234470,9 @@
 <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Information> a saref:PropertyValue ;
 	saref:hasValue "petit pour fauteuil roulant" ;
 	saref:isValueOfProperty pcv:Information .
@@ -234353,8 +234488,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8ad43c27-6539-59e1-b28d-2ed4a78c61cb> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Highway> , <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Information> , <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Level/1> , <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Highway> , <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Indoor> , <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Information> , <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Level/1> , <https://w3id.org/piirrite/data/environment/ad73ad24-7f77-5951-a90b-0254dc1abbaf/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/ad78cf09-62d7-5db4-9299-b911c5bd192c/geometry> geo:asWKT "POLYGON((4.8704102 45.782088,4.8704122 45.7820837,4.8704149 45.7820843,4.8704129 45.7820886,4.8704102 45.782088))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/ad78cf09-62d7-5db4-9299-b911c5bd192c/value/ColumnModel> a saref:PropertyValue ;
@@ -240997,6 +241132,9 @@
 <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -241009,8 +241147,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/5bdf36bc-316e-596c-839e-dd6befda07c4> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Highway> , <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Level/1> , <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Highway> , <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Indoor> , <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Level/1> , <https://w3id.org/piirrite/data/environment/b27f412d-a247-5e39-9036-582925cdb27f/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/b282b5be-299a-5799-9b6f-3cf8a6b6be2b/geometry> geo:asWKT "POLYGON((4.8721201 45.7820328,4.8721395 45.7819907,4.8721665 45.7820047,4.8721967 45.7820204,4.8722269 45.7820422,4.8722204 45.782056,4.8721516 45.7820401,4.8721201 45.7820328))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/b282b5be-299a-5799-9b6f-3cf8a6b6be2b/value/BuildingType> a saref:PropertyValue ;
@@ -250945,6 +251083,9 @@
 <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -250957,8 +251098,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/a3451114-991b-5a82-b27e-8eb78c58fcd9> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Highway> , <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Level/1> , <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Highway> , <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Indoor> , <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Level/1> , <https://w3id.org/piirrite/data/environment/b9984c1d-f42a-58b8-9024-ff084e351dc7/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/b99bb67e-a027-5343-90d9-123ed76bfe08/geometry> geo:asWKT "POLYGON((4.8831114 45.7858942,4.8831151 45.7858858,4.8831188 45.7858779,4.8831712 45.7858896,4.8831855 45.7858586,4.8832244 45.7858671,4.8832028 45.7859144,4.8831114 45.7858942))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/b99bb67e-a027-5343-90d9-123ed76bfe08/value/Indoor> a saref:PropertyValue ;
@@ -252465,6 +252606,9 @@
 <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -252477,8 +252621,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/597e8599-5124-5869-bdb6-3a541fa92896> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Highway> , <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Level/1> , <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Highway> , <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Indoor> , <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Level/1> , <https://w3id.org/piirrite/data/environment/badb920a-8f04-5b75-a843-5edec7240767/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/bae4ccc5-38ba-57ea-b3a6-d4491ff7cbf0/geometry> geo:asWKT "POINT(4.881854 45.786515)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/bae4ccc5-38ba-57ea-b3a6-d4491ff7cbf0/value/Access> a saref:PropertyValue ;
@@ -264014,6 +264158,9 @@
 <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "3"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -264026,8 +264173,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 3→4): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 3→4) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/5bdf36bc-316e-596c-839e-dd6befda07c4> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Highway> , <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Level/1> , <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Highway> , <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Indoor> , <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Level/1> , <https://w3id.org/piirrite/data/environment/c2fd0faf-0f48-5683-aaec-95dd24e1c64d/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/c2fe76b1-8190-5722-9b72-2d557b893e52/geometry> geo:asWKT "POINT(4.868985 45.783583)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/c2fe76b1-8190-5722-9b72-2d557b893e52/value/Barrier> a saref:PropertyValue ;
@@ -264353,6 +264500,9 @@
 <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -264365,8 +264515,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/597e8599-5124-5869-bdb6-3a541fa92896> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Highway> , <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Level/1> , <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Highway> , <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Indoor> , <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Level/1> , <https://w3id.org/piirrite/data/environment/c3445afc-5da1-59e4-aa5e-c94687d2963f/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/c34970a6-7d91-5fbf-8e85-00f175ceb48c/geometry> geo:asWKT "LINESTRING(4.8705339 45.7821538,4.8705311 45.7821596)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/c34970a6-7d91-5fbf-8e85-00f175ceb48c/value/Highway> a saref:PropertyValue ;
@@ -271474,6 +271624,9 @@
 <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -271486,8 +271639,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/5bdf36bc-316e-596c-839e-dd6befda07c4> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Highway> , <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Level/1> , <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Highway> , <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Indoor> , <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Level/1> , <https://w3id.org/piirrite/data/environment/c8c1c28f-8139-54c5-b876-82c85a485970/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/c8c364eb-5736-53e6-bfec-870c44b1f712/geometry> geo:asWKT "POLYGON((4.8812529 45.7860055,4.8812624 45.7859851,4.8812821 45.7859442,4.8812885 45.7859309,4.8814321 45.7859625,4.8814419 45.7859647,4.8814076 45.7860403,4.8812529 45.7860055))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/c8c364eb-5736-53e6-bfec-870c44b1f712/value/Indoor> a saref:PropertyValue ;
@@ -272059,6 +272212,9 @@
 <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -272071,8 +272227,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8e2e502b-45fe-5570-9f94-c3d2778a7735> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Highway> , <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Level/1> , <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Highway> , <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Indoor> , <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Level/1> , <https://w3id.org/piirrite/data/environment/c91efba0-0508-5295-8122-608500c8738a/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/2e4a9bb8-780d-5985-adb6-fd55fbeb1b03> .
 <https://w3id.org/piirrite/data/environment/c92c30b4-0dec-5072-a509-9548fd5a9762/geometry> geo:asWKT "POINT(4.861861 45.779891)"^^geo:wktLiteral ;
 	a sf:Point .
@@ -274641,6 +274797,9 @@
 <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "-1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -274653,8 +274812,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, -1→0): Elevator, levels -1, 0, 1, 2, 3, 4, 5, 6"@en , "Liaison déduite (ascenseur, -1→0) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4, 5, 6"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/dd14e78c-5ea0-50e2-a782-97427ef3ef84> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Highway> , <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Level/1> , <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Highway> , <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Indoor> , <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Level/1> , <https://w3id.org/piirrite/data/environment/cb17c8e1-0489-54b9-9cd5-4acca0ff14b5/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/f582b49f-2222-5d2e-a216-2929f4482cde> .
 <https://w3id.org/piirrite/data/environment/cb1a0deb-15a7-5abb-a111-182ed732d439/geometry> geo:asWKT "LINESTRING(4.8652116 45.7820881,4.8652254 45.7820571)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -278547,6 +278706,9 @@
 <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -278559,8 +278721,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/9e9f1fbc-b9cf-5627-bb0d-f24c86d97b3b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Highway> , <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Level/1> , <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Highway> , <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Indoor> , <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Level/1> , <https://w3id.org/piirrite/data/environment/cdc33751-28f6-50b3-a733-8d47b9a580ba/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/cdc5b5a8-04c0-5cbb-b4b5-9e8f832a65d1/geometry> geo:asWKT "LINESTRING(4.8670876 45.7807015,4.8671327 45.7807115)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/cdc5b5a8-04c0-5cbb-b4b5-9e8f832a65d1/value/Highway> a saref:PropertyValue ;
@@ -282465,6 +282627,9 @@
 <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "3"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -282477,8 +282642,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 3→4): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 3→4) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/a3451114-991b-5a82-b27e-8eb78c58fcd9> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Highway> , <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Level/1> , <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Highway> , <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Indoor> , <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Level/1> , <https://w3id.org/piirrite/data/environment/d0e77e74-475a-518f-bcdc-17261fcd18ad/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/d0f09ad5-b113-5cb0-8b1d-1eb91dadeb17/geometry> geo:asWKT "POLYGON((4.8650163 45.779745,4.8650362 45.7796989,4.8650541 45.7797025,4.8650618 45.7796856,4.8650423 45.7796817,4.8650316 45.7796795,4.8650437 45.7796512,4.8650548 45.7796253,4.8650659 45.7795995,4.865066 45.7795992,4.865077 45.7795733,4.8650892 45.7795449,4.8650998 45.7795476,4.8651001 45.7795476,4.8651461 45.7795572,4.8651531 45.7795409,4.8651402 45.7795383,4.8651255 45.7794711,4.8652164 45.7794616,4.8652919 45.7794541,4.8652822 45.7794771,4.8652696 45.7795067,4.8652403 45.779576,4.8652935 45.7795875,4.8653043 45.7795898,4.8652924 45.7796177,4.8652868 45.7796309,4.8652814 45.7796437,4.8652703 45.7796696,4.8652591 45.7796958,4.8652471 45.779724,4.8652364 45.779722,4.8652355 45.7797218,4.8652283 45.7797389,4.8652089 45.7797851,4.8651506 45.7797729,4.8651311 45.7797688,4.8651293 45.7797684,4.865115 45.7797654,4.8651136 45.7797651,4.8650942 45.7797611,4.8650759 45.7797574,4.8650163 45.779745))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/d0f09ad5-b113-5cb0-8b1d-1eb91dadeb17/value/BuildingColour> a saref:PropertyValue ;
@@ -289322,6 +289487,9 @@
 <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "2"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -289334,8 +289502,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 2→3): Elevator, levels 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 2→3) : Ascenseur, niveaux 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8b9c3c3a-04d6-5b59-9e12-add7393b3ea8> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Highway> , <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Level/1> , <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Highway> , <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Indoor> , <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Level/1> , <https://w3id.org/piirrite/data/environment/d6036c44-578e-53d6-bd5e-9a7c1e52e44e/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/d6047d24-8c42-5e9e-8763-01dc22e5ae5e/geometry> geo:asWKT "POLYGON((4.8683852 45.7792552,4.8684191 45.7791819,4.8684902 45.7791978,4.868456 45.7792711,4.8684005 45.7792586,4.8683852 45.7792552))"^^geo:wktLiteral ;
 	a sf:Polygon .
 <https://w3id.org/piirrite/data/environment/d6047d24-8c42-5e9e-8763-01dc22e5ae5e/value/Indoor> a saref:PropertyValue ;
@@ -296603,6 +296771,9 @@
 <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -296615,8 +296786,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/bfd8cb74-d43c-5ddc-9c20-1f0845d4849e> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Highway> , <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Level/1> , <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Highway> , <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Indoor> , <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Level/1> , <https://w3id.org/piirrite/data/environment/dbdc2d5e-4500-5f7a-8164-6cbec07286fa/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/dbdcf72f-d7bd-5c1b-9420-4b41745ce740/geometry> geo:asWKT "POINT(4.882499 45.786703)"^^geo:wktLiteral ;
 	a sf:Point .
 <https://w3id.org/piirrite/data/environment/dbdcf72f-d7bd-5c1b-9420-4b41745ce740/value/Natural> a saref:PropertyValue ;
@@ -296871,6 +297042,9 @@
 <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -296883,8 +297057,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→2): Elevator, levels 0, 1, 2, 3, 4, 5"@en , "Liaison déduite (ascenseur, 0→2) : Ascenseur, niveaux 0, 1, 2, 3, 4, 5"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/afcad4c8-f466-51a0-8f6d-9801ad8a3b0b> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Highway> , <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Level/1> , <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Highway> , <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Indoor> , <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Level/1> , <https://w3id.org/piirrite/data/environment/dc24dc7a-0ba5-5f60-9d6e-9977ce07d703/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/dc277d3d-c5f8-52a7-bae0-4547bf5f3960/geometry> geo:asWKT "LINESTRING(4.8704137 45.7818875,4.870436 45.7818924)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/dc277d3d-c5f8-52a7-bae0-4547bf5f3960/value/Indoor> a saref:PropertyValue ;
@@ -315002,6 +315176,9 @@
 <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "0"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -315014,8 +315191,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/d3cc5760-9cc4-548d-99f7-c0573436aec3> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Highway> , <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Level/1> , <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Highway> , <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Indoor> , <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Level/1> , <https://w3id.org/piirrite/data/environment/ea827fef-97c1-5247-bc47-39c0d7bbad65/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/40b86bde-7bcf-561e-ba72-62da7b2b8718> .
 <https://w3id.org/piirrite/data/environment/ea88f400-3f67-5d6d-94b8-9308f0d90ce6/geometry> geo:asWKT "LINESTRING(4.8688506 45.7827762,4.8688556 45.7827759)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -324381,6 +324558,9 @@
 <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -324393,8 +324573,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels 0, 1, 2"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux 0, 1, 2"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/ca54aa00-88b6-5b3a-89ec-a9b2d5a47c77> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Highway> , <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Level/1> , <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Highway> , <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Indoor> , <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Level/1> , <https://w3id.org/piirrite/data/environment/f0f636df-f056-5040-8dfa-b7cadfa7c27a/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/f104550a-c00a-5945-9af2-b702ba124a7d/geometry> geo:asWKT "LINESTRING(4.8773841 45.7841368,4.8774243 45.7840496)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/f104550a-c00a-5945-9af2-b702ba124a7d/value/Highway> a saref:PropertyValue ;
@@ -340921,6 +341101,9 @@
 <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Information> a saref:PropertyValue ;
 	saref:hasValue "petit pour fauteuil roulant" ;
 	saref:isValueOfProperty pcv:Information .
@@ -340936,8 +341119,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 0→1): Elevator, levels -1, 0, 1, 2, 3"@en , "Liaison déduite (ascenseur, 0→1) : Ascenseur, niveaux -1, 0, 1, 2, 3"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8ad43c27-6539-59e1-b28d-2ed4a78c61cb> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Highway> , <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Information> , <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Level/1> , <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Level/2> .
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Highway> , <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Indoor> , <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Information> , <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Level/1> , <https://w3id.org/piirrite/data/environment/fd92995c-b247-5e10-ad8a-6879f641be54/value/Level/2> .
 <https://w3id.org/piirrite/data/environment/fd95907d-31c2-5c65-a32e-bd459a2b615c/geometry> geo:asWKT "LINESTRING(4.8679286 45.779391,4.8679186 45.7794119)"^^geo:wktLiteral ;
 	a sf:LineString .
 <https://w3id.org/piirrite/data/environment/fd95907d-31c2-5c65-a32e-bd459a2b615c/value/Highway> a saref:PropertyValue ;
@@ -342427,6 +342610,9 @@
 <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Highway> a saref:PropertyValue ;
 	saref:hasValue "elevator" ;
 	saref:isValueOfProperty pcv:Highway .
+<https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Indoor> a saref:PropertyValue ;
+	saref:hasValue "yes" ;
+	saref:isValueOfProperty pcv:Indoor .
 <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Level/1> a saref:PropertyValue ;
 	saref:hasValue "1"^^xsd:decimal ;
 	saref:isValueOfProperty pcv:Level .
@@ -342439,8 +342625,8 @@
 	a piirrite:NavigablePath ;
 	rdfs:label "Derived connection (elevator, 1→2): Elevator, levels -1, 0, 1, 2, 3, 4"@en , "Liaison déduite (ascenseur, 1→2) : Ascenseur, niveaux -1, 0, 1, 2, 3, 4"@fr ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/environment/8e2e502b-45fe-5570-9f94-c3d2778a7735> ;
-	saref:hasFeatureKind pcv:Elevator ;
-	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Highway> , <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Level/1> , <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Level/2> ;
+	saref:hasFeatureKind pcv:Elevator , pcv:IndoorArea ;
+	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Highway> , <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Indoor> , <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Level/1> , <https://w3id.org/piirrite/data/environment/fec5ef9d-873b-5c13-b9e3-d8736b788cb2/value/Level/2> ;
 	piirrite:passesBy <https://w3id.org/piirrite/data/environment/2e4a9bb8-780d-5985-adb6-fd55fbeb1b03> , <https://w3id.org/piirrite/data/environment/acffb1d1-0e45-53a4-91d9-6027e6c558ab> .
 <https://w3id.org/piirrite/data/environment/fece53ae-4215-5fc4-a52a-016f3f4d7aa1/geometry> geo:asWKT "LINESTRING(4.8649536 45.7836964,4.8650126 45.7836951,4.8650988 45.783738,4.8651443 45.7837598,4.8654801 45.7838066,4.8660795 45.7839364)"^^geo:wktLiteral ;
 	a sf:LineString .

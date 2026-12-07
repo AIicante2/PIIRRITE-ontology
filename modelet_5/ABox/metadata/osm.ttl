@@ -48,8 +48,8 @@
 	dcterms:modified "2025-07-12T11:34:22+00:00"^^xsd:dateTime ;
 	dcterms:rightsHolder "© OpenStreetMap contributors" ;
 	dcterms:title "OpenStreetMap : campus LyonTech-la Doua"@fr , "OpenStreetMap: LyonTech-la Doua campus"@en ;
-	void:triples 450342 ;
+	void:triples 450652 ;
 	a dcat:Dataset ;
 	dcat:distribution <https://w3id.org/piirrite/data/dataset/osm/distribution> ;
-	prov:generatedAtTime "2026-11-18T14:15:07+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-12-07T14:36:26+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/osm/distribution> .

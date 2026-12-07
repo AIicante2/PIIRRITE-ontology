@@ -31,6 +31,7 @@ entrées reliées : intérieur et extérieur : 131
 escaliers (zones) non reliés : 19
 escaliers (zones) reliés : 96
 liaisons déduites (ascenseur) : 73
+liaisons déduites (ascenseur) sans indoor : indoor=yes ajouté : 62
 liaisons déduites (entrée) : 407
 liaisons déduites (escalier) : 170
 tronçons : 7168

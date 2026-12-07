@@ -222,8 +222,13 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
         edges += segs
     stats['tronçons'] = sum(len(s) for s in segments_of.values())
     for coords, start, end, src, kind, detail in links:
-        edges.append(Edge(entity_iri(f'{src.element}#link={kind}:{detail}'), coords, start, end, src, kind, detail,
-                          with_levels(src.tags, start | end)))
+        tags = with_levels(src.tags, start | end)
+        if kind in ('ascenseur', 'escalier') and 'indoor' not in dict(tags):
+            # une liaison verticale ne relie que des couloirs intérieurs (étape 2) : elle est intérieure, même quand la
+            # zone OSM de l'ascenseur ne le dit pas (OSM n'a rien de sacré) ; une valeur explicite, même `no`, est gardée
+            tags = tags + [('indoor', 'yes')]
+            stats[f'liaisons déduites ({kind}) sans indoor : indoor=yes ajouté'] += 1
+        edges.append(Edge(entity_iri(f'{src.element}#link={kind}:{detail}'), coords, start, end, src, kind, detail, tags))
         stats[f'liaisons déduites ({kind})'] += 1
 
     # 4. Adjacence : mêmes coordonnées et un étage en commun
