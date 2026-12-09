@@ -8,7 +8,8 @@ Entités (sous-étape 2.5) :
     ses parties ont des IRI dérivés, `<entité>/geometry` et `<entité>/value/<Propriété>[/<n>]` (aucun nœud blanc,
     D4) ;
   - la classe dépend d'abord du type de géométrie : point → PointOfInterest, polygone → AreaOfInterest, ligne →
-    NavigablePath si elle porte une étiquette de cheminement, PolylineOfInterest sinon. Une way fermée qu'osm2rdf a
+    NavigablePath si elle est praticable à pied (`is_navigable_line` : étiquette de cheminement ou de quai, petite
+    voie, grande voie avec trottoir ; jamais `foot=no`), PolylineOfInterest sinon. Une way fermée qu'osm2rdf a
     rendue en polygone mais qui est linéaire d'après les conventions OSM (`highway`, `barrier`, `area=no`) redevient
     une ligne. Les ways sans étiquette (anneaux des multipolygones) et les relations sans surface (rues associées,
     arrêts, sites : géométrie GEOMETRYCOLLECTION) ne donnent pas d'entité ;
@@ -116,7 +117,34 @@ PATH_TAGS = {
     # Fauteuils roulants
     'wheelchair=yes', 'wheelchair=designated', 'wheelchair=limited', 'kerb=lowered', 'kerb=flush',
     'ramp:wheelchair=yes', 'tactile_paving=yes',
+    # Quais des transports en commun (décision du 2026-12-08)
+    'public_transport=platform', 'railway=platform', 'highway=platform',
 }
+
+#: voies où l'on marche sur la chaussée faute de trottoir séparé : praticables sauf `foot=no` (décision du 2026-12-08).
+#: Elles gardent leur valeur `Highway`, que les conditions peuvent viser (« éviter la chaussée »).
+WALKABLE_ROADS = {'service', 'residential', 'unclassified', 'living_street', 'track', 'tertiary', 'tertiary_link'}
+#: grandes voies : praticables seulement avec un trottoir déclaré sur la voie, ou un accès piéton explicite
+MAJOR_ROADS = {'primary', 'primary_link', 'secondary', 'secondary_link', 'trunk', 'trunk_link', 'motorway',
+               'motorway_link'}
+SIDEWALK_KEYS = ('sidewalk', 'sidewalk:both', 'sidewalk:left', 'sidewalk:right')
+SIDEWALK_PRESENT = {'both', 'left', 'right', 'yes'}
+FOOT_ALLOWED = {'yes', 'designated', 'permissive'}
+
+
+def is_navigable_line(tags: dict[str, str]) -> bool:
+    """Une ligne OSM est-elle un chemin praticable à pied ? `foot=no` l'emporte toujours ; une grande voie ne l'est
+    qu'avec un trottoir déclaré sur la voie (`sidewalk=separate` ne compte pas : le trottoir est alors un chemin à
+    part) ou un accès piéton explicite ; une petite voie l'est toujours ; sinon, il faut une étiquette de cheminement
+    (`PATH_TAGS`)."""
+    if tags.get('foot') == 'no':
+        return False
+    highway = tags.get('highway')
+    if highway in MAJOR_ROADS:
+        return tags.get('foot') in FOOT_ALLOWED or any(tags.get(k) in SIDEWALK_PRESENT for k in SIDEWALK_KEYS)
+    if highway in WALKABLE_ROADS:
+        return True
+    return any(f'{k}={v}' in PATH_TAGS for k, v in tags.items())
 #: sur une way fermée, ces clés font une surface (bâtiment, salle, parc…) même avec `highway` ou `barrier`
 AREA_KEYS = ('building', 'building:part', 'amenity', 'leisure', 'landuse', 'natural', 'indoor', 'room', 'shop',
              'man_made', 'parking', 'place')
@@ -218,8 +246,7 @@ def classify(osm_type: str, shape: str, tags: dict[str, str]) -> URIRef | None:
     if shape in ('POLYGON', 'MULTIPOLYGON'):
         return piirrite.AreaOfInterest
     if shape == 'LINESTRING':
-        navigable = any(f'{k}={v}' in PATH_TAGS for k, v in tags.items())
-        return piirrite.NavigablePath if navigable else piirrite.PolylineOfInterest
+        return piirrite.NavigablePath if is_navigable_line(tags) else piirrite.PolylineOfInterest
     return None
 
 
