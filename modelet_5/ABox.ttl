@@ -33,13 +33,13 @@
 @prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix schema: <https://schema.org/> .
-<https://w3id.org/piirrite/data/dataset/context-links> dcterms:description "piirrite:isContextualisedBy (et geo:sfIntersects, dont il est un cas particulier) de chaque arête du graphe de navigation vers chaque zone de contexte (pollen, météo) dont elle traverse l'intérieur : l'arête hérite des valeurs de la zone. Règle de dérivation : rules/context-links.rq ; recalculé à chaque assemblage."@fr ;
+<https://w3id.org/piirrite/data/dataset/context-links> dcterms:description "piirrite:isContextualisedBy (and geo:sfIntersects, of which it is a special case) from each edge of the navigation graph to each context zone (pollen, weather) whose interior it crosses: the edge inherits the values of the zone. Derivation rule: rules/context-links.rq; recomputed at every assembly."@en , "piirrite:isContextualisedBy (et geo:sfIntersects, dont il est un cas particulier) de chaque arête du graphe de navigation vers chaque zone de contexte (pollen, météo) dont elle traverse l'intérieur : l'arête hérite des valeurs de la zone. Règle de dérivation : rules/context-links.rq ; recalculé à chaque assemblage."@fr ;
 	dcterms:isPartOf <https://w3id.org/piirrite/graph/environment> ;
 	dcterms:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
 	dcterms:title "Arêtes et zones de contexte traversées (liens déduits)"@fr , "Edges and the context zones they cross (derived links)"@en ;
 	void:triples 41378 ;
 	a dcat:Dataset ;
-	prov:generatedAtTime "2026-12-09T14:48:57+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-12-09T17:18:49+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/meteo> , <https://w3id.org/piirrite/data/dataset/osm> , <https://w3id.org/piirrite/data/dataset/pollen> .
 <https://w3id.org/piirrite/data/dataset/meteo/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
 	spdx:checksumValue "982c229decd9d7ba143774b2f68d1bba263e281710805dd6c37b9045f790c5c7"^^xsd:hexBinary ;
@@ -59,7 +59,7 @@
 	a dcat:Dataset ;
 	dcat:distribution <https://w3id.org/piirrite/data/dataset/meteo/distribution> ;
 	dcat:keyword "données simulées"@fr , "synthetic data"@en ;
-	prov:generatedAtTime "2026-12-09T14:47:18+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-12-09T17:17:44+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/meteo/distribution> .
 <https://w3id.org/piirrite/data/dataset/osm/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
 	spdx:checksumValue "0981504002a74116b09163a31b5d72f761468b1781ed8edc2e716a9717e63100"^^xsd:hexBinary ;
@@ -79,15 +79,15 @@
 	void:triples 531912 ;
 	a dcat:Dataset ;
 	dcat:distribution <https://w3id.org/piirrite/data/dataset/osm/distribution> ;
-	prov:generatedAtTime "2026-12-09T14:47:18+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-12-09T17:17:44+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/osm/distribution> .
 <https://w3id.org/piirrite/data/dataset/pollen/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-	spdx:checksumValue "bbf667629b624f69dedcbde6cab4449928de64d0be74ccbee44f9cb94987755b"^^xsd:hexBinary ;
+	spdx:checksumValue "c0c8bd1ceb0885694dba1cd46a5cac1df7a28d4a4da6ec39937413924ff0c90b"^^xsd:hexBinary ;
 	a spdx:Checksum .
 <https://w3id.org/piirrite/data/dataset/pollen/distribution> dcterms:identifier "scripts/data/pollen.csv" ;
 	spdx:checksum <https://w3id.org/piirrite/data/dataset/pollen/distribution/checksum> ;
 	a dcat:Distribution ;
-	dcat:byteSize "892"^^xsd:nonNegativeInteger ;
+	dcat:byteSize "868"^^xsd:nonNegativeInteger ;
 	dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
 <https://w3id.org/piirrite/data/dataset/pollen> dcterms:accrualPeriodicity freq:NEVER ;
 	dcterms:description "Synthetic circular pollen zones on the campus, with type, intensity and validity period. Temporary data, until a real source is available."@en , "Zones circulaires de pollen simulées sur le campus, avec type, intensité et durée de validité. Données temporaires, en attendant une source réelle."@fr ;
@@ -99,7 +99,7 @@
 	a dcat:Dataset ;
 	dcat:distribution <https://w3id.org/piirrite/data/dataset/pollen/distribution> ;
 	dcat:keyword "données simulées"@fr , "synthetic data"@en ;
-	prov:generatedAtTime "2026-12-09T14:47:18+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-12-09T17:17:44+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/pollen/distribution> .
 <https://w3id.org/piirrite/data/environment/00004dc9-a8e6-5bc3-94c8-bf6bd7b6807f/geometry> geo:asWKT "LINESTRING(4.8703374 45.7820089,4.8703404 45.7820025)"^^geo:wktLiteral ;
 	a sf:LineString .
@@ -40378,7 +40378,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/validity> .
 <https://w3id.org/piirrite/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "aulne" ;
+	saref:hasValue "alder" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c/validity> .
 <https://w3id.org/piirrite/data/environment/1afb034e-1a39-56d6-b7bb-0c8d8e44f84c> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -81082,7 +81082,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/validity> .
 <https://w3id.org/piirrite/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "ambroisie" ;
+	saref:hasValue "ragweed" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41/validity> .
 <https://w3id.org/piirrite/data/environment/359d0a89-8545-5d01-9c57-a97c37ec7a41> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -110697,7 +110697,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/validity> .
 <https://w3id.org/piirrite/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "aulne" ;
+	saref:hasValue "alder" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea/validity> .
 <https://w3id.org/piirrite/data/environment/4a4bb597-3275-5dfb-98a1-bcb5c72766ea> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -120962,7 +120962,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/518b4e30-983a-52ea-9055-54669daeb205/validity> .
 <https://w3id.org/piirrite/data/environment/518b4e30-983a-52ea-9055-54669daeb205/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "aulne" ;
+	saref:hasValue "alder" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/518b4e30-983a-52ea-9055-54669daeb205/validity> .
 <https://w3id.org/piirrite/data/environment/518b4e30-983a-52ea-9055-54669daeb205> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -126794,7 +126794,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/validity> .
 <https://w3id.org/piirrite/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "graminées" ;
+	saref:hasValue "grasses" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e/validity> .
 <https://w3id.org/piirrite/data/environment/556ba5ec-082d-5040-bede-a6cad378d59e> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -140567,7 +140567,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/validity> .
 <https://w3id.org/piirrite/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "aulne" ;
+	saref:hasValue "alder" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d/validity> .
 <https://w3id.org/piirrite/data/environment/5e9cbc78-6848-555b-ac03-196aee300d9d> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -141479,7 +141479,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/validity> .
 <https://w3id.org/piirrite/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "noisetier" ;
+	saref:hasValue "hazel" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44/validity> .
 <https://w3id.org/piirrite/data/environment/5f36fe2e-13e0-5035-995c-108ffb4d6c44> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -155050,7 +155050,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/validity> .
 <https://w3id.org/piirrite/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "chêne" ;
+	saref:hasValue "oak" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/68bac629-b451-5477-83ce-c64f38481c6f/validity> .
 <https://w3id.org/piirrite/data/environment/68bac629-b451-5477-83ce-c64f38481c6f> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -166849,7 +166849,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/validity> .
 <https://w3id.org/piirrite/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "bouleau" ;
+	saref:hasValue "birch" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/71010919-b818-5d97-bd18-1b839806e9c4/validity> .
 <https://w3id.org/piirrite/data/environment/71010919-b818-5d97-bd18-1b839806e9c4> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -190492,7 +190492,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/validity> .
 <https://w3id.org/piirrite/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "bouleau" ;
+	saref:hasValue "birch" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d/validity> .
 <https://w3id.org/piirrite/data/environment/80d199a1-c1f0-565f-a225-f60c43992a5d> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -215363,7 +215363,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/validity> .
 <https://w3id.org/piirrite/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "bouleau" ;
+	saref:hasValue "birch" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259/validity> .
 <https://w3id.org/piirrite/data/environment/90a4d299-d896-5c0a-a52f-c4764a50c259> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -299686,7 +299686,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/c85f3aeb-9f26-5547-97d7-e457bd1c3cbd/validity> .
 <https://w3id.org/piirrite/data/environment/c85f3aeb-9f26-5547-97d7-e457bd1c3cbd/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "graminées" ;
+	saref:hasValue "grasses" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/c85f3aeb-9f26-5547-97d7-e457bd1c3cbd/validity> .
 <https://w3id.org/piirrite/data/environment/c85f3aeb-9f26-5547-97d7-e457bd1c3cbd> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -383230,7 +383230,7 @@
 	saref:isValueOfProperty pcv:PollenIntensity ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/validity> .
 <https://w3id.org/piirrite/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/value/PollenType> a saref:PropertyValue ;
-	saref:hasValue "chêne" ;
+	saref:hasValue "oak" ;
 	saref:isValueOfProperty pcv:PollenType ;
 	piirrite:hasTemporalValidity <https://w3id.org/piirrite/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09/validity> .
 <https://w3id.org/piirrite/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09> dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -384539,7 +384539,7 @@
 	owl:versionInfo "1" ;
 	saref:hasFeatureKind pcv:Stairs ;
 	saref:hasPropertyValue <https://w3id.org/piirrite/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Indoor> , <https://w3id.org/piirrite/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/1> , <https://w3id.org/piirrite/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/2> , <https://w3id.org/piirrite/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/3> , <https://w3id.org/piirrite/data/environment/fff9e2d4-4b0f-583a-965a-d475c5c88db8/value/Level/4> .
-<https://w3id.org/piirrite/graph/environment> dcterms:description "Fusion de toutes les sources de l'environnement : c'est le seul graphe interrogé pour le calcul d'itinéraire et le matching. Chaque source est décrite comme un jeu de données à part (dcterms:hasPart)."@fr ;
+<https://w3id.org/piirrite/graph/environment> dcterms:description "Fusion de toutes les sources de l'environnement : c'est le seul graphe interrogé pour le calcul d'itinéraire et le matching. Chaque source est décrite comme un jeu de données à part (dcterms:hasPart)."@fr , "Merge of all the sources of the environment: it is the only graph queried for route computation and matching. Each source is described as a separate dataset (dcterms:hasPart)."@en ;
 	dcterms:hasPart <https://w3id.org/piirrite/data/dataset/context-links> , <https://w3id.org/piirrite/data/dataset/meteo> , <https://w3id.org/piirrite/data/dataset/osm> , <https://w3id.org/piirrite/data/dataset/pollen> ;
 	dcterms:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
 	dcterms:rights "Contains OpenStreetMap data © OpenStreetMap contributors, licensed under ODbL 1.0; the other datasets of this graph are described by their own notice (dcterms:hasPart)."@en , "Contient des données OpenStreetMap © contributeurs OpenStreetMap, sous licence ODbL 1.0 ; les autres jeux de données de ce graphe sont décrits par leur propre notice (dcterms:hasPart)."@fr ;

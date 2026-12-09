@@ -15,7 +15,7 @@ describes how to renew that dump. Renewal is **manual, occasional and dated**; e
 5. writes `MANIFEST.txt` and gathers the files to bring back in `delivery/`.
 
 Known limit: a way that crosses the outline without any node inside it (a long straight segment cutting a corner)
-is not kept. This is rare; the `osm-a-corriger.csv` report would show it as a gap.
+is not kept. This is rare; the `osm-to-fix.csv` report would show it as a gap.
 
 The `smart` strategy also brings in a few elements that do not touch the outline (areas pulled in through
 relations). `sources/osm.py` drops the ways and relations whose geometry does not intersect the outline; nodes are
@@ -58,8 +58,8 @@ Copy `<working directory>/delivery/` back to the repository machine (for example
   `modelet_5/scripts/data/osm/`: with the extract and the manifest, the conversion can be redone identically without
   downloading the region again (Geofabrik does not keep its old files forever). `sources/osm.py` reads the outline
   from there;
-- compare with the previous dump (entities, edges, connected components, `osm-a-corriger.csv`);
-- `python -m modelet_5.scripts.instanciation`, then `python -m modelet_5.scripts.validation`, from the repository
+- compare with the previous dump (entities, edges, connected components, `osm-to-fix.csv`);
+- `python -m modelet_5.scripts.instantiation`, then `python -m modelet_5.scripts.validation`, from the repository
   root;
 - load into Fuseki (`python -m modelet_5.scripts.load_fuseki --ca <certificate>`), then rebuild whatever is derived
   from the knowledge graph (in OPALE: `php kg/route.php --rebuild` and `php kg/resync_profiles.php --tous`).

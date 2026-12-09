@@ -1,8 +1,8 @@
-Bilan global : chaîne 34223, type d'entité 14402, typée 9669, non conforme, gardée en chaîne 8, inconnue, ignorée 4
-building:levels : non conforme, gardée en chaîne 2 (ex. '0;0.5', '1;2')
-ele : non conforme, gardée en chaîne 1 (ex. '0 (RDC)')
-indoor : inconnue, ignorée 1 (ex. )
-levels : inconnue, ignorée 1 (ex. )
-maxheight : non conforme, gardée en chaîne 3 (ex. 'default')
-name : inconnue, ignorée 2 (ex. '?')
-toilets : non conforme, gardée en chaîne 2 (ex. 'menstrual_products')
+Overall: string 34223, entity kind 14402, typed 9669, not conforming, kept as a string 8, unknown, ignored 4
+building:levels: not conforming, kept as a string 2 (e.g. '0;0.5', '1;2')
+ele: not conforming, kept as a string 1 (e.g. '0 (RDC)')
+indoor: unknown, ignored 1 (e.g. )
+levels: unknown, ignored 1 (e.g. )
+maxheight: not conforming, kept as a string 3 (e.g. 'default')
+name: unknown, ignored 2 (e.g. '?')
+toilets: not conforming, kept as a string 2 (e.g. 'menstrual_products')

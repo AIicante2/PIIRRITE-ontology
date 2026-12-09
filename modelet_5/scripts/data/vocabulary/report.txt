@@ -1,0 +1,119 @@
+551 properties (158 curated, 393 uncurated), 192 entity kinds, 237 allowed values; definitions: PIIRRITE en 13, PIIRRITE fr 51, wiki en 730, wiki fr 426
+merged kind: LockerRoom <- amenity=loker_room, amenity=locher_room
+merged kind: ParkingEntrance <- amenity=parking_entrance, entrance=parking
+merged kind: Corridor <- highway=corridor, room=corridor, indoor=corridor
+merged kind: Elevator <- highway=elevator, building=elevator
+merged kind: ConstructionSite <- building=construction, landuse=construction
+merged kind: Classroom <- room=classroom, room=class
+merged kind: Stairs <- room=stairs, indoor=stairs
+merged kind: Door <- indoor=door, door=yes
+merged kind: Platform <- railway=platform, public_transport=platform
+merged kind: AssemblyPoint <- emergency=assembly_point, emergency=gathering_point
+imposed name: meteo:cloud_cover_percent -> CloudCover
+imposed name: meteo:humidity_percent -> Humidity
+imposed name: meteo:precipitation_mm -> Precipitation
+imposed name: meteo:pressure_hpa -> AtmosphericPressure
+imposed name: meteo:temperature_c -> Temperature
+imposed name: meteo:wind_speed_kmh -> WindSpeed
+imposed name: osm:bench -> BenchPresence
+imposed name: osm:bicycle_parking -> BicycleParkingType
+imposed name: osm:bicycle_rental -> BicycleRentalType
+imposed name: osm:bollard -> BollardType
+imposed name: osm:building -> BuildingType
+imposed name: osm:community_centre -> CommunityCentreType
+imposed name: osm:crossing -> CrossingType
+imposed name: osm:cycleway -> CyclewayType
+imposed name: osm:door -> DoorType
+imposed name: osm:drinking_water -> DrinkingWaterPresence
+imposed name: osm:elevator -> ElevatorPresence
+imposed name: osm:emergency -> EmergencyType
+imposed name: osm:entrance -> EntranceType
+imposed name: osm:exit -> ExitType
+imposed name: osm:fast_food -> FastFoodType
+imposed name: osm:footway -> FootwayType
+imposed name: osm:healthcare -> HealthcareType
+imposed name: osm:kerb -> KerbType
+imposed name: osm:memorial -> MemorialType
+imposed name: osm:museum -> MuseumType
+imposed name: osm:office -> OfficeType
+imposed name: osm:parking -> ParkingType
+imposed name: osm:parking_space -> ParkingSpaceType
+imposed name: osm:path -> PathType
+imposed name: osm:railway:switch -> RailwaySwitchType
+imposed name: osm:roof -> RoofType
+imposed name: osm:room -> RoomType
+imposed name: osm:shelter -> ShelterPresence
+imposed name: osm:shower -> ShowerPresence
+imposed name: osm:sidewalk:both -> SidewalkBothSide
+imposed name: osm:sidewalk:left -> SidewalkLeftSide
+imposed name: osm:sidewalk:right -> SidewalkRightSide
+imposed name: osm:social_facility -> SocialFacilityType
+imposed name: osm:stairs -> StairsPresence
+imposed name: osm:street_cabinet -> StreetCabinetType
+imposed name: osm:toilets -> ToiletsPresence
+imposed name: osm:traffic_signals -> TrafficSignalsType
+imposed name: osm:university -> UniversityUnitType
+imposed name: osm:wall -> WallType
+imposed name: osm:water -> WaterType
+imposed name: pollen:intensity -> PollenIntensity
+outside enumeration: access: {'destination': 2, 'emergency': 2}
+outside enumeration: amenity: {'dressing_room': 7, 'post_box': 1, 'hospital': 1}
+outside enumeration: barrier: {'bus_trap': 3, 'jersey_barrier': 2, 'door': 1, 'entrance': 1}
+outside enumeration: bicycle: {'private': 3}
+outside enumeration: bicycle_parking: {'two_tier': 1}
+outside enumeration: building: {'bicycle_shed': 2}
+unreadable number: building:levels: {'1;2': 1, '0;0.5': 1}
+outside enumeration: crossing: {'zebra': 1}
+outside enumeration: door: {'sliding': 1}
+unreadable number: ele: {'0 (RDC)': 1}
+outside enumeration: emergency: {'fire_service_inlet': 2, 'designated': 1, 'yes': 1}
+outside enumeration: fee: {'24/7': 1}
+outside enumeration: foot: {'use_sidepath': 13, 'private': 3, 'destination': 1, 'customers': 1}
+outside enumeration: footway: {'link': 1}
+outside enumeration: healthcare: {'hospital': 1}
+unknown value ("?"): indoor x1
+outside enumeration: indoor: {'no': 2}
+outside enumeration: information: {'route_marker': 7, 'Badge pour -1': 2, 'exit only': 2, 'petit pour fauteuil roulant': 1}
+outside enumeration: kerb: {'no': 2}
+outside enumeration: landuse: {'industrial': 16, 'retail': 3, 'forest': 1, 'depot': 1, 'cemetery': 1}
+outside enumeration: leisure: {'fitness_station': 1}
+unknown value ("?"): levels x1
+outside enumeration: man_made: {'observatory': 1}
+outside enumeration: material: {'gabion': 18}
+unreadable number: maxheight: {'default': 3}
+unknown value ("?"): name x2
+outside enumeration: natural: {'shrub': 6}
+outside enumeration: office: {'yes': 1}
+outside enumeration: power: {'plant': 1}
+outside enumeration: railway: {'construction': 2}
+outside enumeration: service: {'yard': 5}
+outside enumeration: smoothness: {'horrible': 1}
+outside enumeration: sport: {'padel': 1}
+outside enumeration: surface: {'concrete:lanes': 2}
+outside enumeration: tactile_paving: {'partial': 12, 'incorrect': 1}
+non-conforming boolean: toilets: {'menstrual_products': 2}
+outside enumeration: vending: {'sandwiches': 1}
+classifying tag without an entity kind: amenity=dressing_room
+classifying tag without an entity kind: amenity=hospital
+classifying tag without an entity kind: amenity=post_box
+classifying tag without an entity kind: barrier=bus_trap
+classifying tag without an entity kind: barrier=door
+classifying tag without an entity kind: barrier=entrance
+classifying tag without an entity kind: barrier=jersey_barrier
+classifying tag without an entity kind: building=bicycle_shed
+classifying tag without an entity kind: door=sliding
+classifying tag without an entity kind: emergency=designated
+classifying tag without an entity kind: emergency=fire_service_inlet
+classifying tag without an entity kind: emergency=yes
+classifying tag without an entity kind: healthcare=hospital
+classifying tag without an entity kind: landuse=cemetery
+classifying tag without an entity kind: landuse=depot
+classifying tag without an entity kind: landuse=forest
+classifying tag without an entity kind: landuse=industrial
+classifying tag without an entity kind: landuse=retail
+classifying tag without an entity kind: leisure=fitness_station
+classifying tag without an entity kind: man_made=observatory
+classifying tag without an entity kind: natural=shrub
+classifying tag without an entity kind: office=yes
+classifying tag without an entity kind: power=plant
+classifying tag without an entity kind: railway=construction

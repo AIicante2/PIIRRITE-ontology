@@ -1,38 +1,38 @@
-Entités OSM : 11951 (dont 1294 nommées dans OSM, 10657 à libellé composé)
-arête → zone traversée (geo:sfIntersects) : 24921
-inclusions (geo:sfContains) : 47698
-node → PointOfInterest : 4091
-passesBy : 12090
-passesBy écartés : point et arête de part et d’autre d’un mur : 513
-relation de géométrie GEOMETRYCOLLECTION : ignoré : 31
-relation multipolygone découpé en zones indépendantes : 18
-relation sans géométrie unique : ignoré : 6
-relation → AreaOfInterest : 36
-way fermée linéaire : polygone rendu en ligne : 10
-way hors du contour : ignoré : 30
-way sans étiquette : ignoré : 240
-way → AreaOfInterest : 3386
-way → NavigablePath : 3844
-way → PolylineOfInterest : 409
-zones issues du découpage des multipolygones : 203
+OSM entities: 11951 (1294 named in OSM, 10657 with a composed label)
+areas from split multipolygons: 203
+containments (geo:sfContains): 47698
+edge → crossed area (geo:sfIntersects): 24921
+linear closed way: polygon turned into a line: 10
+node → PointOfInterest: 4091
+passesBy: 12090
+passesBy dropped: point and edge on either side of a wall: 513
+relation multipolygon split into independent areas: 18
+relation with GEOMETRYCOLLECTION geometry: ignored: 31
+relation without a single geometry: ignored: 6
+relation → AreaOfInterest: 36
+way outside the outline: ignored: 30
+way without tags: ignored: 240
+way → AreaOfInterest: 3386
+way → NavigablePath: 3844
+way → PolylineOfInterest: 409
 
-Graphe de navigation :
-arêtes de la composante principale : 7890
-ascenseurs (points) non reliés : sans étages ni couloirs à relier : 10
-ascenseurs (zones) non reliés : 1
-ascenseurs (zones) reliés : 27
-chemins OSM découpés : 1529
-composantes connexes : 71
-entrées reliées : aucun côté : 129
-entrées reliées : extérieur : 106
-entrées reliées : intérieur : 68
-entrées reliées : intérieur et extérieur : 131
-escaliers (zones) non reliés : 19
-escaliers (zones) reliés : 96
-liaisons déduites (ascenseur) : 72
-liaisons déduites (ascenseur) sans indoor : indoor=yes ajouté : 61
-liaisons déduites (entrée) : 56
-liaisons déduites (escalier) : 170
-tronçons : 7798
-îlots d'une seule arête : 52
-éléments à corriger dans OSM : 470 (ABox/reports/osm-a-corriger.csv)
+Navigation graph:
+OSM ways cut: 1529
+connected components: 71
+derived connections (elevator): 72
+derived connections (elevator) without indoor: indoor=yes added: 61
+derived connections (entrance): 56
+derived connections (stairs): 170
+edges of the main component: 7890
+elevator (areas) connected: 27
+elevator (areas) not connected: 1
+elevators (points) not connected: no levels or corridors to connect: 10
+entrances connected: indoor: 68
+entrances connected: indoor and outdoor: 131
+entrances connected: no side: 129
+entrances connected: outdoor: 106
+segments: 7798
+single-edge islands: 52
+stairs (areas) connected: 96
+stairs (areas) not connected: 19
+elements to fix in OSM: 470 (ABox/reports/osm-to-fix.csv)

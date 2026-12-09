@@ -1,0 +1,471 @@
+osm_element,problem,label
+https://www.openstreetmap.org/way/1303036557,elevator: corridors found on 1 level(s) only,"Ascenseur, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1300677997,elevator: no corridor on levels -1,"Ascenseur, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1303693887,elevator: no corridor on levels -1,"Ascenseur, niveaux -1, 0, 1, 2, 3"
+https://www.openstreetmap.org/way/1356349455,"elevator: no corridor on levels -1, 2","Ascenseur, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1303893152,elevator: no corridor on levels 0,"Ascenseur, niveaux -1, 0, 1, 2, 3"
+https://www.openstreetmap.org/way/1355335156,elevator: no corridor on levels 0,"Ascenseur, niveaux 0, 1, 2"
+https://www.openstreetmap.org/way/1353387864,elevator: no corridor on levels 1,"Ascenseur, niveaux 0, 1, 2, 3, 4, 5"
+https://www.openstreetmap.org/way/1355138873,elevator: no corridor on levels 1,"Ascenseur, niveaux 0, 1, 2, 3"
+https://www.openstreetmap.org/way/1355348292,elevator: no corridor on levels 1,"Ascenseur, niveaux 0, 1, 2"
+https://www.openstreetmap.org/way/1353404499,"elevator: no corridor on levels 1, 2, 4, 5, 6","Ascenseur, niveaux -1, 0, 1, 2, 3, 4, 5, 6"
+https://www.openstreetmap.org/node/10089726651,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/10154398017,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10255220079,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10300469807,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10300639277,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639279,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639289,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639291,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639294,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639296,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639303,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10300639304,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639306,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10300664914,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300664927,entrance without an indoor path within 5 m on the same level,Entrée de garage
+https://www.openstreetmap.org/node/10300664934,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10300664935,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0.5"
+https://www.openstreetmap.org/node/10304931562,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10304931571,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10705445225,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10732765320,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732765321,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732765322,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875231,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875235,entrance without an indoor path within 5 m on the same level,Entrée C
+https://www.openstreetmap.org/node/10732875236,entrance without an indoor path within 5 m on the same level,Entrée A
+https://www.openstreetmap.org/node/10732875237,entrance without an indoor path within 5 m on the same level,Entrée D
+https://www.openstreetmap.org/node/10732875238,entrance without an indoor path within 5 m on the same level,Quai de chargement B
+https://www.openstreetmap.org/node/10732875242,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875246,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875250,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875253,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875256,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875276,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875278,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875285,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10792127569,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10792127579,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10807481806,entrance without an indoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/10807481811,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10807481853,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10807481862,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10824098941,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/10824098945,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/11078592627,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/11141020119,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11428924898,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/11428924907,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/11840570935,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12006421065,entrance without an indoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12016575941,entrance without an indoor path within 5 m on the same level,Sortie
+https://www.openstreetmap.org/node/12016575942,entrance without an indoor path within 5 m on the same level,Entrée de parking
+https://www.openstreetmap.org/node/12056722199,entrance without an indoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12056742650,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/12073586120,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12073586130,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12076945213,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12169804658,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12169812919,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12260949784,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/12261153433,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/12339478168,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12415920457,entrance without an indoor path within 5 m on the same level,Sortie de secours
+https://www.openstreetmap.org/node/12415920476,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/12425185075,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12526490256,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12536470379,entrance without an indoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/12539154746,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12539172114,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12541097231,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 4"
+https://www.openstreetmap.org/node/12541952274,entrance without an indoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12543266328,entrance without an indoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12543325146,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12543817695,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12543817700,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12543868211,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12543868213,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12543868216,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12544005886,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12546169929,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12546347577,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/12546434649,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12546434650,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12553413971,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413972,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413979,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413980,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413981,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413982,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553421495,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12553421496,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12553421497,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12553434516,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553439416,entrance without an indoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12600548941,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12684548608,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12684548609,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12973652749,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/13882870721,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1421018194,entrance without an indoor path within 5 m on the same level,"Entrée principale, niveau -0.5"
+https://www.openstreetmap.org/node/1421018212,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/1421707055,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/1423386924,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1455473878,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1463130316,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1463130317,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1609314008,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/1609314011,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/1780424661,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783056940,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1783056954,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783056964,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783056991,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1783056995,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783056996,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783057004,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1804050964,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1804050971,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1804050974,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1804050977,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/2408669706,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/2408669709,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/2572744362,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/2865088742,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/3251363284,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/3868053568,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4413410301,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4413410302,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894752,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894753,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894754,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894755,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894757,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894758,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894759,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894760,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894762,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/4830894763,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894764,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894765,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894766,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894767,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894768,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894769,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894770,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894771,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894772,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894773,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894774,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894775,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894776,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894777,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894778,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894779,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894780,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894781,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894783,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/4830894784,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/4830894787,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/4830894788,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894789,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/4832223693,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223694,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223695,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223696,entrance without an indoor path within 5 m on the same level,Ascenseur
+https://www.openstreetmap.org/node/4832223697,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223698,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223699,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063762,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/5102063763,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063764,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063765,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063766,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063767,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/5178105416,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/5178105417,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5178105418,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/5178105419,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5178105420,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/5227904547,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/5227904548,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/5227904549,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/5227904550,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/5333179662,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/5333179663,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/538824732,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/5664240328,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5900046424,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/6051228206,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/6053451509,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/6053451512,entrance without an indoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/6053451514,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/6053498572,entrance without an indoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/6053564150,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/6053616138,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/6053616142,entrance without an indoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/6053616164,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/6053616165,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/6053772857,entrance without an indoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/6126511344,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/6579719292,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/7576367842,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/7576369979,entrance without an indoor path within 5 m on the same level,"Entrée de service, niveau 2"
+https://www.openstreetmap.org/node/7576369981,entrance without an indoor path within 5 m on the same level,"Entrée de service, niveau 1"
+https://www.openstreetmap.org/node/7712114388,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/7725593130,entrance without an indoor path within 5 m on the same level,"Sortie de secours, niveau -1"
+https://www.openstreetmap.org/node/7727464898,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/7762413330,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/903855472,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/903855481,entrance without an indoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/986569626,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/986570082,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/986572244,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986573050,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/986573272,entrance without an indoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/986701652,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986706230,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986707443,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986707953,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986707991,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986709597,entrance without an indoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/986815022,entrance without an indoor path within 5 m on the same level,Sortie de secours
+https://www.openstreetmap.org/node/986816146,entrance without an indoor path within 5 m on the same level,Sortie de secours
+https://www.openstreetmap.org/node/986978047,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/9880944556,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944558,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944560,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944562,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944564,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944566,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944568,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944570,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944574,entrance without an indoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9896785339,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/9896785340,entrance without an indoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10089726651,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/10089726652,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/10100500921,entrance without an outdoor path within 5 m on the same level,"Sortie, niveau 1"
+https://www.openstreetmap.org/node/10300639291,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10300639297,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/10300639298,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/10300664935,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0.5"
+https://www.openstreetmap.org/node/10304931562,entrance without an outdoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/10705445225,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10732765320,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732765321,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732765322,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/10732875236,entrance without an outdoor path within 5 m on the same level,Entrée A
+https://www.openstreetmap.org/node/10732875237,entrance without an outdoor path within 5 m on the same level,Entrée D
+https://www.openstreetmap.org/node/10792127569,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10807481806,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/10807481853,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/10824098941,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/10824098945,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/11014691036,entrance without an outdoor path within 5 m on the same level,"Sortie, niveau 1"
+https://www.openstreetmap.org/node/11014691105,entrance without an outdoor path within 5 m on the same level,"Sortie, niveau 1"
+https://www.openstreetmap.org/node/11014691290,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11016502656,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11018124233,entrance without an outdoor path within 5 m on the same level,"Sortie, niveau 2"
+https://www.openstreetmap.org/node/11020766833,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/11020766868,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/11020766869,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/11020766870,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/11020766871,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/11020766885,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11020771035,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11020771215,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/11078592627,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/11141020119,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11141020226,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11141105188,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/11141126715,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/11141126718,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/11141867179,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/11141891205,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/11143131370,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/11143131377,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/11143131386,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/11143131389,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/11148556089,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/11802437375,entrance without an outdoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/11802437376,entrance without an outdoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/11840570935,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/11916435688,entrance without an outdoor path within 5 m on the same level,"Sortie, niveau 2"
+https://www.openstreetmap.org/node/11916435689,entrance without an outdoor path within 5 m on the same level,"Sortie de secours, niveau 0"
+https://www.openstreetmap.org/node/12006421065,entrance without an outdoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12056722199,entrance without an outdoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12067682531,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/12067988343,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12073586120,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12073586130,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12076945213,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12169804658,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12169812919,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12339478168,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12526145032,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau 1"
+https://www.openstreetmap.org/node/12526490279,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12528830144,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12528896962,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12528896966,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12528896995,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12528951302,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/12528951389,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/12528999131,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/12528999149,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/12529024290,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12535732503,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/12536470379,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/12538637271,entrance without an outdoor path within 5 m on the same level,"Couloir, niveau -1"
+https://www.openstreetmap.org/node/12538637272,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12538680290,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12539163198,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12543465031,entrance without an outdoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12543868213,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12544038647,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12546347577,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/12546347578,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/12546402440,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/12546434648,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12546434649,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12546434650,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12546434651,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -0.5"
+https://www.openstreetmap.org/node/12553413971,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413972,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413979,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413980,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413981,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553413982,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553434516,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12553439415,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/12600548941,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12684112180,entrance without an outdoor path within 5 m on the same level,"Sortie, niveau 0"
+https://www.openstreetmap.org/node/12684548608,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/12684548609,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1421018194,entrance without an outdoor path within 5 m on the same level,"Entrée principale, niveau -0.5"
+https://www.openstreetmap.org/node/1421018212,entrance without an outdoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/1421018260,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/1421707055,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/1421707056,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/1783056940,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1783056954,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783056964,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783056991,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1783056995,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783056996,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1783057004,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/1804050964,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1804050974,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/1804050977,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/2865088742,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4413410301,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4413410302,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894751,entrance without an outdoor path within 5 m on the same level,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/4830894752,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894754,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894755,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894757,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894758,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894759,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894760,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894762,entrance without an outdoor path within 5 m on the same level,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/4830894763,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894764,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894765,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894766,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894767,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894768,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894769,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894770,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894773,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894774,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894775,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4830894776,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894777,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894778,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894779,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894780,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894781,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4830894783,entrance without an outdoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/4830894784,entrance without an outdoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/4830894787,entrance without an outdoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/4830894788,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/4832223693,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223694,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223695,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223697,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223698,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/4832223699,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063762,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/5102063763,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063764,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063765,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063766,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5102063767,entrance without an outdoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/5178105417,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5333179663,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5664240328,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/5900046424,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/6053451512,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/6053498572,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/6053564150,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/6053616138,entrance without an outdoor path within 5 m on the same level,Entrée de service
+https://www.openstreetmap.org/node/6053616142,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/6053742453,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/6126511344,entrance without an outdoor path within 5 m on the same level,Entrée principale
+https://www.openstreetmap.org/node/6579719292,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/7576367847,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 0.5"
+https://www.openstreetmap.org/node/7576367852,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau -1"
+https://www.openstreetmap.org/node/7576369981,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau 1"
+https://www.openstreetmap.org/node/7576369982,entrance without an outdoor path within 5 m on the same level,"Entrée de service, niveau 1"
+https://www.openstreetmap.org/node/7712114385,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/7725593130,entrance without an outdoor path within 5 m on the same level,"Sortie de secours, niveau -1"
+https://www.openstreetmap.org/node/7727464898,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/7762413330,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/986570082,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/986706230,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986707443,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986707991,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/986709153,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/986978047,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/9880944556,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944558,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944560,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944562,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944564,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944566,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944568,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944570,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944574,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9880944576,entrance without an outdoor path within 5 m on the same level,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/9896785339,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/node/9896785340,entrance without an outdoor path within 5 m on the same level,Entrée
+https://www.openstreetmap.org/way/1299056381,stairs: corridors found on 0 level(s) only,"Cage d'escalier, niveaux 0, 1, 2, 3, 4, 5"
+https://www.openstreetmap.org/way/1300223531,stairs: corridors found on 0 level(s) only,"Cage d'escalier, niveaux 0, 0.5"
+https://www.openstreetmap.org/way/1300676343,stairs: corridors found on 0 level(s) only,"Cage d'escalier, niveaux 1, 2"
+https://www.openstreetmap.org/way/1300676373,stairs: corridors found on 0 level(s) only,"Cage d'escalier, niveaux -0.5, 1"
+https://www.openstreetmap.org/way/1355332673,stairs: corridors found on 0 level(s) only,"Cage d'escalier, niveaux 0, 1"
+https://www.openstreetmap.org/way/85000345,stairs: corridors found on 0 level(s) only,"Cage d'escalier, niveaux 0, 1, 2"
+https://www.openstreetmap.org/way/1299037965,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0, 1, 2, 3"
+https://www.openstreetmap.org/way/1300676374,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux -0.5, 1"
+https://www.openstreetmap.org/way/1303893107,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveau 0"
+https://www.openstreetmap.org/way/1353404500,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux -1, 0"
+https://www.openstreetmap.org/way/1353404516,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveau 0"
+https://www.openstreetmap.org/way/1355332670,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0, 1"
+https://www.openstreetmap.org/way/1355332671,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0, 1"
+https://www.openstreetmap.org/way/1355332672,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0, 1"
+https://www.openstreetmap.org/way/1355339955,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0, 1"
+https://www.openstreetmap.org/way/1355660152,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0, 0.5"
+https://www.openstreetmap.org/way/1355660163,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0.5, 2"
+https://www.openstreetmap.org/way/1355660169,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux 0, 0.5, 2"
+https://www.openstreetmap.org/way/1356349460,stairs: corridors found on 1 level(s) only,"Cage d'escalier, niveaux -1, 0, 2"
+https://www.openstreetmap.org/way/1300264929,stairs: no corridor on levels -1,"Cage d'escalier, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1300668528,stairs: no corridor on levels -1,"Cage d'escalier, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1300678008,stairs: no corridor on levels -1,"Cage d'escalier, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1303693888,stairs: no corridor on levels -1,"Cage d'escalier, niveaux -1, 0, 1, 2, 3"
+https://www.openstreetmap.org/way/1356349454,stairs: no corridor on levels -1,"Cage d'escalier, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1356349458,"stairs: no corridor on levels -1, 0","Cage d'escalier, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1355138874,stairs: no corridor on levels 1,"Cage d'escalier, niveaux 0, 1, 2, 3"
+https://www.openstreetmap.org/way/1353406856,"stairs: no corridor on levels 1, 2, 3, 4, 5, 6","Cage d'escalier, niveaux -1, 0, 1, 2, 3, 4, 5, 6"
+https://www.openstreetmap.org/way/1300224983,"stairs: no corridor on levels 1, 5","Cage d'escalier, niveaux 0, 1, 2, 3, 4, 5"
