@@ -3,73 +3,74 @@ This section provides details for each class and property defined by PIIRRITE Co
 <div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
  <h3 id="classes-headline" class="list">Classes</h3>
  <ul class="hlist">
-  <li><a href="#AreaOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#AreaOfInterest">Area of Interest</a></li>
-  <li><a href="#AtomicCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition">Atomic condition</a></li>
-  <li><a href="#ComparisonOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#ComparisonOperator">Comparison operator</a></li>
-  <li><a href="#ComposedCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#ComposedCondition">Composed condition</a></li>
-  <li><a href="#Condition" title="http://piirrite.univ-lyon1.fr/ontology/core#Condition">Condition</a></li>
-  <li><a href="#DistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#DistanceFactor">Distance factor</a></li>
-  <li><a href="#Flexibility" title="http://piirrite.univ-lyon1.fr/ontology/core#Flexibility">Flexibility</a></li>
-  <li><a href="#Importance" title="http://piirrite.univ-lyon1.fr/ontology/core#Importance">Importance</a></li>
-  <li><a href="#LogicalOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#LogicalOperator">Logical operator</a></li>
-  <li><a href="#NavigablePath" title="http://piirrite.univ-lyon1.fr/ontology/core#NavigablePath">Navigable path</a></li>
-  <li><a href="#Operator" title="http://piirrite.univ-lyon1.fr/ontology/core#Operator">Operator</a></li>
-  <li><a href="#PointOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PointOfInterest">Point of Interest</a></li>
-  <li><a href="#PolylineOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PolylineOfInterest">Polyline Of Interest</a></li>
-  <li><a href="#Requirement" title="http://piirrite.univ-lyon1.fr/ontology/core#Requirement">Requirement</a></li>
-  <li><a href="#UserProfile" title="http://piirrite.univ-lyon1.fr/ontology/core#UserProfile">User profile</a></li>
+  <li><a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a></li>
+  <li><a href="#AtomicCondition" title="https://w3id.org/piirrite/core#AtomicCondition">Atomic condition</a></li>
+  <li><a href="#ComparisonOperator" title="https://w3id.org/piirrite/core#ComparisonOperator">Comparison operator</a></li>
+  <li><a href="#ComposedCondition" title="https://w3id.org/piirrite/core#ComposedCondition">Composed condition</a></li>
+  <li><a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a></li>
+  <li><a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a></li>
+  <li><a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a></li>
+  <li><a href="#LogicalOperator" title="https://w3id.org/piirrite/core#LogicalOperator">Logical operator</a></li>
+  <li><a href="#NavigablePath" title="https://w3id.org/piirrite/core#NavigablePath">Navigable path</a></li>
+  <li><a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a></li>
+  <li><a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a></li>
+  <li><a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a></li>
+  <li><a href="#https://saref.etsi.org/core/PropertyValue" title="https://saref.etsi.org/core/PropertyValue"> <span>Property Value</span> </a></li>
+  <li><a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a></li>
+  <li><a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a></li>
+  <li><a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a></li>
  </ul>
  <div class="entity" id="AreaOfInterest">
   <h3>Area of Interest<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#AreaOfInterest</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#AreaOfInterest</p>
   <div class="comment">
-   <span class="markdown">A 2D area over a geographic space represented as a polygon and contextualised by properties which are inherited by all context-faring entities contained within the area</span>
+   <span class="markdown">A 2D area over a geographic space, represented as a polygon and contextualised by properties. Its property values are inherited by the entities it contextualises (see piirrite:isContextualisedBy).</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>, <a href="https://saref.etsi.org/core/v4.1.1/FeatureOfInterest" target="_blank" title="https://saref.etsi.org/core/v4.1.1/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>, <a href="https://saref.etsi.org/core/FeatureOfInterest" target="_blank" title="https://saref.etsi.org/core/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#isContextualisedBy" title="https://w3id.org/piirrite/core#isContextualisedBy">is contextualised by</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
    </dt>
    <dd>
-    <a href="#PointOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>
+    <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="AtomicCondition">
   <h3>Atomic condition<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#AtomicCondition</p>
   <div class="comment">
-   <span class="markdown">A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint.</span>
+   <span class="markdown">A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint. Except with IN, the required value is a single value; with LESS_THAN and GREATER_THAN it is a number.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#Condition" title="http://piirrite.univ-lyon1.fr/ontology/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
+    <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
    </dt>
    <dd>
-    <a href="#hasDistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#hasDistanceFactor">has distance factor</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRequiredValue" title="http://piirrite.univ-lyon1.fr/ontology/core#hasRequiredValue">has required value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasTargetProperty" title="http://piirrite.univ-lyon1.fr/ontology/core#hasTargetProperty">has target property</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-   <dt>
-    is disjoint with
-   </dt>
-   <dd>
-    <a href="#ComposedCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#ComposedCondition">Composed condition</a> <sup class="type-c" title="class">c</sup>
+    <a href="#hasDistanceFactor" title="https://w3id.org/piirrite/core#hasDistanceFactor">has distance factor</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRequiredValue" title="https://w3id.org/piirrite/core#hasRequiredValue">has required value</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasTargetProperty" title="https://w3id.org/piirrite/core#hasTargetProperty">has target property</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="ComparisonOperator">
   <h3>Comparison operator<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#ComparisonOperator</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#ComparisonOperator</p>
   <div class="comment">
    <span class="markdown">An operator usable for the matching between a validity condition and the value of a contextual property. e.g. equality, membership, difference, superiority, etc.</span>
   </div>
@@ -78,160 +79,143 @@ This section provides details for each class and property defined by PIIRRITE Co
     is equivalent to
    </dt>
    <dd>
-    { <a href="#EQUALS" title="http://piirrite.univ-lyon1.fr/ontology/core#EQUALS">equals</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#GREATER_THAN" title="http://piirrite.univ-lyon1.fr/ontology/core#GREATER_THAN">greater than</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#LESSER_THAN" title="http://piirrite.univ-lyon1.fr/ontology/core#LESSER_THAN">less than</a> <sup class="type-ni" title="named individual">ni</sup> }
+    { <a href="#EQUALS" title="https://w3id.org/piirrite/core#EQUALS">equals</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#GREATER_THAN" title="https://w3id.org/piirrite/core#GREATER_THAN">greater than</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#IN" title="https://w3id.org/piirrite/core#IN">in</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#LESS_THAN" title="https://w3id.org/piirrite/core#LESS_THAN">less than</a> <sup class="type-ni" title="named individual">ni</sup> }
    </dd>
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#Operator" title="http://piirrite.univ-lyon1.fr/ontology/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has members
    </dt>
    <dd>
-    <a href="#EQUALS" title="http://piirrite.univ-lyon1.fr/ontology/core#EQUALS">equals</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#GREATER_THAN" title="http://piirrite.univ-lyon1.fr/ontology/core#GREATER_THAN">greater than</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#LESSER_THAN" title="http://piirrite.univ-lyon1.fr/ontology/core#LESSER_THAN">less than</a> <sup class="type-ni" title="named individual">ni</sup>
+    <a href="#EQUALS" title="https://w3id.org/piirrite/core#EQUALS">equals</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#GREATER_THAN" title="https://w3id.org/piirrite/core#GREATER_THAN">greater than</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#IN" title="https://w3id.org/piirrite/core#IN">in</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#LESS_THAN" title="https://w3id.org/piirrite/core#LESS_THAN">less than</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="ComposedCondition">
   <h3>Composed condition<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#ComposedCondition</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#ComposedCondition</p>
   <div class="comment">
-   <span class="markdown">A condition composed of a logical operator and one or two operands that are themselves conditions.</span>
+   <span class="markdown">A condition composed of a logical operator and operands that are themselves conditions: one operand for NOT, two for AND and OR.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#Condition" title="http://piirrite.univ-lyon1.fr/ontology/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
+    <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
    </dt>
    <dd>
-    <a href="#hasOperand" title="http://piirrite.univ-lyon1.fr/ontology/core#hasOperand">has operand</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-   <dt>
-    is disjoint with
-   </dt>
-   <dd>
-    <a href="#AtomicCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup>
+    <a href="#hasOperand" title="https://w3id.org/piirrite/core#hasOperand">has operand</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="Condition">
   <h3>Condition<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#Condition</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#Condition</p>
   <div class="comment">
    <span class="markdown">A condition that a spatial element should meet in order to be considered valid.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#AtomicCondition" title="https://w3id.org/piirrite/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup>, <a href="#ComposedCondition" title="https://w3id.org/piirrite/core#ComposedCondition">Composed condition</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasOperator" title="https://w3id.org/piirrite/core#hasOperator">has operator</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasCondition" title="https://w3id.org/piirrite/core#hasCondition">has condition</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasOperand" title="https://w3id.org/piirrite/core#hasOperand">has operand</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DistanceFactor">
+  <h3>Distance factor<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#DistanceFactor</p>
+  <div class="comment">
+   <span class="markdown">A distance factor for the corresponding condition to be considered respected. With PASSES_BY it has no required value; with STRAIGHT_LINE and ALONG_PATHS it has an operator and a required value, a single number in metres.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasDistanceType" title="https://w3id.org/piirrite/core#hasDistanceType">has distance type</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasOperator" title="https://w3id.org/piirrite/core#hasOperator">has operator</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRequiredValue" title="https://w3id.org/piirrite/core#hasRequiredValue">has required value</a> <sup class="type-op" title="object property">op</sup>, <a href="#passesBy" title="https://w3id.org/piirrite/core#passesBy">passes by</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasDistanceFactor" title="https://w3id.org/piirrite/core#hasDistanceFactor">has distance factor</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DistanceType">
+  <h3>Distance type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#DistanceType</p>
+  <div class="comment">
+   <span class="markdown">The way the distance of a distance factor is computed. Like the operators, the distance types are fixed by the ontology: they define how a condition is matched.</span>
   </div>
   <dl class="description">
    <dt>
     is equivalent to
    </dt>
    <dd>
-    <a href="#AtomicCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ComposedCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#ComposedCondition">Composed condition</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    has sub-classes
-   </dt>
-   <dd>
-    <a href="#AtomicCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup>, <a href="#ComposedCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#ComposedCondition">Composed condition</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#usesOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#usesOperator">uses operator</a> <sup class="type-op" title="object property">op</sup>
+    { <a href="#ALONG_PATHS" title="https://w3id.org/piirrite/core#ALONG_PATHS">along paths</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#PASSES_BY" title="https://w3id.org/piirrite/core#PASSES_BY">passes by</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#STRAIGHT_LINE" title="https://w3id.org/piirrite/core#STRAIGHT_LINE">as the crow flies</a> <sup class="type-ni" title="named individual">ni</sup> }
    </dd>
    <dt>
     is in range of
    </dt>
    <dd>
-    <a href="#hasCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#hasCondition">has condition</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasOperand" title="http://piirrite.univ-lyon1.fr/ontology/core#hasOperand">has operand</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="DistanceFactor">
-  <h3>Distance factor<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#DistanceFactor</p>
-  <div class="comment">
-   <span class="markdown">A distance factor for the corresponding condition to be considered respected.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd></dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasDistanceType" title="http://piirrite.univ-lyon1.fr/ontology/core#hasDistanceType">has distance type</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasRequiredValue" title="http://piirrite.univ-lyon1.fr/ontology/core#hasRequiredValue">has required value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#passesBy" title="http://piirrite.univ-lyon1.fr/ontology/core#passesBy">passes by</a> <sup class="type-op" title="object property">op</sup>, <a href="#usesOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#usesOperator">uses operator</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasDistanceType" title="https://w3id.org/piirrite/core#hasDistanceType">has distance type</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
-    is in range of
+    has members
    </dt>
    <dd>
-    <a href="#hasDistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#hasDistanceFactor">has distance factor</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="Flexibility">
-  <h3>Flexibility<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#Flexibility</p>
-  <div class="comment">
-   <span class="markdown">A value wrapper representing the flexilibty of a requirement using a float between 0 and 1.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd></dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasValue" title="http://piirrite.univ-lyon1.fr/ontology/core#hasValue">has value</a> <sup class="type-dp" title="data property">dp</sup>
+    <a href="#ALONG_PATHS" title="https://w3id.org/piirrite/core#ALONG_PATHS">along paths</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#STRAIGHT_LINE" title="https://w3id.org/piirrite/core#STRAIGHT_LINE">as the crow flies</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PASSES_BY" title="https://w3id.org/piirrite/core#PASSES_BY">passes by</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
    <dt>
-    is in range of
+    is disjoint with
    </dt>
    <dd>
-    <a href="#hasFlexibility" title="http://piirrite.univ-lyon1.fr/ontology/core#hasFlexibility">has flexibility</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="Importance">
-  <h3>Importance<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#Importance</p>
-  <div class="comment">
-   <span class="markdown">A value wrapper representing the importance of a requirement using a float between 0 and 1. The importance can also be equal to INF if the requirement is mandatory.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd></dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasValue" title="http://piirrite.univ-lyon1.fr/ontology/core#hasValue">has value</a> <sup class="type-dp" title="data property">dp</sup>
-   </dd>
-   <dt>
-    is in range of
-   </dt>
-   <dd>
-    <a href="#hasImportance" title="http://piirrite.univ-lyon1.fr/ontology/core#hasImportance">has importance</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="LogicalOperator">
   <h3>Logical operator<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#LogicalOperator</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#LogicalOperator</p>
   <div class="comment">
    <span class="markdown">An operator usable for combining conditions into a composed validity expression.</span>
   </div>
@@ -240,25 +224,25 @@ This section provides details for each class and property defined by PIIRRITE Co
     is equivalent to
    </dt>
    <dd>
-    { <a href="#AND" title="http://piirrite.univ-lyon1.fr/ontology/core#AND">and</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#NOT" title="http://piirrite.univ-lyon1.fr/ontology/core#NOT">not</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#OR" title="http://piirrite.univ-lyon1.fr/ontology/core#OR">or</a> <sup class="type-ni" title="named individual">ni</sup> }
+    { <a href="#AND" title="https://w3id.org/piirrite/core#AND">and</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#NOT" title="https://w3id.org/piirrite/core#NOT">not</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#OR" title="https://w3id.org/piirrite/core#OR">or</a> <sup class="type-ni" title="named individual">ni</sup> }
    </dd>
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#Operator" title="http://piirrite.univ-lyon1.fr/ontology/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has members
    </dt>
    <dd>
-    <a href="#AND" title="http://piirrite.univ-lyon1.fr/ontology/core#AND">and</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NOT" title="http://piirrite.univ-lyon1.fr/ontology/core#NOT">not</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#OR" title="http://piirrite.univ-lyon1.fr/ontology/core#OR">or</a> <sup class="type-ni" title="named individual">ni</sup>
+    <a href="#AND" title="https://w3id.org/piirrite/core#AND">and</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NOT" title="https://w3id.org/piirrite/core#NOT">not</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#OR" title="https://w3id.org/piirrite/core#OR">or</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="NavigablePath">
   <h3>Navigable path<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#NavigablePath</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#NavigablePath</p>
   <div class="comment">
    <span class="markdown">A polyline of interest that can be traveled through</span>
   </div>
@@ -267,46 +251,46 @@ This section provides details for each class and property defined by PIIRRITE Co
     has super-classes
    </dt>
    <dd>
-    <a href="#PolylineOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>
+    <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
    </dt>
    <dd>
-    <a href="#passesBy" title="http://piirrite.univ-lyon1.fr/ontology/core#passesBy">passes by</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#passesBy" title="https://w3id.org/piirrite/core#passesBy">passes by</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="Operator">
   <h3>Operator<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#Operator</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#Operator</p>
   <div class="comment">
    <span class="markdown">A comparison or logical operator.</span>
   </div>
   <dl class="description">
    <dt>
-    is equivalent to
-   </dt>
-   <dd>
-    <a href="#ComparisonOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#LogicalOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
     has sub-classes
    </dt>
    <dd>
-    <a href="#ComparisonOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>, <a href="#LogicalOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ComparisonOperator" title="https://w3id.org/piirrite/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>, <a href="#LogicalOperator" title="https://w3id.org/piirrite/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in range of
    </dt>
    <dd>
-    <a href="#usesOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#usesOperator">uses operator</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasOperator" title="https://w3id.org/piirrite/core#hasOperator">has operator</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="PointOfInterest">
   <h3>Point of Interest<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#PointOfInterest</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#PointOfInterest</p>
   <div class="comment">
    <span class="markdown">A dimensionless entity located in a geographic space and contextualised by properties</span>
   </div>
@@ -315,25 +299,25 @@ This section provides details for each class and property defined by PIIRRITE Co
     has super-classes
    </dt>
    <dd>
-    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>, <a href="https://saref.etsi.org/core/v4.1.1/FeatureOfInterest" target="_blank" title="https://saref.etsi.org/core/v4.1.1/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>, <a href="https://saref.etsi.org/core/FeatureOfInterest" target="_blank" title="https://saref.etsi.org/core/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in range of
    </dt>
    <dd>
-    <a href="#passesBy" title="http://piirrite.univ-lyon1.fr/ontology/core#passesBy">passes by</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#passesBy" title="https://w3id.org/piirrite/core#passesBy">passes by</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
    </dt>
    <dd>
-    <a href="#AreaOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="PolylineOfInterest">
   <h3>Polyline Of Interest<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#PolylineOfInterest</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#PolylineOfInterest</p>
   <div class="comment">
    <span class="markdown">A sequence of 1 or more consecutive segments located in a geographic space and contextualised by properties</span>
   </div>
@@ -342,27 +326,43 @@ This section provides details for each class and property defined by PIIRRITE Co
     has super-classes
    </dt>
    <dd>
-    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>, <a href="https://saref.etsi.org/core/v4.1.1/FeatureOfInterest" target="_blank" title="https://saref.etsi.org/core/v4.1.1/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.opengis.net/ont/geosparql#Feature" target="_blank" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>, <a href="https://saref.etsi.org/core/FeatureOfInterest" target="_blank" title="https://saref.etsi.org/core/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
    </dt>
    <dd>
-    <a href="#NavigablePath" title="http://piirrite.univ-lyon1.fr/ontology/core#NavigablePath">Navigable path</a> <sup class="type-c" title="class">c</sup>
+    <a href="#NavigablePath" title="https://w3id.org/piirrite/core#NavigablePath">Navigable path</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is disjoint with
    </dt>
    <dd>
-    <a href="#AreaOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
- <div class="entity" id="Requirement">
-  <h3>Requirement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#Requirement</p>
+ <div class="entity" id="https://saref.etsi.org/core/PropertyValue">
+  <h3>Property Value<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://saref.etsi.org/core/PropertyValue</p>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasTemporalValidity" title="https://w3id.org/piirrite/core#hasTemporalValidity">has temporal validity window</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="RequiredValue">
+  <h3>Required value<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#RequiredValue</p>
   <div class="comment">
-   <span class="markdown">A user requirement, represented by its importance, its rigor and one or many validity conditions</span>
+   <span class="markdown">A value wrapper specifying the value a contextual property must take for a condition to be satisfied (e.g. 0.6), or the set of admissible values when the operator is IN (e.g. "low", "none"). A quantitative required value is expressed in the canonical unit of the target property (qudt:applicableUnit in the vocabulary), stated by saref:isMeasuredIn. Observed values are converted into that same unit when the knowledge graph is built: required 60 cm is written 0.6 with unit:M, and is compared directly with an observed 0.6 m. The required value of a distance factor is in metres.</span>
   </div>
   <dl class="description">
    <dt>
@@ -373,19 +373,56 @@ This section provides details for each class and property defined by PIIRRITE Co
     is in domain of
    </dt>
    <dd>
-    <a href="#hasCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#hasCondition">has condition</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasFlexibility" title="http://piirrite.univ-lyon1.fr/ontology/core#hasFlexibility">has flexibility</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasImportance" title="http://piirrite.univ-lyon1.fr/ontology/core#hasImportance">has importance</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasValue" title="https://w3id.org/piirrite/core#hasValue">has value</a> <sup class="type-dp" title="data property">dp</sup>
    </dd>
    <dt>
     is in range of
    </dt>
    <dd>
-    <a href="#hasRequirement" title="http://piirrite.univ-lyon1.fr/ontology/core#hasRequirement">has requirement</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasRequiredValue" title="https://w3id.org/piirrite/core#hasRequiredValue">has required value</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Requirement">
+  <h3>Requirement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#Requirement</p>
+  <div class="comment">
+   <span class="markdown">A user requirement, represented by its importance, its flexibility and one or many validity conditions, all of which must be met (see piirrite:hasCondition).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd></dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasCondition" title="https://w3id.org/piirrite/core#hasCondition">has condition</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasFlexibility" title="https://w3id.org/piirrite/core#hasFlexibility">has flexibility</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasImportance" title="https://w3id.org/piirrite/core#hasImportance">has importance</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasRequirement" title="https://w3id.org/piirrite/core#hasRequirement">has requirement</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="UserProfile">
   <h3>User profile<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#UserProfile</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#UserProfile</p>
   <div class="comment">
    <span class="markdown">A user profile, described by a set of requirement (eg. 'I want to use elevators') rather than by personnal characteristics (eg. I'm in a wheelchair).</span>
   </div>
@@ -398,28 +435,53 @@ This section provides details for each class and property defined by PIIRRITE Co
     is in domain of
    </dt>
    <dd>
-    <a href="#hasRequirement" title="http://piirrite.univ-lyon1.fr/ontology/core#hasRequirement">has requirement</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasRequirement" title="https://w3id.org/piirrite/core#hasRequirement">has requirement</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>, <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>, <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>, <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#PolylineOfInterest" title="https://w3id.org/piirrite/core#PolylineOfInterest">Polyline Of Interest</a> <sup class="type-c" title="class">c</sup>, <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>, <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
 </div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
  <h3 id="properties" class="list">Object Properties</h3>
  <ul class="hlist">
-  <li><a href="#hasAllowedValue" title="http://piirrite.univ-lyon1.fr/ontology/core#hasAllowedValue">has allowed value</a></li>
-  <li><a href="#hasCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#hasCondition">has condition</a></li>
-  <li><a href="#hasDistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#hasDistanceFactor">has distance factor</a></li>
-  <li><a href="#hasFlexibility" title="http://piirrite.univ-lyon1.fr/ontology/core#hasFlexibility">has flexibility</a></li>
-  <li><a href="#hasImportance" title="http://piirrite.univ-lyon1.fr/ontology/core#hasImportance">has importance</a></li>
-  <li><a href="#hasOperand" title="http://piirrite.univ-lyon1.fr/ontology/core#hasOperand">has operand</a></li>
-  <li><a href="#hasRequirement" title="http://piirrite.univ-lyon1.fr/ontology/core#hasRequirement">has requirement</a></li>
-  <li><a href="#hasTargetProperty" title="http://piirrite.univ-lyon1.fr/ontology/core#hasTargetProperty">has target property</a></li>
-  <li><a href="#hasTemporalValidity" title="http://piirrite.univ-lyon1.fr/ontology/core#hasTemporalValidity">has temporal validity window</a></li>
-  <li><a href="#passesBy" title="http://piirrite.univ-lyon1.fr/ontology/core#passesBy">passes by</a></li>
-  <li><a href="#usesOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#usesOperator">uses operator</a></li>
+  <li><a href="#contextualises" title="https://w3id.org/piirrite/core#contextualises">contextualises</a></li>
+  <li><a href="#hasAllowedValue" title="https://w3id.org/piirrite/core#hasAllowedValue">has allowed value</a></li>
+  <li><a href="#hasCondition" title="https://w3id.org/piirrite/core#hasCondition">has condition</a></li>
+  <li><a href="#hasDistanceFactor" title="https://w3id.org/piirrite/core#hasDistanceFactor">has distance factor</a></li>
+  <li><a href="#hasDistanceType" title="https://w3id.org/piirrite/core#hasDistanceType">has distance type</a></li>
+  <li><a href="#hasOperand" title="https://w3id.org/piirrite/core#hasOperand">has operand</a></li>
+  <li><a href="#hasOperator" title="https://w3id.org/piirrite/core#hasOperator">has operator</a></li>
+  <li><a href="#hasRequiredValue" title="https://w3id.org/piirrite/core#hasRequiredValue">has required value</a></li>
+  <li><a href="#hasRequirement" title="https://w3id.org/piirrite/core#hasRequirement">has requirement</a></li>
+  <li><a href="#hasTargetProperty" title="https://w3id.org/piirrite/core#hasTargetProperty">has target property</a></li>
+  <li><a href="#hasTemporalValidity" title="https://w3id.org/piirrite/core#hasTemporalValidity">has temporal validity window</a></li>
+  <li><a href="#isContextualisedBy" title="https://w3id.org/piirrite/core#isContextualisedBy">is contextualised by</a></li>
+  <li><a href="#passesBy" title="https://w3id.org/piirrite/core#passesBy">passes by</a></li>
  </ul>
+ <div class="entity" id="contextualises">
+  <h3>contextualises<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#contextualises</p>
+  <div class="comment">
+   <span class="markdown">Links an area of interest to an entity it passes its context on to (inverse of 'is contextualised by').</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#isContextualisedBy" title="https://w3id.org/piirrite/core#isContextualisedBy">is contextualised by</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="hasAllowedValue">
   <h3>has allowed value<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasAllowedValue</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasAllowedValue</p>
   <div class="comment">
    <span class="markdown">Links a saref property to the description of a value it can have.</span>
   </div>
@@ -429,7 +491,7 @@ This section provides details for each class and property defined by PIIRRITE Co
      has domain
     </dt>
     <dd>
-     <a href="https://saref.etsi.org/core/v4.1.1/Property" target="_blank" title="https://saref.etsi.org/core/v4.1.1/Property">Property</a> <sup class="type-c" title="class">c</sup>
+     <a href="https://saref.etsi.org/core/Property" target="_blank" title="https://saref.etsi.org/core/Property">Property</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -442,9 +504,9 @@ This section provides details for each class and property defined by PIIRRITE Co
  </div>
  <div class="entity" id="hasCondition">
   <h3>has condition<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasCondition</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasCondition</p>
   <div class="comment">
-   <span class="markdown">Links a requirement to a condition.</span>
+   <span class="markdown">Links a requirement to a condition. A requirement with several conditions is met if all of them are (implicit conjunction, like an AND composed condition of these conditions).</span>
   </div>
   <div class="description">
    <dl>
@@ -452,112 +514,140 @@ This section provides details for each class and property defined by PIIRRITE Co
      has domain
     </dt>
     <dd>
-     <a href="#Requirement" title="http://piirrite.univ-lyon1.fr/ontology/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="#Condition" title="http://piirrite.univ-lyon1.fr/ontology/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="hasDistanceFactor">
   <h3>has distance factor<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasDistanceFactor</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasDistanceFactor</p>
   <div class="comment">
    <span class="markdown">Links an atomic conditon to a distance factor.</span>
   </div>
   <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="#AtomicCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup>
+     <a href="#AtomicCondition" title="https://w3id.org/piirrite/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="#DistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
+     <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
  </div>
- <div class="entity" id="hasFlexibility">
-  <h3>has flexibility<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasFlexibility</p>
+ <div class="entity" id="hasDistanceType">
+  <h3>has distance type<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasDistanceType</p>
   <div class="comment">
-   <span class="markdown">Links a requirement to a float between 0 and 1 representing the level of flexibility needed for the matching with contextual environmental properties.</span>
+   <span class="markdown">Links a distance factor to the way the distance is computed: as the crow flies, along the paths, or through the 'passes by' relation.</span>
   </div>
   <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="#Requirement" title="http://piirrite.univ-lyon1.fr/ontology/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
+     <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="#Flexibility" title="http://piirrite.univ-lyon1.fr/ontology/core#Flexibility">Flexibility</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-   </dl>
-  </div>
- </div>
- <div class="entity" id="hasImportance">
-  <h3>has importance<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasImportance</p>
-  <div class="comment">
-   <span class="markdown">Links a requirement to its importance</span>
-  </div>
-  <div class="description">
-   <dl>
-    <dt>
-     has domain
-    </dt>
-    <dd>
-     <a href="#Requirement" title="http://piirrite.univ-lyon1.fr/ontology/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-    <dt>
-     has range
-    </dt>
-    <dd>
-     <a href="#Importance" title="http://piirrite.univ-lyon1.fr/ontology/core#Importance">Importance</a> <sup class="type-c" title="class">c</sup>
+     <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="hasOperand">
   <h3>has operand<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasOperand</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasOperand</p>
   <div class="comment">
    <span class="markdown">Links a composed condition to one of its operands.</span>
   </div>
   <div class="description">
+   <p><strong>has characteristics: </strong> asymmetric</p>
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="#ComposedCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#ComposedCondition">Composed condition</a> <sup class="type-c" title="class">c</sup>
+     <a href="#ComposedCondition" title="https://w3id.org/piirrite/core#ComposedCondition">Composed condition</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="#Condition" title="http://piirrite.univ-lyon1.fr/ontology/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasOperator">
+  <h3>has operator<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasOperator</p>
+  <div class="comment">
+   <span class="markdown">Links a condition to the operator to use for the matching with contextual environmental properties. By convention, the required value is the left operand and the actual value the right operand.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Condition" title="https://w3id.org/piirrite/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Operator" title="https://w3id.org/piirrite/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasRequiredValue">
+  <h3>has required value<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasRequiredValue</p>
+  <div class="comment">
+   <span class="markdown">Links a condition or a distance factor to the required value, compared to the actual value using the operator.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#AtomicCondition" title="https://w3id.org/piirrite/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="hasRequirement">
   <h3>has requirement<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasRequirement</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasRequirement</p>
   <div class="comment">
    <span class="markdown">Links a user profile to a requirement.</span>
   </div>
@@ -567,53 +657,55 @@ This section provides details for each class and property defined by PIIRRITE Co
      has domain
     </dt>
     <dd>
-     <a href="#UserProfile" title="http://piirrite.univ-lyon1.fr/ontology/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
+     <a href="#UserProfile" title="https://w3id.org/piirrite/core#UserProfile">User profile</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="#Requirement" title="http://piirrite.univ-lyon1.fr/ontology/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="hasTargetProperty">
   <h3>has target property<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasTargetProperty</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasTargetProperty</p>
   <div class="comment">
    <span class="markdown">Links a condition to the contextual property to which it relates.</span>
   </div>
   <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="#AtomicCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup>
+     <a href="#AtomicCondition" title="https://w3id.org/piirrite/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="https://saref.etsi.org/core/v4.1.1/Property" target="_blank" title="https://saref.etsi.org/core/v4.1.1/Property">Property</a> <sup class="type-c" title="class">c</sup>
+     <a href="https://saref.etsi.org/core/Property" target="_blank" title="https://saref.etsi.org/core/Property">Property</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="hasTemporalValidity">
   <h3>has temporal validity window<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasTemporalValidity</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasTemporalValidity</p>
   <div class="comment">
    <span class="markdown">Links a saref property value to its temporal validity window, i.e. the temporal interval during which the value is considered valid. If the temporal validity window isn't specified, it is considered eternal.</span>
   </div>
   <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="https://saref.etsi.org/core/v4.1.1/PropertyValue" target="_blank" title="https://saref.etsi.org/core/v4.1.1/PropertyValue">Property Value</a> <sup class="type-c" title="class">c</sup>
+     <a href="#https://saref.etsi.org/core/PropertyValue" title="https://saref.etsi.org/core/PropertyValue">Property Value</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -624,9 +716,44 @@ This section provides details for each class and property defined by PIIRRITE Co
    </dl>
   </div>
  </div>
+ <div class="entity" id="isContextualisedBy">
+  <h3>is contextualised by<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#isContextualisedBy</p>
+  <div class="comment">
+   <span class="markdown">Links an entity to an area of interest whose context it inherits: its geometry lies within the area or crosses its interior (DE-9IM matrix T********). The link is a particular case of geo:sfIntersects. It is materialised in the knowledge graph; the derivation rule (SPARQL CONSTRUCT, GeoSPARQL geof:relate) is published with the ontology and states which areas carry a context. Interpretation: any entity contextualised by an area inherits the property values of that area (the area's saref:hasPropertyValue), so that a condition is evaluated on the entity's own values and on its inherited values (in SPARQL, the path piirrite:isContextualisedBy/saref:hasPropertyValue). Inherited values are not materialised. Choosing the value that applies when several do (own or inherited value, several areas, validity windows) belongs to the application layer: it is a non-monotonic rule, which OWL cannot express.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.opengis.net/ont/geosparql#sfIntersects" target="_blank" title="http://www.opengis.net/ont/geosparql#sfIntersects">sf Intersects</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="https://saref.etsi.org/core/FeatureOfInterest" target="_blank" title="https://saref.etsi.org/core/FeatureOfInterest">Feature Of Interest</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#AreaOfInterest" title="https://w3id.org/piirrite/core#AreaOfInterest">Area of Interest</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     is inverse of
+    </dt>
+    <dd>
+     <a href="#contextualises" title="https://w3id.org/piirrite/core#contextualises">contextualises</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="passesBy">
   <h3>passes by<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#passesBy</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#passesBy</p>
   <div class="comment">
    <span class="markdown">Links a navigable path to a point of interest it passes by</span>
   </div>
@@ -636,36 +763,13 @@ This section provides details for each class and property defined by PIIRRITE Co
      has domain
     </dt>
     <dd>
-     <a href="#DistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#NavigablePath" title="http://piirrite.univ-lyon1.fr/ontology/core#NavigablePath">Navigable path</a> <sup class="type-c" title="class">c</sup>
+     <a href="#DistanceFactor" title="https://w3id.org/piirrite/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#NavigablePath" title="https://w3id.org/piirrite/core#NavigablePath">Navigable path</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="#PointOfInterest" title="http://piirrite.univ-lyon1.fr/ontology/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-   </dl>
-  </div>
- </div>
- <div class="entity" id="usesOperator">
-  <h3>uses operator<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#usesOperator</p>
-  <div class="comment">
-   <span class="markdown">Links a condition to the operator to use for the matching with contextual environmental properties.</span>
-  </div>
-  <div class="description">
-   <dl>
-    <dt>
-     has domain
-    </dt>
-    <dd>
-     <a href="#Condition" title="http://piirrite.univ-lyon1.fr/ontology/core#Condition">Condition</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-    <dt>
-     has range
-    </dt>
-    <dd>
-     <a href="#Operator" title="http://piirrite.univ-lyon1.fr/ontology/core#Operator">Operator</a> <sup class="type-c" title="class">c</sup>
+     <a href="#PointOfInterest" title="https://w3id.org/piirrite/core#PointOfInterest">Point of Interest</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -673,61 +777,63 @@ This section provides details for each class and property defined by PIIRRITE Co
 </div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
  <h3 id="dataproperties-headline" class="list">Data Properties</h3>
  <ul class="hlist">
-  <li><a href="#hasDistanceType" title="http://piirrite.univ-lyon1.fr/ontology/core#hasDistanceType">has distance type</a></li>
-  <li><a href="#hasRequiredValue" title="http://piirrite.univ-lyon1.fr/ontology/core#hasRequiredValue">has required value</a></li>
-  <li><a href="#hasValue" title="http://piirrite.univ-lyon1.fr/ontology/core#hasValue">has value</a></li>
+  <li><a href="#hasFlexibility" title="https://w3id.org/piirrite/core#hasFlexibility">has flexibility</a></li>
+  <li><a href="#hasImportance" title="https://w3id.org/piirrite/core#hasImportance">has importance</a></li>
+  <li><a href="#hasValue" title="https://w3id.org/piirrite/core#hasValue">has value</a></li>
  </ul>
- <div class="entity" id="hasDistanceType">
-  <h3>has distance type<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasDistanceType</p>
+ <div class="entity" id="hasFlexibility">
+  <h3>has flexibility<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasFlexibility</p>
   <div class="comment">
-   <span class="markdown">Links a distance factor to the way it is computed, e.g. from bird flight, by following humain pathways, by using the 'passes by' property.</span>
+   <span class="markdown">Links a requirement to its flexibility: a real number between 0 and 1 representing the tolerance allowed when matching contextual environmental properties. A plain literal, without a wrapper: a flexibility carries nothing besides its value.</span>
   </div>
   <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="#DistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+     <a href="FlexibilityLevel" title="https://w3id.org/piirrite/core#FlexibilityLevel">Flexibility level</a> <sup class="type-ep" title="external property">ep</sup>
     </dd>
    </dl>
   </div>
  </div>
- <div class="entity" id="hasRequiredValue">
-  <h3>has required value<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasRequiredValue</p>
+ <div class="entity" id="hasImportance">
+  <h3>has importance<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasImportance</p>
   <div class="comment">
-   <span class="markdown">Links a condition to a value that is considered valid.</span>
+   <span class="markdown">Links a requirement to its importance: a real number between 0 and 1, or INF if the requirement must be met when generating itineraries. A plain literal, without a wrapper: an importance carries nothing besides its value.</span>
   </div>
   <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="#AtomicCondition" title="http://piirrite.univ-lyon1.fr/ontology/core#AtomicCondition">Atomic condition</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DistanceFactor" title="http://piirrite.univ-lyon1.fr/ontology/core#DistanceFactor">Distance factor</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Requirement" title="https://w3id.org/piirrite/core#Requirement">Requirement</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
-     <a href="http://www.w3.org/2001/XMLSchema#anySimpleType" target="_blank" title="http://www.w3.org/2001/XMLSchema#anySimpleType">any Simple Type</a>
+     <a href="ImportanceLevel" title="https://w3id.org/piirrite/core#ImportanceLevel">Importance level</a> <sup class="type-ep" title="external property">ep</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="hasValue">
   <h3>has value<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#hasValue</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#hasValue</p>
   <div class="comment">
-   <span class="markdown">Links a value wrapper to its value.</span>
+   <span class="markdown">Links a required value to its value, a scalar literal (number, boolean or text). A required value may carry several of them (set of values, for the IN operator).</span>
   </div>
   <div class="description">
    <dl>
@@ -735,7 +841,13 @@ This section provides details for each class and property defined by PIIRRITE Co
      has domain
     </dt>
     <dd>
-     <a href="#Flexibility" title="http://piirrite.univ-lyon1.fr/ontology/core#Flexibility">Flexibility</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Importance" title="http://piirrite.univ-lyon1.fr/ontology/core#Importance">Importance</a> <sup class="type-c" title="class">c</sup>
+     <a href="#RequiredValue" title="https://w3id.org/piirrite/core#RequiredValue">Required value</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="ScalarValue" title="https://w3id.org/piirrite/core#ScalarValue">Scalar value</a> <sup class="type-ep" title="external property">ep</sup>
     </dd>
    </dl>
   </div>
@@ -743,82 +855,146 @@ This section provides details for each class and property defined by PIIRRITE Co
 </div><div xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
  <h3 id="namedindividuals" class="list">Named Individuals</h3>
  <ul class="hlist">
-  <li><a href="#AND" title="http://piirrite.univ-lyon1.fr/ontology/core#AND">and</a></li>
-  <li><a href="#EQUALS" title="http://piirrite.univ-lyon1.fr/ontology/core#EQUALS">equals</a></li>
-  <li><a href="#GREATER_THAN" title="http://piirrite.univ-lyon1.fr/ontology/core#GREATER_THAN">greater than</a></li>
-  <li><a href="#LESSER_THAN" title="http://piirrite.univ-lyon1.fr/ontology/core#LESSER_THAN">less than</a></li>
-  <li><a href="#NOT" title="http://piirrite.univ-lyon1.fr/ontology/core#NOT">not</a></li>
-  <li><a href="#OR" title="http://piirrite.univ-lyon1.fr/ontology/core#OR">or</a></li>
+  <li><a href="#ALONG_PATHS" title="https://w3id.org/piirrite/core#ALONG_PATHS">along paths</a></li>
+  <li><a href="#AND" title="https://w3id.org/piirrite/core#AND">and</a></li>
+  <li><a href="#STRAIGHT_LINE" title="https://w3id.org/piirrite/core#STRAIGHT_LINE">as the crow flies</a></li>
+  <li><a href="#EQUALS" title="https://w3id.org/piirrite/core#EQUALS">equals</a></li>
+  <li><a href="#GREATER_THAN" title="https://w3id.org/piirrite/core#GREATER_THAN">greater than</a></li>
+  <li><a href="#IN" title="https://w3id.org/piirrite/core#IN">in</a></li>
+  <li><a href="#LESS_THAN" title="https://w3id.org/piirrite/core#LESS_THAN">less than</a></li>
+  <li><a href="#NOT" title="https://w3id.org/piirrite/core#NOT">not</a></li>
+  <li><a href="#OR" title="https://w3id.org/piirrite/core#OR">or</a></li>
+  <li><a href="#PASSES_BY" title="https://w3id.org/piirrite/core#PASSES_BY">passes by</a></li>
  </ul>
- <div class="entity" id="AND">
-  <h3>and<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#AND</p>
+ <div class="entity" id="ALONG_PATHS">
+  <h3>along paths<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#ALONG_PATHS</p>
+  <div class="comment">
+   <span class="markdown">Distance along the navigation graph (shortest path over the navigable paths).</span>
+  </div>
   <dl class="description">
    <dt>
     belongs to
    </dt>
    <dd>
-    <a href="#LogicalOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AND">
+  <h3>and<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#AND</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#LogicalOperator" title="https://w3id.org/piirrite/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="STRAIGHT_LINE">
+  <h3>as the crow flies<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#STRAIGHT_LINE</p>
+  <div class="comment">
+   <span class="markdown">Straight-line (as the crow flies) distance between geometries (geof:distance, in metres).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="EQUALS">
   <h3>equals<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#EQUALS</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#EQUALS</p>
   <dl class="description">
    <dt>
     belongs to
    </dt>
    <dd>
-    <a href="#ComparisonOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ComparisonOperator" title="https://w3id.org/piirrite/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="GREATER_THAN">
   <h3>greater than<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#GREATER_THAN</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#GREATER_THAN</p>
   <dl class="description">
    <dt>
     belongs to
    </dt>
    <dd>
-    <a href="#ComparisonOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ComparisonOperator" title="https://w3id.org/piirrite/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
- <div class="entity" id="LESSER_THAN">
-  <h3>less than<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#LESSER_THAN</p>
+ <div class="entity" id="IN">
+  <h3>in<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#IN</p>
+  <div class="comment">
+   <span class="markdown">The actual value belongs to the set of required values.</span>
+  </div>
   <dl class="description">
    <dt>
     belongs to
    </dt>
    <dd>
-    <a href="#ComparisonOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ComparisonOperator" title="https://w3id.org/piirrite/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LESS_THAN">
+  <h3>less than<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#LESS_THAN</p>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#ComparisonOperator" title="https://w3id.org/piirrite/core#ComparisonOperator">Comparison operator</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="NOT">
   <h3>not<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#NOT</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#NOT</p>
   <dl class="description">
    <dt>
     belongs to
    </dt>
    <dd>
-    <a href="#LogicalOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#LogicalOperator" title="https://w3id.org/piirrite/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="OR">
   <h3>or<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://piirrite.univ-lyon1.fr/ontology/core#OR</p>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#OR</p>
   <dl class="description">
    <dt>
     belongs to
    </dt>
    <dd>
-    <a href="#LogicalOperator" title="http://piirrite.univ-lyon1.fr/ontology/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
+    <a href="#LogicalOperator" title="https://w3id.org/piirrite/core#LogicalOperator">Logical operator</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PASSES_BY">
+  <h3>passes by<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/piirrite/core#PASSES_BY</p>
+  <div class="comment">
+   <span class="markdown">Zero distance when the navigable path passes by the point of interest (piirrite:passesBy); the distance factor then has no required value.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#DistanceType" title="https://w3id.org/piirrite/core#DistanceType">Distance type</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -829,5 +1005,6 @@ This section provides details for each class and property defined by PIIRRITE Co
 <sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
 <sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
 <sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+<sup class="type-ep" title="External Properties">ep</sup>: External Properties
 </div>
 </div>
