@@ -1,7 +1,7 @@
-# XCQ_C5. Quels concepts du vocabulaire n'ont pas de libellé en français et en anglais ?
-# Which vocabulary concepts lack a French and an English label?
-# Vérifie : Le vocabulaire doit s'afficher dans les deux langues d'OPALE (propriétés curées, valeurs admises, types d'entité).
-# attendu : lignes = 0
+# XCQ_C5. Which vocabulary concepts lack a French and an English label?
+# Quels concepts du vocabulaire n'ont pas de libellé en français et en anglais ?
+# Checks: The vocabulary must be displayable in both languages of OPALE (curated properties, allowed values, entity kinds).
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -25,7 +25,7 @@ SELECT ?concept
 FROM <https://w3id.org/piirrite/vocabulary>
 WHERE {
     ?concept a skos:Concept .
-    FILTER NOT EXISTS { ?concept skos:editorialNote ?note }   # propriétés non curées : voir XCQ_C3
+    FILTER NOT EXISTS { ?concept skos:editorialNote ?note }   # uncurated properties: see XCQ_C3
     FILTER (NOT EXISTS { ?concept skos:prefLabel ?fr . FILTER (lang(?fr) = "fr") }
             || NOT EXISTS { ?concept skos:prefLabel ?en . FILTER (lang(?en) = "en") })
 }

@@ -1,7 +1,7 @@
-# XCQ_B8. Quelles zones de toilettes ne sont ni traversées par une arête ni ne contiennent d'arête ?
-# Which toilet areas are neither crossed by an edge nor contain one?
-# Vérifie : 218 des 231 toilettes sont des zones, que passesBy (vers des points) ne relie pas : comment les atteindre ?
-# attendu : informatif
+# XCQ_B8. Which toilet areas are neither crossed by an edge nor contain one?
+# Quelles zones de toilettes ne sont ni traversées par une arête ni ne contiennent d'arête ?
+# Checks: 218 of the 231 toilets are areas, which passesBy (towards points) does not connect: how can they be reached?
+# expected: informative
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

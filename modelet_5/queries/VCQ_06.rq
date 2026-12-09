@@ -1,11 +1,11 @@
-# VCQ_6. Quels chemins navigables traversent la zone au pollen le plus intense le 1er mai 2026 ?
-# Which navigable paths pass through the area with the highest pollen levels on May 1st, 2026?
-# (correction de l'ancienne requête : une zone compte si le 1er mai est DANS sa fenêtre de validité, et pas seulement
-# si une de ses bornes tombe ce jour-là ; la traversée utilise les liens geo:sfIntersects calculés à l'assemblage,
-# recoupés avec la fonction geof:sfIntersects par VCQ_06b)
-# Réponse attendue sur les données actuelles : aucune zone. La fin d'une fenêtre est exclue (pollen.csv : début +
-# durée en jours) et la fenêtre du 17 avril (14 jours) s'arrête le 30 avril inclus ; l'ancienne requête ne trouvait
-# une zone que parce qu'une borne tombait le 1er mai.
+# VCQ_6. Which navigable paths pass through the area with the highest pollen levels on May 1st, 2026?
+# Quels chemins navigables traversent la zone au pollen le plus intense le 1er mai 2026 ?
+# (fix of the former query: an area counts if 1 May is WITHIN its validity window, not only if one of its bounds falls
+# on that day; crossing uses the geo:sfIntersects links computed during assembly, cross-checked with the function
+# geof:sfIntersects by VCQ_06b)
+# Expected answer on the current data: no area. The end of a window is excluded (pollen.csv: begin + duration in
+# days) and the window of 17 April (14 days) stops on 30 April included; the former query only found an area because
+# one bound fell on 1 May.
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

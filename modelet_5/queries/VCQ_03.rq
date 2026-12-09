@@ -1,6 +1,6 @@
-# VCQ_3. Quelles zones d'intérêt sont accessibles en fauteuil roulant ?
-# Which areas of interest are wheelchair-accessible?
-# (la valeur est la notation OSM de l'énumération Wheelchair : « yes » ou « designated »)
+# VCQ_3. Which areas of interest are wheelchair-accessible?
+# Quelles zones d'intérêt sont accessibles en fauteuil roulant ?
+# (the value is the OSM notation of the Wheelchair enumeration: "yes" or "designated")
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -9,14 +9,14 @@ PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?aoi ?label ?wheelchair
 FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
-    # des valeurs de Wheelchair vers les zones ; le type est vérifié par FILTER EXISTS, car rdflib partirait sinon de
-    # toutes les zones du campus (200 s au lieu de 2 s ; sans effet sur Fuseki)
+    # from the Wheelchair values to the areas; the type is checked with FILTER EXISTS, since rdflib would otherwise
+    # start from every area of the campus (200 s instead of 2 s; no effect on Fuseki)
     ?pv saref:isValueOfProperty pcv:Wheelchair ;
         saref:hasValue ?wheelchair .
     FILTER (?wheelchair IN ("yes", "designated"))
     ?aoi saref:hasPropertyValue ?pv .
     FILTER EXISTS { ?aoi a piirrite:AreaOfInterest }
     ?aoi rdfs:label ?label .
-    FILTER (lang(?label) IN ("fr", ""))   # nom propre sans langue, ou libellé FR
+    FILTER (lang(?label) IN ("fr", ""))   # proper name without a language, or FR label
 }
 ORDER BY ?label

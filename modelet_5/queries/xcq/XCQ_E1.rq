@@ -1,7 +1,7 @@
-# XCQ_E1. Quelles conditions atomiques, et sur quelles propriétés, composent l'arbre d'une exigence ?
-# Which atomic conditions, on which properties, make up the tree of a requirement?
-# Vérifie : La descente dans l'arbre d'une Condition partagée jusqu'aux feuilles (exigence « sans escalier » du profil A).
-# attendu : lignes = 2
+# XCQ_E1. Which atomic conditions, on which properties, make up the tree of a requirement?
+# Quelles conditions atomiques, et sur quelles propriétés, composent l'arbre d'une exigence ?
+# Checks: Going down the tree of a shared Condition to its leaves (requirement "no stairs" of profile A).
+# expected: rows = 2
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

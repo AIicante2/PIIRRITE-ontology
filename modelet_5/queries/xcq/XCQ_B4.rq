@@ -1,7 +1,7 @@
-# XCQ_B4. Combien d'arêtes sont atteignables depuis une arête donnée ?
-# How many edges can be reached from a given edge?
-# Vérifie : La connexité du graphe (composante principale à 97 % en 2.6), par fermeture de geo:sfTouches.
-# attendu : ?reachable >= 7500
+# XCQ_B4. How many edges can be reached from a given edge?
+# Combien d'arêtes sont atteignables depuis une arête donnée ?
+# Checks: The connectivity of the graph (main component at 97 % when the graph was built), by closure of geo:sfTouches.
+# expected: ?reachable >= 7500
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

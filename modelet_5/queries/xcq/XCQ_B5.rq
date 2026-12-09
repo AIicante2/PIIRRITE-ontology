@@ -1,7 +1,7 @@
-# XCQ_B5. Quelles arêtes changent d'étage sans être un escalier ni un ascenseur ?
-# Which edges change floor without being stairs or an elevator?
-# Vérifie : La cohérence des étages : seules les liaisons verticales devraient porter plusieurs valeurs de Level.
-# attendu : lignes = 0
+# XCQ_B5. Which edges change floor without being stairs or an elevator?
+# Quelles arêtes changent d'étage sans être un escalier ni un ascenseur ?
+# Checks: The consistency of levels: only vertical connections should carry several Level values.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -29,7 +29,7 @@ WHERE {
     ?low saref:isValueOfProperty pcv:Level ; saref:hasValue ?l1 .
     ?high saref:isValueOfProperty pcv:Level ; saref:hasValue ?l2 .
     FILTER (?l1 < ?l2)
-    # MINUS plutôt que FILTER NOT EXISTS : sur toutes les arêtes, pyoxigraph s'enlise dans ce dernier
+    # MINUS rather than FILTER NOT EXISTS: over all the edges, pyoxigraph gets bogged down in the latter
     MINUS {
         ?edge saref:hasPropertyValue ?v .
         ?v saref:isValueOfProperty ?p ;

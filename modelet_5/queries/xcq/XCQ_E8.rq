@@ -1,7 +1,7 @@
-# XCQ_E8. Quels profils partagent au moins une Condition avec un profil donné ?
-# Which profiles share at least one Condition with a given profile?
-# Vérifie : La proximité entre profils, par les Conditions partagées (profil A).
-# attendu : lignes = 1
+# XCQ_E8. Which profiles share at least one Condition with a given profile?
+# Quels profils partagent au moins une Condition avec un profil donné ?
+# Checks: Proximity between profiles, through shared Conditions (profile A).
+# expected: rows = 1
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

@@ -1,7 +1,7 @@
-# XCQ_F2. Quelles arêtes satisfont un arbre complet, NOT(OR(voie en escalier, escalier intérieur)) ?
-# Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
-# Vérifie : Ce que le compilateur (étape 4) générera pour un arbre. Monde ouvert : une arête sans valeur pour la propriété visée satisfait le NOT (à trancher pour le compilateur).
-# attendu : ?satisfying = 7823
+# XCQ_F2. Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
+# Quelles arêtes satisfont un arbre complet, NOT(OR(voie en escalier, escalier intérieur)) ?
+# Checks: What a compiler of requirements generates for a tree. Open world: an edge without a value for the target property satisfies the NOT.
+# expected: ?satisfying = 7823
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -26,7 +26,7 @@ FROM <https://w3id.org/piirrite/graph/rules>
 FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     ?edge a piirrite:NavigablePath .
-    # MINUS : voir XCQ_B1 ; le NOT retire les arêtes où l'une des feuilles du OR est vraie
+    # MINUS: see XCQ_B1; the NOT removes the edges where one of the leaves of the OR is true
     MINUS {
         rule:no-stairs piirrite:hasOperator piirrite:NOT ;
                        piirrite:hasOperand ?or .

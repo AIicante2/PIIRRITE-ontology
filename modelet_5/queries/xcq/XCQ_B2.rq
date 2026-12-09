@@ -1,7 +1,7 @@
-# XCQ_B2. La relation geo:sfTouches entre arêtes est-elle symétrique ?
-# Is the geo:sfTouches relation between edges symmetric?
-# Vérifie : Un graphe de navigation non orienté : si a touche b, b touche a.
-# attendu : lignes = 0
+# XCQ_B2. Is the geo:sfTouches relation between edges symmetric?
+# La relation geo:sfTouches entre arêtes est-elle symétrique ?
+# Checks: An undirected navigation graph: if a touches b, b touches a.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

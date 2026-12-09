@@ -1,8 +1,8 @@
-# XCQ_G1. Sous quelle licence chaque entité est-elle publiée ?
-# Under which licence is each entity published?
-# Vérifie : La licence est portée par le graphe nommé (graph/environment : ODbL, car il contient des données OSM).
-# attendu : lignes = 1
-# attendu : ?licence = <https://opendatacommons.org/licenses/odbl/1-0/>
+# XCQ_G1. Under which licence is each entity published?
+# Sous quelle licence chaque entité est-elle publiée ?
+# Checks: The licence is carried by the named graph (graph/environment: ODbL, since it contains OSM data).
+# expected: rows = 1
+# expected: ?licence = <https://opendatacommons.org/licenses/odbl/1-0/>
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

@@ -1,7 +1,6 @@
-# VCQ_2. Quels chemins navigables passent par un point d'intérêt donné ?
-# Which navigable paths pass by a given point of interest of the campus?
-# (point choisi : le premier distributeur automatique par IRI ; une arête « passe par » un point situé à 5 m au
-# plus, au même étage)
+# VCQ_2. Which navigable paths pass by a given point of interest of the campus?
+# Quels chemins navigables passent par un point d'intérêt donné ?
+# (chosen point: the first vending machine by IRI; an edge "passes by" a point at most 5 m away, on the same level)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -23,6 +22,6 @@ WHERE {
     ?path a piirrite:NavigablePath ;
           piirrite:passesBy ?poi ;
           rdfs:label ?pathLabel .
-    FILTER (lang(?poiLabel) IN ("fr", "") && lang(?pathLabel) IN ("fr", ""))   # nom propre sans langue, ou libellé FR
+    FILTER (lang(?poiLabel) IN ("fr", "") && lang(?pathLabel) IN ("fr", ""))   # proper name without a language, or FR label
     OPTIONAL { ?path geo:hasGeometry/geo:asWKT ?wkt }
 }

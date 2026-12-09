@@ -1,7 +1,7 @@
-# XCQ_A3. Combien d'entités y a-t-il à chaque étage d'un bâtiment donné (Lippmann) ?
-# How many entities are there on each floor of a given building (Lippmann)?
-# Vérifie : L'inclusion combinée à l'étage (Level décimal) : la base des questions « au rez-de-chaussée du bâtiment X ».
-# attendu : lignes >= 2
+# XCQ_A3. How many entities are there on each floor of a given building (Lippmann)?
+# Combien d'entités y a-t-il à chaque étage d'un bâtiment donné (Lippmann) ?
+# Checks: Containment combined with the level (decimal Level): the basis of questions such as "on the ground floor of building X".
+# expected: rows >= 2
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

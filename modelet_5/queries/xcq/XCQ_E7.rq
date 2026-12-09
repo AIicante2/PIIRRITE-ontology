@@ -1,7 +1,7 @@
-# XCQ_E7. Quelles conditions composées ont un nombre d'opérandes contraire à leur opérateur ?
-# Which composed conditions have a number of operands contrary to their operator?
-# Vérifie : NOT a un opérande, AND et OR deux (la TBox admet 1 ou 2 sans les distinguer).
-# attendu : lignes = 0
+# XCQ_E7. Which composed conditions have a number of operands contrary to their operator?
+# Quelles conditions composées ont un nombre d'opérandes contraire à leur opérateur ?
+# Checks: NOT has one operand, AND and OR two (the TBox allows 1 or 2 without telling them apart).
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

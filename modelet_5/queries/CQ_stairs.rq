@@ -1,6 +1,6 @@
-# Question de test : combien d'arêtes du graphe de navigation sont des escaliers ou des ascenseurs, et sous quelle
-# forme ? (les liaisons verticales portent Indoor = stairs, les escaliers extérieurs Highway = steps :
-# une Condition « escalier » doit viser les deux)
+# Test question: how many edges of the navigation graph are stairs or elevators, and in which form?
+# Question de test : combien d'arêtes du graphe de navigation sont des escaliers ou des ascenseurs, et sous quelle forme ?
+# (vertical connections carry Indoor = stairs, outdoor stairs Highway = steps: a "stairs" Condition must target both)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

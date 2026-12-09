@@ -1,7 +1,7 @@
-# XCQ_C6. Une valeur se rapporte-t-elle à zéro ou deux propriétés, ou a-t-elle deux fenêtres de validité ?
-# Does any value refer to zero or two properties, or have two validity windows?
-# Vérifie : RCQ_3 et RCQ_4, ajoutées à la TBox le 2026-11-12.
-# attendu : ask = faux
+# XCQ_C6. Does any value refer to zero or two properties, or have two validity windows?
+# Une valeur se rapporte-t-elle à zéro ou deux propriétés, ou a-t-elle deux fenêtres de validité ?
+# Checks: RCQ_3 and RCQ_4, axioms of the TBox.
+# expected: ask = false
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

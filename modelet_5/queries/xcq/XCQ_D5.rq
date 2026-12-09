@@ -1,7 +1,7 @@
-# XCQ_D5. Quelles arêtes traversent une zone de pollen d'intensité supérieure à 0,5 le 20 avril 2026 ?
-# Which edges cross a pollen area with an intensity above 0.5 on 20 April 2026?
-# Vérifie : VCQ_06 généralisée à un seuil : fenêtres valides ce jour-là (fin exclue) et liens arête → zone de 2.7.
-# attendu : lignes = 2
+# XCQ_D5. Which edges cross a pollen area with an intensity above 0.5 on 20 April 2026?
+# Quelles arêtes traversent une zone de pollen d'intensité supérieure à 0,5 le 20 avril 2026 ?
+# Checks: VCQ_06 generalised to a threshold: windows valid on that day (end excluded) and the edge → zone links computed at assembly.
+# expected: rows = 2
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

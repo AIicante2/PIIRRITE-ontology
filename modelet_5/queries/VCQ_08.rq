@@ -1,5 +1,5 @@
-# VCQ_8. Quelle est la flexibilité moyenne de toutes les exigences de tous les profils ?
-# What is the average flexibility over all requirements of all users?
+# VCQ_8. What is the average flexibility over all requirements of all users?
+# Quelle est la flexibilité moyenne de toutes les exigences de tous les profils ?
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 
 SELECT (COUNT(?requirement) AS ?requirements) (AVG(?flexibility) AS ?averageFlexibility)

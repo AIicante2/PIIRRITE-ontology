@@ -1,7 +1,7 @@
-# XCQ_G3. Quelle est la date de la dernière modification de chaque jeu de données, et de sa génération ?
-# When was each dataset last modified, and generated?
-# Vérifie : La fraîcheur des sources (dump OSM figé, D2) et la date d'assemblage.
-# attendu : lignes >= 4
+# XCQ_G3. When was each dataset last modified, and generated?
+# Quelle est la date de la dernière modification de chaque jeu de données, et de sa génération ?
+# Checks: The freshness of the sources (frozen OSM dump) and the assembly date.
+# expected: rows >= 4
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

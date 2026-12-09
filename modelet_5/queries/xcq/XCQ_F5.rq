@@ -1,7 +1,7 @@
-# XCQ_F5. Avec un facteur de distance, quels bancs sont à moins de 50 m d'une arête donnée ?
-# With a distance factor, which benches are less than 50 m from a given edge?
-# Vérifie : Le facteur de distance « à vol d'oiseau » de « banc à proximité » (50 GREATER_THAN distance), par geof:distance.
-# attendu : lignes >= 1
+# XCQ_F5. With a distance factor, which benches are less than 50 m from a given edge?
+# Avec un facteur de distance, quels bancs sont à moins de 50 m d'une arête donnée ?
+# Checks: The "as the crow flies" distance factor of "bench nearby" (50 GREATER_THAN distance), with geof:distance.
+# expected: rows >= 1
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

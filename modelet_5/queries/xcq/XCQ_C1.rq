@@ -1,7 +1,7 @@
-# XCQ_C1. Quelle est la distribution des valeurs de Highway sur les arêtes ?
-# What is the distribution of Highway values over the edges?
-# Vérifie : La lecture d'une propriété d'énumération, base des Conditions sur le type de voie.
-# attendu : lignes >= 5
+# XCQ_C1. What is the distribution of Highway values over the edges?
+# Quelle est la distribution des valeurs de Highway sur les arêtes ?
+# Checks: Reading an enumeration property, the basis of Conditions on the type of way.
+# expected: rows >= 5
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

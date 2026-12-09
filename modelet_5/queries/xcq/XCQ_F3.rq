@@ -1,7 +1,7 @@
-# XCQ_F3. Pour un profil, quelles arêtes enfreignent une exigence obligatoire ?
-# For a profile, which edges break a mandatory requirement?
-# Vérifie : Les arêtes interdites (importance INF) du profil A : celles où « escalier » est vrai, complément de XCQ_F2.
-# attendu : ?forbidden = 273
+# XCQ_F3. For a profile, which edges break a mandatory requirement?
+# Pour un profil, quelles arêtes enfreignent une exigence obligatoire ?
+# Checks: The forbidden edges (importance INF) of profile A: those where "stairs" is true, complement of XCQ_F2.
+# expected: ?forbidden = 273
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -30,7 +30,7 @@ WHERE {
     ?requirement piirrite:hasImportance ?importance ;
                  piirrite:hasCondition ?root .
     FILTER (?importance = "INF"^^xsd:double)
-    # forme traitée ici : NOT( feuilles EQUALS, éventuellement sous un OR ) ; le compilateur généralisera
+    # form handled here: NOT( EQUALS leaves, possibly under an OR ); a compiler generalises it
     ?root piirrite:hasOperator piirrite:NOT ;
           piirrite:hasOperand/piirrite:hasOperand* ?leaf .
     ?leaf a piirrite:AtomicCondition ;

@@ -1,7 +1,7 @@
-# VCQ_5. A-t-il plu sur le campus pendant les deux derniers jours ?
-# Has it rained on the campus during the past two days?
-# (« aujourd'hui » = 9 juin 2026, heure de Paris, comme dans l'ancienne requête ; une fenêtre de validité compte si
-# elle chevauche les deux jours ; les bornes sont des xsd:dateTimeStamp, avec fuseau horaire)
+# VCQ_5. Has it rained on the campus during the past two days?
+# A-t-il plu sur le campus pendant les deux derniers jours ?
+# ("today" = 9 June 2026, Paris time, as in the former query; a validity window counts if it overlaps the two days;
+# the bounds are xsd:dateTimeStamp, with a time zone)
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
 PREFIX piirrite: <https://w3id.org/piirrite/core#>

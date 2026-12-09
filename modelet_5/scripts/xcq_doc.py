@@ -1,8 +1,8 @@
-"""Écrit `Competency Questions/XCQs.md` à partir des en-têtes des requêtes `modelet_5/queries/xcq/XCQ_*.rq`.
+"""Writes `Competency Questions/XCQs.md` from the headers of the queries `modelet_5/queries/xcq/XCQ_*.rq`.
 
-Les requêtes sont la seule source : question (FR, EN), ce qu'elle vérifie, réponse attendue (`# attendu : …`).
+The queries are the only source: question (EN, FR), what it checks, expected answer (`# expected: …`).
 
-Usage, depuis la racine du dépôt :
+Usage, from the root of the repository:
   python -m modelet_5.scripts.xcq_doc
 """
 from pathlib import Path
@@ -15,36 +15,35 @@ OUT = MODELET.parent / 'Competency Questions' / 'XCQs.md'
 
 GROUPS = {
     'A': ('Entities and geometry', 'Entités et géométrie'),
-    'B': ('Navigation graph', 'Graphe de navigation (D1 : le graphe vit dans le KG)'),
+    'B': ('Navigation graph', 'Graphe de navigation'),
     'C': ('Property values and vocabulary', 'Valeurs de propriété et vocabulaire'),
     'D': ('Time and context', 'Temps et contexte dynamique'),
     'E': ('Requirements and shared Conditions', 'Exigences et Conditions partagées (jeu d’essai)'),
-    'F': ('Matching requirements with the environment', 'Rencontre exigences × environnement (compilateur)'),
+    'F': ('Matching requirements with the environment', 'Rencontre exigences × environnement'),
     'G': ('Provenance and metadata', 'Provenance et métadonnées'),
 }
 
 lines = [
     '# Extended validation competency questions (XCQ)',
     '',
-    'Ce fichier est **généré** à partir des en-têtes des requêtes `modelet_5/queries/xcq/XCQ_*.rq` : modifier les',
-    'requêtes, puis régénérer. Les XCQ vivent à côté des questions de compétence de l’article (`CQs.md` : SCQ, RCQ,',
-    'VCQ, FCQ) sans les remplacer. Elles sont plus exhaustives et **chacune porte sa réponse attendue** :',
-    '`modelet_5/scripts/validation.py` les exécute (pyoxigraph, clauses FROM gardées comme pour Fuseki) et rend un',
-    'verdict réussi / échec / informatif.',
+    'This file is **generated** from the headers of the queries `modelet_5/queries/xcq/XCQ_*.rq`: edit the queries,',
+    'then regenerate it. The XCQs live next to the competency questions of the paper (`CQs.md`: SCQ, RCQ, VCQ, FCQ)',
+    'without replacing them. They are more exhaustive and **each one carries its expected answer**:',
+    '`modelet_5/scripts/validation.py` runs them (pyoxigraph, FROM clauses kept as for Fuseki) and gives a verdict:',
+    'pass, fail or informative. Each question is given in English, then in French.',
     '',
-    'Règles de réponse attendue (lignes `# attendu :` de chaque requête) :',
-    '- `lignes = n`, `lignes >= n`, `lignes <= n` : nombre de lignes du résultat ;',
-    '- `ask = vrai|faux` : réponse d’une requête ASK ;',
-    '- `?variable = valeur` (ou `!=`, `>=`, `<=`) : vaut pour **toutes** les lignes ; valeur numérique, `"texte"` ou',
-    '  `<IRI>` ;',
-    '- `informatif` : pas de verdict, la réponse est à lire.',
+    'Expected answer rules (`# expected:` lines of each query):',
+    '- `rows = n`, `rows >= n`, `rows <= n`: number of rows of the result;',
+    '- `ask = true|false`: answer of an ASK query;',
+    '- `?variable = value` (or `!=`, `>=`, `<=`): applies to **every** row; numeric value, `"text"` or `<IRI>`;',
+    '- `informative`: no verdict, the answer is to be read.',
     '',
-    'Les groupes E et F s’appuient sur un jeu d’essai (`queries/xcq/fixtures/rules-profiles.trig` : Conditions',
-    'partagées et trois profils, IRI en `example.org`) chargé dans les graphes `graph/rules` et `graph/profiles` du',
-    'magasin local seulement. Il sera remplacé par les vraies Conditions partagées à l’étape 3.',
+    'Groups E and F rely on a test set (`queries/xcq/fixtures/rules-profiles.trig`: shared Conditions and three',
+    'profiles, IRIs in `example.org`) loaded into the graphs `graph/rules` and `graph/profiles` of the local store',
+    'only.',
     '',
-    'Convention des opérateurs (commentaire de `piirrite:hasOperator`) : **valeur exigée OPÉRATEUR valeur observée**.',
-    '« Intensité inférieure à 0,5 » s’écrit donc `0.5 GREATER_THAN intensité`.',
+    'Operator convention (comment of `piirrite:hasOperator`): **required value OPERATOR observed value**.',
+    '"Intensity lower than 0.5" is therefore written `0.5 GREATER_THAN intensity`.',
 ]
 
 files = sorted(XCQ.glob('XCQ_*.rq'))
@@ -53,17 +52,17 @@ for path in files:
     text = path.read_text(encoding='utf-8')
     head = [l[2:] for l in text.splitlines() if l.startswith('# ')]
     code = path.stem.split('_')[1]
-    fr = head[0].split('. ', 1)[1]
-    en = head[1]
-    checks = next(h for h in head if h.startswith('Vérifie : '))[len('Vérifie : '):]
-    expected = [h[len('attendu : '):] for h in head if h.startswith('attendu : ')]
+    en = head[0].split('. ', 1)[1]
+    fr = head[1]
+    checks = next(h for h in head if h.startswith('Checks: '))[len('Checks: '):]
+    expected = [h[len('expected: '):] for h in head if h.startswith('expected: ')]
     if code[0] != current:
         current = code[0]
         title_en, title_fr = GROUPS[current]
         lines += ['', f'# Group {current} — {title_en}', f'*{title_fr}*']
     lines += ['', f'### $XCQ_{{{code}}}$', en, f'*{fr}*', '',
               f'*Checks:* {checks}', '',
-              f'*Expected answer:* {" ; ".join(f"`{e}`" for e in expected)} — '
+              f'*Expected answer:* {"; ".join(f"`{e}`" for e in expected)} — '
               f'[`{path.name}`](../modelet_5/queries/xcq/{path.name})']
 
 OUT.write_text('\n'.join(lines) + '\n', encoding='utf-8')

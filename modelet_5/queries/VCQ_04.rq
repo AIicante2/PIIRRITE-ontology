@@ -1,6 +1,6 @@
-# VCQ_4. Où est le distributeur automatique le plus proche d'un parc à vélos d'au moins 20 places ?
-# Where is the nearest vending machine to a bicycle parking with a capacity of at least 20?
-# (la capacité est désormais un xsd:integer : plus de conversion dans la requête)
+# VCQ_4. Where is the nearest vending machine to a bicycle parking with a capacity of at least 20?
+# Où est le distributeur automatique le plus proche d'un parc à vélos d'au moins 20 places ?
+# (the capacity is an xsd:integer: no conversion in the query)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

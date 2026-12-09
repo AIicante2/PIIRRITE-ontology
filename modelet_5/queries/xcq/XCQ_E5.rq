@@ -1,7 +1,7 @@
-# XCQ_E5. Quelles propriétés visées par une condition ne sont jamais observées dans l'environnement ?
-# Which properties targeted by a condition are never observed in the environment?
-# Vérifie : Une seule couche de propriétés : une condition ne vise qu'une propriété observée (décision 2.3).
-# attendu : lignes = 0
+# XCQ_E5. Which properties targeted by a condition are never observed in the environment?
+# Quelles propriétés visées par une condition ne sont jamais observées dans l'environnement ?
+# Checks: A single layer of properties: a condition targets only one observed property.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

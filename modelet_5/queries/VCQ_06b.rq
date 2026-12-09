@@ -1,6 +1,9 @@
-# VCQ_6b. Contre-épreuve de VCQ_6 par le calcul géométrique : combien d'arêtes ont une géométrie qui intersecte
-# chaque zone de pollen ? (geof:sfIntersects compte aussi un simple contact au bord, que les liens matérialisés
-# excluent : ce nombre peut donc dépasser légèrement celui des liens geo:sfIntersects)
+# VCQ_6b. Cross-check of VCQ_6 by geometric computation: how many edges have a geometry that intersects each pollen
+# area?
+# Contre-épreuve de VCQ_6 par le calcul géométrique : combien d'arêtes ont une géométrie qui intersecte chaque zone de
+# pollen ?
+# (geof:sfIntersects also counts a mere contact on the boundary, which the materialised links exclude: this number can
+# therefore slightly exceed that of the geo:sfIntersects links)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -12,8 +15,8 @@ FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
     ?zone saref:hasFeatureKind pcv:PollenZone .
     {
-        # la zone et sa géométrie sont relues dans la branche : une branche d'UNION est évaluée seule, sans voir les
-        # variables liées à l'extérieur (sinon ?zoneWKT y est vide, ou ?zone y parcourt toutes les entités)
+        # the area and its geometry are read again in the branch: a UNION branch is evaluated alone, without seeing
+        # the variables bound outside it (otherwise ?zoneWKT is empty there, or ?zone ranges over every entity)
         ?zone saref:hasFeatureKind pcv:PollenZone ;
               geo:hasGeometry/geo:asWKT ?zoneWKT .
         ?path a piirrite:NavigablePath ;

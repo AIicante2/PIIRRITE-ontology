@@ -1,7 +1,7 @@
-# XCQ_A2. Quelles inclusions geo:sfContains sont démenties par la géométrie (contenu à plus de 1 m du contenant) ?
-# Which geo:sfContains links are contradicted by the geometries (contained entity more than 1 m away)?
-# Vérifie : Les inclusions reprises d'osm2rdf, redistribuées aux polygones des multipolygones découpés et vérifiées à l'assemblage (osm2rdf faisait contenir AGORAé dans un patio à 56 m).
-# attendu : lignes = 0
+# XCQ_A2. Which geo:sfContains links are contradicted by the geometries (contained entity more than 1 m away)?
+# Quelles inclusions geo:sfContains sont démenties par la géométrie (contenu à plus de 1 m du contenant) ?
+# Checks: The containments taken from osm2rdf, redistributed to the polygons of split multipolygons and checked during assembly (osm2rdf made AGORAé be contained in a patio 56 m away).
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -27,6 +27,6 @@ WHERE {
     ?container geo:sfContains ?contained ;
                geo:hasGeometry/geo:asWKT ?outer .
     ?contained geo:hasGeometry/geo:asWKT ?inner .
-    # tolérance de 1 m : un point posé sur le contour tombe à quelques centimètres dehors une fois projeté
+    # 1 m tolerance: a point lying on the outline falls a few centimetres outside once projected
     FILTER (geof:distance(?inner, ?outer, uom:metre) > 1)
 }

@@ -1,7 +1,7 @@
-# XCQ_E9. Quelles valeurs exigées ne sont pas dans l'unité canonique de leur propriété cible ?
-# Which required values are not in the canonical unit of their target property?
-# Vérifie : hypothèse d'unités de la TBox (piirrite:RequiredValue) : une valeur exigée quantitative porte saref:isMeasuredIn, égale au qudt:applicableUnit de la propriété visée (ou unit:M pour un facteur de distance), si bien que la comparaison à la valeur observée est directe.
-# attendu : lignes = 0
+# XCQ_E9. Which required values are not in the canonical unit of their target property?
+# Quelles valeurs exigées ne sont pas dans l'unité canonique de leur propriété cible ?
+# Checks: Units assumption of the TBox (piirrite:RequiredValue): a quantitative required value carries saref:isMeasuredIn, equal to the qudt:applicableUnit of the target property (or unit:M for a distance factor), so that the comparison with the observed value is direct.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

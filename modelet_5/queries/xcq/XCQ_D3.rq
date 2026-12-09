@@ -1,7 +1,7 @@
-# XCQ_D3. Quelles valeurs s'appliquent à une arête donnée à un instant donné, les siennes et celles des zones de contexte qu'elle traverse ?
-# Which values apply to a given edge at a given instant, its own and those of the context areas it crosses?
-# Vérifie : Ce que le calcul de coût lira pour une arête : ses valeurs éternelles et la météo de l'heure (7 juin 2026, 14 h).
-# attendu : lignes >= 9
+# XCQ_D3. Which values apply to a given edge at a given instant, its own and those of the context areas it crosses?
+# Quelles valeurs s'appliquent à une arête donnée à un instant donné, les siennes et celles des zones de contexte qu'elle traverse ?
+# Checks: What the cost computation will read for an edge: its eternal values and the weather of the hour (7 June 2026, 2 pm).
+# expected: rows >= 9
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -29,7 +29,7 @@ WHERE {
     { <https://w3id.org/piirrite/data/environment/4a00c51e-c305-5e6b-b639-cdf0c1a1344e> geo:sfIntersects ?holder . ?holder saref:hasPropertyValue ?pv . }
     ?pv saref:isValueOfProperty ?property ;
         saref:hasValue ?value .
-    # OPTIONAL imbriqués : sans fenêtre, ?interval doit rester libre (sinon il se lie à n'importe quel intervalle)
+    # nested OPTIONALs: without a window, ?interval must stay unbound (otherwise it binds to any interval)
     OPTIONAL { ?pv piirrite:hasTemporalValidity ?interval .
                 OPTIONAL { ?interval time:hasBeginning/time:inXSDDate ?beginDate ;
                                      time:hasEnd/time:inXSDDate ?endDate }

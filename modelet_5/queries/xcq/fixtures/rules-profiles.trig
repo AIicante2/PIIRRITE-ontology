@@ -7,22 +7,22 @@
 @prefix rule:     <http://example.org/piirrite-test/rule/> .
 @prefix profile:  <http://example.org/piirrite-test/profile/> .
 
-# Jeu d'essai des XCQ (groupes E et F) : des Conditions partagées et trois profils, chargés dans les graphes nommés
-# réels `graph/rules` et `graph/profiles` du magasin LOCAL de validation.py (jamais dans Fuseki). IRI d'essai en
-# example.org, sans nœud blanc (D4). Il sera remplacé par les vraies Conditions partagées à l'étape 3.
+# Test set of the XCQs (groups E and F): shared Conditions and three profiles, loaded into the real named graphs
+# `graph/rules` and `graph/profiles` of the LOCAL store of validation.py (never into Fuseki). Test IRIs in
+# example.org, without blank nodes.
 #
-# Convention de PIIRRITE (commentaire de piirrite:hasOperator) : « valeur exigée OPÉRATEUR valeur observée ».
-# « Intensité pollinique inférieure à 0,5 » s'écrit donc 0.5 GREATER_THAN intensité.
+# PIIRRITE convention (comment of piirrite:hasOperator): "required value OPERATOR observed value".
+# "Pollen intensity lower than 0.5" is therefore written 0.5 GREATER_THAN intensity.
 #
-# Ce que le jeu d'essai doit permettre de vérifier (réponses attendues des XCQ) :
-#   - rule:no-stairs et rule:smooth sont partagées par plusieurs exigences (XCQ_E2, XCQ_E8) ;
-#   - rule:gravel n'est utilisée par aucune exigence (XCQ_E3) ;
-#   - deux exigences sont obligatoires, d'importance INF (XCQ_E4) ;
-#   - chaque condition vise une propriété observée et compatible (XCQ_E5, XCQ_E6) ; arités correctes (XCQ_E7).
+# What the test set must allow to check (expected answers of the XCQs):
+#   - rule:no-stairs and rule:smooth are shared by several requirements (XCQ_E2, XCQ_E8);
+#   - rule:gravel is used by no requirement (XCQ_E3);
+#   - two requirements are mandatory, with importance INF (XCQ_E4);
+#   - each condition targets an observed and compatible property (XCQ_E5, XCQ_E6); correct arities (XCQ_E7).
 
 <https://w3id.org/piirrite/graph/rules> {
 
-    # « escalier » : Highway = steps (escaliers extérieurs) ou Indoor = stairs (liaisons verticales déduites)
+    # "stairs": Highway = steps (outdoor stairs) or Indoor = stairs (derived vertical connections)
     rule:stairs a piirrite:ComposedCondition ;
         rdfs:label "escalier"@fr, "stairs"@en ;
         piirrite:hasOperator piirrite:OR ;
@@ -66,7 +66,7 @@
         piirrite:hasOperator piirrite:AND ;
         piirrite:hasOperand rule:smooth, rule:lit .
 
-    # 0.5 GREATER_THAN intensité observée, c'est-à-dire « intensité < 0,5 »
+    # 0.5 GREATER_THAN observed intensity, i.e. "intensity < 0.5"
     rule:low-pollen a piirrite:AtomicCondition ;
         rdfs:label "peu de pollen"@fr, "low pollen"@en ;
         piirrite:hasTargetProperty pcv:PollenIntensity ;
@@ -74,7 +74,7 @@
         piirrite:hasRequiredValue rule:low-pollen\/value .
     rule:low-pollen\/value a piirrite:RequiredValue ; piirrite:hasValue "0.5"^^xsd:decimal .
 
-    # un banc à moins de 50 m : 50 GREATER_THAN distance
+    # a bench less than 50 m away: 50 GREATER_THAN distance
     rule:near-bench a piirrite:AtomicCondition ;
         rdfs:label "banc à proximité"@fr, "bench nearby"@en ;
         piirrite:hasTargetProperty pcv:Amenity ;
@@ -89,7 +89,7 @@
     rule:near-bench\/distance\/value a piirrite:RequiredValue ; piirrite:hasValue "50"^^xsd:decimal ;
         saref:isMeasuredIn unit:M .
 
-    # Condition orpheline : écrite, mais utilisée par aucune exigence (XCQ_E3)
+    # Orphan Condition: written, but used by no requirement (XCQ_E3)
     rule:gravel a piirrite:AtomicCondition ;
         rdfs:label "gravier"@fr, "gravel"@en ;
         piirrite:hasTargetProperty pcv:Surface ;
@@ -100,9 +100,9 @@
 
 <https://w3id.org/piirrite/graph/profiles> {
 
-    # Profil A : fauteuil roulant. Une Condition racine par exigence (choix de mise en œuvre d'Opaline).
+    # Profile A: wheelchair. One root Condition per requirement (implementation choice of this knowledge graph).
     profile:a a piirrite:UserProfile ;
-        rdfs:label "Profil d'essai A (fauteuil roulant)"@fr ;
+        rdfs:label "Profil d'essai A (fauteuil roulant)"@fr, "Test profile A (wheelchair)"@en ;
         piirrite:hasRequirement profile:a\/requirement\/1, profile:a\/requirement\/2, profile:a\/requirement\/3 .
 
     profile:a\/requirement\/1 a piirrite:Requirement ;
@@ -120,9 +120,9 @@
         piirrite:hasImportance "0.4"^^xsd:double ;
         piirrite:hasFlexibility "0.6"^^xsd:double .
 
-    # Profil B : partage « sans escalier » avec A (importance différente) ; allergie au pollen obligatoire
+    # Profile B: shares "no stairs" with A (different importance); pollen allergy is mandatory
     profile:b a piirrite:UserProfile ;
-        rdfs:label "Profil d'essai B (poussette, allergie)"@fr ;
+        rdfs:label "Profil d'essai B (poussette, allergie)"@fr, "Test profile B (pushchair, allergy)"@en ;
         piirrite:hasRequirement profile:b\/requirement\/1, profile:b\/requirement\/2, profile:b\/requirement\/3 .
 
     profile:b\/requirement\/1 a piirrite:Requirement ;
@@ -140,9 +140,9 @@
         piirrite:hasImportance "INF"^^xsd:double ;
         piirrite:hasFlexibility "0.0"^^xsd:double .
 
-    # Profil C : une seule exigence, sans Condition commune avec A
+    # Profile C: a single requirement, with no Condition in common with A
     profile:c a piirrite:UserProfile ;
-        rdfs:label "Profil d'essai C (de nuit)"@fr ;
+        rdfs:label "Profil d'essai C (de nuit)"@fr, "Test profile C (at night)"@en ;
         piirrite:hasRequirement profile:c\/requirement\/1 .
 
     profile:c\/requirement\/1 a piirrite:Requirement ;

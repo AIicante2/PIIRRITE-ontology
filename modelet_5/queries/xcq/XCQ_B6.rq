@@ -1,8 +1,8 @@
-# XCQ_B6. Quelles liaisons sont déduites, de quel type, et dérivées de quoi ?
-# Which links are derived, of which kind, and derived from what?
-# Vérifie : Les liaisons ajoutées en 2.6 (entrées, ascenseurs, cages d'escalier) et leur origine, qui doit exister.
-# attendu : lignes >= 3
-# attendu : ?missingOrigins = 0
+# XCQ_B6. Which links are derived, of which kind, and derived from what?
+# Quelles liaisons sont déduites, de quel type, et dérivées de quoi ?
+# Checks: The derived connections (entrances, elevators, stairwells) and their origin, which must exist.
+# expected: rows >= 3
+# expected: ?missingOrigins = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

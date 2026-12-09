@@ -1,7 +1,7 @@
-# XCQ_E4. Quelles exigences sont obligatoires (importance INF) ?
-# Which requirements are mandatory (importance INF)?
-# Vérifie : L'importance INF, admise par la TBox depuis le 2026-11-12 : une arête qui l'enfreint est interdite.
-# attendu : lignes = 2
+# XCQ_E4. Which requirements are mandatory (importance INF)?
+# Quelles exigences sont obligatoires (importance INF) ?
+# Checks: Importance INF, allowed by the TBox: an edge that breaks it is forbidden.
+# expected: rows = 2
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

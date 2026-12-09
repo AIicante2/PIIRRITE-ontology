@@ -1,7 +1,7 @@
-# XCQ_A4. Quels bâtiments n'ont aucune entrée sur leur contour (à 1 m près) ?
-# Which buildings have no entrance on their outline (within 1 m)?
-# Vérifie : L'accès aux bâtiments : un bâtiment sans entrée cartographiée ne peut être ni départ ni arrivée d'un trajet.
-# attendu : informatif
+# XCQ_A4. Which buildings have no entrance on their outline (within 1 m)?
+# Quels bâtiments n'ont aucune entrée sur leur contour (à 1 m près) ?
+# Checks: Access to buildings: a building without a mapped entrance can be neither the start nor the end of a route.
+# expected: informative
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -24,7 +24,7 @@ PREFIX profile:  <http://example.org/piirrite-test/profile/>
 SELECT ?building (SAMPLE(?label) AS ?name) (MIN(?distance) AS ?nearestEntrance)
 FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
-    # jointure explicite bâtiments × entrées puis minimum : pyoxigraph s'enlise sur le NOT EXISTS équivalent
+    # explicit join buildings × entrances, then minimum: pyoxigraph gets bogged down in the equivalent NOT EXISTS
     { SELECT ?point WHERE {
         ?entrance a piirrite:PointOfInterest ;
                   saref:hasPropertyValue/saref:isValueOfProperty pcv:EntranceType ;

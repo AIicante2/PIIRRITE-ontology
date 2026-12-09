@@ -1,6 +1,7 @@
-# VCQ_1. Quels points d'intérêt se trouvent à moins de 100 m d'une position donnée ?
-# What are the points of interest located within a 100-metre radius of a given user position?
-# (position : centre des points d'intérêt du campus ; l'ancienne requête prenait POINT(4.87 45.78), 250 m plus au sud)
+# VCQ_1. What are the points of interest located within a 100-metre radius of a given user position?
+# Quels points d'intérêt se trouvent à moins de 100 m d'une position donnée ?
+# (position: centre of the points of interest of the campus; the former query used POINT(4.87 45.78), 250 m further
+# south)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX geo:      <http://www.opengis.net/ont/geosparql#>
 PREFIX geof:     <http://www.opengis.net/def/function/geosparql/>
@@ -14,7 +15,7 @@ WHERE {
     ?poi a piirrite:PointOfInterest ;
          rdfs:label ?label ;
          geo:hasGeometry/geo:asWKT ?wkt .
-    FILTER (lang(?label) IN ("fr", ""))   # nom propre sans langue, ou libellé FR
+    FILTER (lang(?label) IN ("fr", ""))   # proper name without a language, or FR label
     BIND (geof:distance(?user, ?wkt, uom:metre) AS ?distance)
     FILTER (?distance <= 100)
 }

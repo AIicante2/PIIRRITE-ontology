@@ -1,7 +1,7 @@
-# XCQ_B3. Quelles arêtes n'ont aucune voisine ?
-# Which edges have no neighbour?
-# Vérifie : Des arêtes isolées : inutilisables pour un trajet (souvent des erreurs de tracé dans OSM, voir osm-a-corriger.csv).
-# attendu : informatif
+# XCQ_B3. Which edges have no neighbour?
+# Quelles arêtes n'ont aucune voisine ?
+# Checks: Isolated edges: unusable for a route (often drawing errors in OSM, see osm-to-fix.csv).
+# expected: informative
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

@@ -1,7 +1,7 @@
-# XCQ_A1. Quelles entités ont une géométrie d'un autre type que celui de leur classe ?
-# Which entities have a geometry whose type differs from the one of their class?
-# Vérifie : FCQ_1 sur les données : point, ligne ou polygone selon la classe (multipolygones découpés le 2026-11-12).
-# attendu : lignes = 0
+# XCQ_A1. Which entities have a geometry whose type differs from the one of their class?
+# Quelles entités ont une géométrie d'un autre type que celui de leur classe ?
+# Checks: FCQ_1 on the data: point, line or polygon depending on the class (multipolygons are split).
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

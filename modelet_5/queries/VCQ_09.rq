@@ -1,5 +1,5 @@
-# VCQ_9. Quelles exigences d'un profil utilisent au moins un facteur de distance ?
-# What is the subset of a user's requirements that use at least one distance factor?
+# VCQ_9. What is the subset of a user's requirements that use at least one distance factor?
+# Quelles exigences d'un profil utilisent au moins un facteur de distance ?
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 
 SELECT DISTINCT ?profile ?requirement

@@ -1,7 +1,7 @@
-# XCQ_C4. Quelles valeurs numériques n'ont pas l'unité de leur propriété ?
-# Which numeric values do not carry the unit of their property?
-# Vérifie : La cohérence des unités QUDT entre une valeur (saref:isMeasuredIn) et sa propriété (qudt:applicableUnit).
-# attendu : lignes = 0
+# XCQ_C4. Which numeric values do not carry the unit of their property?
+# Quelles valeurs numériques n'ont pas l'unité de leur propriété ?
+# Checks: The consistency of QUDT units between a value (saref:isMeasuredIn) and its property (qudt:applicableUnit).
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

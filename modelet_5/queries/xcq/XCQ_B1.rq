@@ -1,7 +1,7 @@
-# XCQ_B1. Quelles arêtes, hors liaisons verticales, ont une longueur nulle ?
-# Which edges, vertical links aside, have a zero length?
-# Vérifie : Le poids du plus court chemin (D1) est la longueur, calculée depuis la géométrie (elle n'est pas stockée). Une liaison verticale (ascenseur, cage d'escalier) a une longueur plane nulle : son poids devra venir d'ailleurs. Six liaisons d'entrée mesurent 8 mm (entrée posée sur le chemin) : positives, donc admises.
-# attendu : lignes = 0
+# XCQ_B1. Which edges, vertical links aside, have a zero length?
+# Quelles arêtes, hors liaisons verticales, ont une longueur nulle ?
+# Checks: The weight of the shortest path is the length, computed from the geometry (it is not stored). A vertical connection (elevator, stairwell) has a zero planar length: its weight will have to come from elsewhere. Six entrance connections are 8 mm long (entrance lying on the path): positive, hence accepted.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -28,7 +28,7 @@ WHERE {
           geo:hasGeometry/geo:asWKT ?wkt .
     BIND (geof:length(?wkt, uom:metre) AS ?length)
     FILTER (?length <= 0)
-    # MINUS plutôt que FILTER NOT EXISTS : sur toutes les arêtes, pyoxigraph s'enlise dans ce dernier
+    # MINUS rather than FILTER NOT EXISTS: over all the edges, pyoxigraph gets bogged down in the latter
     MINUS {
         ?edge saref:hasPropertyValue ?v .
         ?v saref:isValueOfProperty ?p ;

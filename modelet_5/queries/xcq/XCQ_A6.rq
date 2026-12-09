@@ -1,7 +1,7 @@
-# XCQ_A6. Un IRI d'entité révèle-t-il sa source ?
-# Does any entity IRI reveal its source?
-# Vérifie : IRI opaques (décision du 2026-11-11) : UUID v5 sous …/data/environment/, jamais le nom de la source.
-# attendu : ask = faux
+# XCQ_A6. Does any entity IRI reveal its source?
+# Un IRI d'entité révèle-t-il sa source ?
+# Checks: Opaque IRIs: v5 UUIDs under …/data/environment/, never the name of the source.
+# expected: ask = false
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

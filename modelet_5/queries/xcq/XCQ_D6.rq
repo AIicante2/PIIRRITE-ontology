@@ -1,7 +1,7 @@
-# XCQ_D6. Les liens de contexte du graphe sont-ils exactement ceux que définit la règle publiée ?
-# Are the context links of the graph exactly those defined by the published rule?
-# Vérifie : rules/context-links.rq (geof:relate en T********) contre les piirrite:isContextualisedBy matérialisés par context.py, dans les deux sens.
-# attendu : lignes = 0
+# XCQ_D6. Are the context links of the graph exactly those defined by the published rule?
+# Les liens de contexte du graphe sont-ils exactement ceux que définit la règle publiée ?
+# Checks: rules/context-links.rq (geof:relate with T********) against the piirrite:isContextualisedBy links materialised by context.py, both ways.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -25,7 +25,7 @@ SELECT ?edge ?zone ?problem
 FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
   {
-    SELECT ?edge ?zone ("prévu par la règle, absent du graphe" AS ?problem) WHERE {
+    SELECT ?edge ?zone ("expected by the rule, missing from the graph" AS ?problem) WHERE {
         VALUES ?kind { pcv:PollenZone pcv:WeatherZone }
         ?zone a piirrite:AreaOfInterest ;
               saref:hasFeatureKind ?kind ;
@@ -36,7 +36,7 @@ WHERE {
         MINUS { ?edge piirrite:isContextualisedBy ?zone }
     }
   } UNION {
-    SELECT ?edge ?zone ("dans le graphe, non prévu par la règle" AS ?problem) WHERE {
+    SELECT ?edge ?zone ("in the graph, not expected by the rule" AS ?problem) WHERE {
         ?edge piirrite:isContextualisedBy ?zone .
         MINUS {
         VALUES ?kind { pcv:PollenZone pcv:WeatherZone }

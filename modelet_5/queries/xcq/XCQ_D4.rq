@@ -1,8 +1,8 @@
-# XCQ_D4. Quelle période couvre la série météo, et a-t-elle des trous ?
-# Which period does the weather series cover, and does it have gaps?
-# Vérifie : Une série horaire continue : chaque fin de fenêtre est le début de la suivante (sauf la dernière).
-# attendu : ?gaps = 0
-# attendu : ?values = 96
+# XCQ_D4. Which period does the weather series cover, and does it have gaps?
+# Quelle période couvre la série météo, et a-t-elle des trous ?
+# Checks: A continuous hourly series: each window end is the beginning of the next one (except the last).
+# expected: ?gaps = 0
+# expected: ?values = 96
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

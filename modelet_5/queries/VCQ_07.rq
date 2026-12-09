@@ -1,7 +1,7 @@
-# VCQ_7. Quelles propriétés servent à décrire les exigences d'un profil ?
-# What set of properties is used to describe a user's requirements?
-# (l'ancienne requête visait :Anna ; les profils modèles sont reportés à l'étape 8, la requête vaut pour tout profil.
-# Les Conditions partagées sont dans graph/rules, les profils dans graph/profiles ou graph/templates)
+# VCQ_7. What set of properties is used to describe a user's requirements?
+# Quelles propriétés servent à décrire les exigences d'un profil ?
+# (the former query targeted :Anna; this one applies to any profile. Shared Conditions are in graph/rules, profiles
+# in graph/profiles or graph/templates)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 
 SELECT ?profile ?property
@@ -11,7 +11,7 @@ FROM <https://w3id.org/piirrite/graph/templates>
 WHERE {
     ?profile a piirrite:UserProfile ;
              piirrite:hasRequirement/piirrite:hasCondition ?condition .
-    # parcours récursif jusqu'aux conditions atomiques
+    # recursive walk down to the atomic conditions
     ?condition piirrite:hasOperand* ?atomic .
     ?atomic a piirrite:AtomicCondition ;
             piirrite:hasTargetProperty ?property .

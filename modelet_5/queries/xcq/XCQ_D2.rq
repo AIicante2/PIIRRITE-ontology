@@ -1,7 +1,7 @@
-# XCQ_D2. Des fenêtres de validité se chevauchent-elles pour une même entité et une même propriété ?
-# Do validity windows overlap for the same entity and property?
-# Vérifie : À un instant donné, une propriété d'une entité n'a qu'une valeur (série météo horaire, fenêtres de pollen).
-# attendu : lignes = 0
+# XCQ_D2. Do validity windows overlap for the same entity and property?
+# Des fenêtres de validité se chevauchent-elles pour une même entité et une même propriété ?
+# Checks: At a given instant, a property of an entity has only one value (hourly weather series, pollen windows).
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

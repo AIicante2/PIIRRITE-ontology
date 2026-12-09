@@ -1,7 +1,7 @@
-# XCQ_D1. Quelles valeurs d'une entité sont valides à un instant donné (valeurs sans fenêtre comprises) ?
-# Which values of an entity are valid at a given instant (values without a window included)?
-# Vérifie : Le motif temporel commun : une valeur sans fenêtre est éternelle (commentaire de hasTemporalValidity), une fenêtre se lit [début, fin[. Ici une zone de pollen le 27 avril 2026 à midi.
-# attendu : lignes = 2
+# XCQ_D1. Which values of an entity are valid at a given instant (values without a window included)?
+# Quelles valeurs d'une entité sont valides à un instant donné (valeurs sans fenêtre comprises) ?
+# Checks: The common temporal pattern: a value without a window is eternal (comment of hasTemporalValidity), a window reads [begin, end[. Here a pollen area on 27 April 2026 at noon.
+# expected: rows = 2
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -27,7 +27,7 @@ WHERE {
     <https://w3id.org/piirrite/data/environment/ff2442d0-8239-57e7-8ef9-8102aa8c7f09> saref:hasPropertyValue ?pv .
     ?pv saref:isValueOfProperty ?property ;
         saref:hasValue ?value .
-    # OPTIONAL imbriqués : sans fenêtre, ?interval doit rester libre (sinon il se lie à n'importe quel intervalle)
+    # nested OPTIONALs: without a window, ?interval must stay unbound (otherwise it binds to any interval)
     OPTIONAL { ?pv piirrite:hasTemporalValidity ?interval .
                 OPTIONAL { ?interval time:hasBeginning/time:inXSDDate ?beginDate ;
                                      time:hasEnd/time:inXSDDate ?endDate }

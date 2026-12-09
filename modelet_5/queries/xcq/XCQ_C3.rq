@@ -1,7 +1,7 @@
-# XCQ_C3. Quelles propriétés observées n'ont pas de fiche ?
-# Which observed properties have no description sheet?
-# Vérifie : Les propriétés non curées (valeur gardée en texte, type non vérifié) : fiches à écrire plus tard (décision du 2026-11-12).
-# attendu : informatif
+# XCQ_C3. Which observed properties have no description sheet?
+# Quelles propriétés observées n'ont pas de fiche ?
+# Checks: Uncurated properties (value kept as text, datatype not checked): records to be written later.
+# expected: informative
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -26,7 +26,7 @@ FROM <https://w3id.org/piirrite/graph/environment>
 FROM <https://w3id.org/piirrite/vocabulary>
 WHERE {
     ?property skos:editorialNote ?note .
-    FILTER (STRSTARTS(STR(?note), "Propriété non curée"))
+    FILTER (STRSTARTS(STR(?note), "Uncurated property"))
     ?pv saref:isValueOfProperty ?property .
 }
 GROUP BY ?property

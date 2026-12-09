@@ -1,7 +1,7 @@
-# XCQ_C2. Quelles valeurs sortent de l'énumération de leur propriété ?
-# Which values fall outside the enumeration of their property?
-# Vérifie : Les valeurs OSM hors liste, gardées et signalées en avertissement par SHACL : écart accepté en 2.9 (6 couples, 22 valeurs), porté à 44 couples avec le dump OSM du 2026-12-08 (zone élargie aux éléments qui touchent le contour) ; la règle surveille qu'il ne grandisse pas.
-# attendu : lignes <= 44
+# XCQ_C2. Which values fall outside the enumeration of their property?
+# Quelles valeurs sortent de l'énumération de leur propriété ?
+# Checks: OSM values outside the list, kept and flagged as warnings by SHACL: a gap accepted at first (6 pairs, 22 values), raised to 44 pairs with the OSM dump of 2026-12-08 (area extended to the elements that touch the outline); the rule makes sure it does not grow.
+# expected: rows <= 44
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -30,7 +30,7 @@ WHERE {
         saref:hasValue ?value .
     FILTER (datatype(?value) = xsd:string)
     BIND (STR(?value) AS ?text)
-    # notation d'un concept : « clé=valeur » (highway=footway) ou la valeur seule (good) ; MINUS : voir XCQ_B1
+    # notation of a concept: "key=value" (highway=footway) or the value alone (good); MINUS: see XCQ_B1
     MINUS {
         ?property piirrite:hasAllowedValue ?concept .
         ?concept skos:notation ?notation .

@@ -1,7 +1,7 @@
-# XCQ_B7. Quels points de passage possibles (toilettes, distributeurs, poubelles, bancs) ne sont longés par aucune arête ?
-# Which possible waypoints (toilets, vending machines, bins, benches) are passed by no edge?
-# Vérifie : Les points de passage d'OPALE (décision du 2026-11-12) : un point qu'aucune arête ne longe ne peut pas être visité.
-# attendu : informatif
+# XCQ_B7. Which possible waypoints (toilets, vending machines, bins, benches) are passed by no edge?
+# Quels points de passage possibles (toilettes, distributeurs, poubelles, bancs) ne sont longés par aucune arête ?
+# Checks: The waypoints of OPALE: a point that no edge passes by cannot be visited.
+# expected: informative
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

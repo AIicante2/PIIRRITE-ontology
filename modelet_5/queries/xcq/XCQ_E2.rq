@@ -1,7 +1,7 @@
-# XCQ_E2. Quelles Conditions partagées servent à au moins deux exigences ?
-# Which shared Conditions are used by at least two requirements?
-# Vérifie : L'intérêt du découplage profils / Conditions : une Condition écrite une fois, reprise par plusieurs profils.
-# attendu : lignes = 6
+# XCQ_E2. Which shared Conditions are used by at least two requirements?
+# Quelles Conditions partagées servent à au moins deux exigences ?
+# Checks: The point of decoupling profiles and Conditions: a Condition written once, reused by several profiles.
+# expected: rows = 6
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

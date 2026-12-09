@@ -1,7 +1,7 @@
-# XCQ_E6. Quelles conditions sont incompatibles avec la propriété visée ?
-# Which conditions are incompatible with their target property?
-# Vérifie : Valeur exigée hors énumération, opérateur d'ordre sur un texte, ou propriété à unité comparée à un texte.
-# attendu : lignes = 0
+# XCQ_E6. Which conditions are incompatible with their target property?
+# Quelles conditions sont incompatibles avec la propriété visée ?
+# Checks: Required value outside the enumeration, order operator on a text, or property with a unit compared with a text.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

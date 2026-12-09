@@ -1,7 +1,7 @@
-# XCQ_G2. Quels jeux de données ne sont pas entièrement décrits (titres FR et EN, description, licence) ?
-# Which datasets are not fully described (French and English titles, description, licence)?
-# Vérifie : Les métadonnées DCAT de chaque source et du vocabulaire.
-# attendu : lignes = 0
+# XCQ_G2. Which datasets are not fully described (French and English titles, description, licence)?
+# Quels jeux de données ne sont pas entièrement décrits (titres FR et EN, description, licence) ?
+# Checks: The DCAT metadata of each source and of the vocabulary.
+# expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
@@ -26,7 +26,7 @@ FROM <https://w3id.org/piirrite/graph/metadata>
 FROM <https://w3id.org/piirrite/vocabulary>
 WHERE {
     ?dataset a dcat:Dataset .
-    # la licence peut être celle de l'ensemble dont le jeu fait partie (dcterms:isPartOf)
+    # the licence may be that of the whole the dataset is part of (dcterms:isPartOf)
     FILTER (NOT EXISTS { ?dataset dcterms:title ?fr . FILTER (lang(?fr) = "fr") }
             || NOT EXISTS { ?dataset dcterms:title ?en . FILTER (lang(?en) = "en") }
             || NOT EXISTS { ?dataset dcterms:description ?description }

@@ -1,8 +1,8 @@
-# VCQ_10. Quelle est la plus grande condition composée ?
-# What is the maximum degree of recursion achieved by any composed condition?
-# (SPARQL ne sait pas mesurer la longueur d'un chemin de propriétés : comme l'ancienne requête, on compte les
-# conditions d'un arbre, moins sa racine ; c'est un majorant de sa profondeur. Les Conditions partagées étant
-# indépendantes des profils, on mesure tous les arbres, référencés ou non)
+# VCQ_10. What is the maximum degree of recursion achieved by any composed condition?
+# Quelle est la plus grande condition composée ?
+# (SPARQL cannot measure the length of a property path: like the former query, we count the conditions of a tree,
+# minus its root; it is an upper bound of its depth. Since shared Conditions are independent of profiles, every tree
+# is measured, referenced or not)
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 
 SELECT (MAX(?size) - 1 AS ?maxNestedConditions)
