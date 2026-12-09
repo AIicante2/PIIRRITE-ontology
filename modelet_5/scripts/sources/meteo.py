@@ -1,13 +1,13 @@
-"""Source météo : mesures horaires simulées (scripts/data/meteo.json), temporaires.
+"""Weather source: simulated hourly measurements (scripts/data/meteo.json), temporary.
 
-Jeu de données : https://w3id.org/piirrite/data/dataset/meteo (triplets dans le graphe …/graph/environment)
+Dataset: https://w3id.org/piirrite/data/dataset/meteo (triples in the graph …/graph/environment)
 
-Contexte dynamique (sous-étape 2.7) : **une seule zone météorologique** (`pcv:WeatherZone`), un cercle de
-`RADIUS` mètres centré sur la position moyenne des relevés (les positions simulées varient de quelques centaines de
-mètres d'un relevé à l'autre : du bruit, pas une information). Elle porte une **série horaire** : chaque relevé donne
-une valeur par propriété (unités de la fiche : °C, %, km/h, mm, hPa), valable une heure à partir de son instant.
-Les instants simulés n'ont pas de fuseau horaire : ils sont lus en heure locale du campus (`TIMEZONE`), arrondis à
-la seconde et écrits en `xsd:dateTimeStamp` (avec décalage). Voir `context`.
+Dynamic context: **a single weather zone** (`pcv:WeatherZone`), a circle of `RADIUS` metres centred on the mean
+position of the readings (the simulated positions vary by a few hundred metres from one reading to the next: noise,
+not information). It carries an **hourly series**: each reading gives one value per property (units of the property
+record: °C, %, km/h, mm, hPa), valid for one hour from its instant. The simulated instants have no time zone: they
+are read as local time of the campus (`TIMEZONE`), rounded to the second and written as `xsd:dateTimeStamp` (with an
+offset). See `context`.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from .base import CC_BY_SA, BuildContext, FileSource, entity_iri, init_graph, le
 from .context import add_interval, add_value, add_zone, fields, stamp
 
 TIMEZONE = ZoneInfo('Europe/Paris')
-RADIUS = 3000            # mètres (rayon de l'ancienne génération)
+RADIUS = 3000            # metres (radius of the former generation)
 STEP = timedelta(hours=1)
 
 

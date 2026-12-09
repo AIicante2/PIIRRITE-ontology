@@ -1,6 +1,6 @@
-"""Tests de non-régression du classement des lignes OSM (décision du 2026-12-08, voies praticables à pied).
+"""Regression tests of the classification of OSM lines (walkable roads), of the outline filter and of value IRIs.
 
-Lancer depuis la racine du dépôt : python -m unittest modelet_5.scripts.tests.test_osm_classification
+Run from the root of the repository: python -m unittest modelet_5.scripts.tests.test_osm_classification
 """
 import unittest
 
@@ -58,7 +58,7 @@ class NavigableLineTest(unittest.TestCase):
 
 
 class OutlineTest(unittest.TestCase):
-    """Decision of 2026-12-09: only the elements that touch the campus outline enter the ABox."""
+    """Only the elements that touch the campus outline enter the ABox."""
     outline = box(4.86, 45.77, 4.88, 45.79)
 
     def test_ways_and_relations_outside_the_outline_are_dropped(self):
@@ -78,7 +78,7 @@ class OutlineTest(unittest.TestCase):
 
 
 class ValueNameTest(unittest.TestCase):
-    """Decision of 2026-12-09: value IRIs of raw OSM keys keep the full key, so that two keys never collide."""
+    """Value IRIs of raw OSM keys keep the full key, so that two keys never collide."""
 
     def test_raw_keys_with_a_namespace_do_not_collide(self):
         names = {value_name(URIRef(OSM_WIKI_KEY + k)) for k in ('height', 'roof:height', 'building:height')}

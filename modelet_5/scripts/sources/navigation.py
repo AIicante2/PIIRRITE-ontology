@@ -1,20 +1,20 @@
-"""Graphe de navigation (sous-étape 2.6, D1) : le graphe de routage vit dans le KG de l'environnement.
+"""Navigation graph: the routing graph lives in the environment KG.
 
-Arêtes : des `piirrite:NavigablePath` dont la ligne WKT commence et finit sur une jonction (la longueur, poids du
-plus court chemin contraint, se calcule à la volée à partir de cette géométrie). Elles ne sont pas orientées ; leur
-sens de référence est celui de la ligne (premier → dernier point).
-  - **Tronçons** : chaque chemin OSM est découpé à ses jonctions ; il disparaît au profit de ses tronçons, qui
-    reçoivent chacun une copie de ses valeurs (décision du 2026-11-11) et `dcterms:source` vers la way OSM.
-  - **Liaisons déduites** (décision du 2026-11-11 : synthétiser, et corriger OSM au fil de l'eau) : les données OSM
-    du campus relient rarement l'intérieur à l'extérieur et les étages entre eux. On ajoute donc :
-      * pour une entrée (`entrance=*`), un segment vers le sommet de couloir le plus proche et un vers le sommet de
-        chemin extérieur le plus proche, au même étage et à moins de `SNAP_ENTRANCE` mètres ;
-      * pour un ascenseur ou une cage d'escalier dessinés en zone, un segment entre les sommets de couloir qui y
-        entrent, d'un étage au suivant.
-    Une liaison copie les valeurs de l'entité dont elle est déduite (`prov:wasDerivedFrom`) ; tout ce qui n'a pas pu
-    être relié est listé pour être corrigé dans OSM.
-Jonction : deux extrémités se touchent si elles ont **les mêmes coordonnées et un étage en commun** (sans étage
-déclaré : rez-de-chaussée, 0). L'adjacence est matérialisée par `geo:sfTouches` (dans les deux sens).
+Edges: `piirrite:NavigablePath`s whose WKT line starts and ends on a junction (the length, weight of the shortest path
+under requirements, is computed on the fly from this geometry). They are not directed; their reference direction is
+the one of the line (first → last point).
+  - **Segments**: each OSM way is cut at its junctions; it disappears in favour of its segments, which each receive a
+    copy of its values and a `dcterms:source` to the OSM way.
+  - **Derived connections** (synthesise them, and fix OSM along the way): the OSM data of the campus seldom connects
+    indoors with outdoors, or levels with each other. We therefore add:
+      * for an entrance (`entrance=*`), one segment to the nearest corridor vertex and one to the nearest outdoor path
+        vertex, on the same level and within `SNAP_ENTRANCE` metres;
+      * for an elevator or a stairwell drawn as an area, one segment between the corridor vertices that enter it,
+        from one level to the next.
+    A connection copies the values of the entity it is derived from (`prov:wasDerivedFrom`); everything that could
+    not be connected is listed, to be fixed in OSM.
+Junction: two ends touch if they have **the same coordinates and a level in common** (no declared level: ground
+floor, 0). Adjacency is materialised by `geo:sfTouches` (both ways).
 """
 from __future__ import annotations
 
@@ -35,11 +35,16 @@ from .base import entity_iri
 if TYPE_CHECKING:
     from .osm import Entity
 
-#: distance maximale entre une entrée et le sommet de chemin auquel on la relie (mètres)
+#: maximum distance between an entrance and the path vertex it is connected to (metres)
 SNAP_ENTRANCE = 5.0
-#: marge autour d'un ascenseur ou d'une cage d'escalier pour y chercher les sommets de couloir (mètres)
+#: margin around an elevator or a stairwell in which to look for corridor vertices (metres)
 SNAP_VERTICAL = 1.0
 GROUND = frozenset({Decimal(0)})
+#: words used, when the IRIs were first minted, in the origin string of derived connections
+#: (`<element>#link=<kind>:<detail>`). Frozen, like `base.ENTITY_UUID_NAMESPACE`, so that the opaque IRIs of these
+#: edges stay stable from one generation to the next. Never change them.
+IRI_WORDS = {'entrance': 'entrée', 'elevator': 'ascenseur', 'stairs': 'escalier',
+             'indoor': 'intérieur', 'outdoor': 'extérieur'}
 
 projection = pyproj.Transformer.from_crs(pyproj.CRS('EPSG:4326'), pyproj.CRS('EPSG:2154'), always_xy=True).transform
 
@@ -67,13 +72,13 @@ def is_indoor(tags: dict[str, str]) -> bool:
 
 
 def canonical(vertex: str) -> str:
-    """« x y » sous une forme unique : osm2rdf écrit la même position `4.867810` dans le WKT d'un nœud et `4.86781`
-    dans celui d'une ligne, et les sommets servent de clés (jonctions, entrées posées sur un chemin, adjacence)."""
+    """"x y" in a single form: osm2rdf writes the same position `4.867810` in the WKT of a node and `4.86781` in that
+    of a line, and vertices are used as keys (junctions, entrances lying on a path, adjacency)."""
     return ' '.join(format(Decimal(c).normalize(), 'f') for c in vertex.split())
 
 
 def vertices(geometry_as_wkt: str) -> list[str]:
-    """Les sommets d'un POINT ou d'une LINESTRING, en chaînes « x y » canoniques (même valeur, même texte)."""
+    """The vertices of a POINT or a LINESTRING, as canonical "x y" strings (same value, same text)."""
     body = geometry_as_wkt[geometry_as_wkt.index('(') + 1:geometry_as_wkt.rindex(')')]
     return [canonical(p.strip()) for p in body.split(',')]
 
@@ -89,10 +94,10 @@ class Edge:
     coords: list[str]
     start_levels: frozenset[Decimal]
     end_levels: frozenset[Decimal]
-    source: 'Entity'                      # la way découpée, ou l'entité dont la liaison est déduite
-    kind: str                             # 'tronçon', 'entrée', 'ascenseur', 'escalier'
-    detail: str                           # côté (entrée) ou étages (ascenseur, escalier) ; vide pour un tronçon
-    tags: list[tuple[str, str]]           # étiquettes dont les valeurs sont copiées sur l'arête
+    source: 'Entity'                      # the way that was cut, or the entity the connection is derived from
+    kind: str                             # 'segment', 'entrance', 'elevator', 'stairs'
+    detail: str                           # side (entrance) or levels (elevator, stairs); empty for a segment
+    tags: list[tuple[str, str]]           # tags whose values are copied onto the edge
     touches: set[URIRef] = field(default_factory=set)
 
     @property
@@ -107,8 +112,8 @@ class Edge:
 @dataclass
 class Network:
     edges: list[Edge]
-    segments_of: dict[URIRef, list[Edge]]           # IRI de l'entité « way » → ses tronçons
-    to_fix: list[tuple['Entity', str]]               # (entité OSM, problème) : à corriger dans OSM
+    segments_of: dict[URIRef, list[Edge]]           # IRI of the "way" entity → its segments
+    to_fix: list[tuple['Entity', str]]               # (OSM entity, problem): to be fixed in OSM
     stats: Counter
 
 
@@ -119,13 +124,13 @@ def with_levels(tags: list[tuple[str, str]], levels: frozenset[Decimal]) -> list
 def build_network(paths: list['Entity'], points: list['Entity'], areas: list['Entity']) -> Network:
     stats: Counter = Counter()
     to_fix: list[tuple['Entity', str]] = []
-    ways = []                                         # (entité, sommets, étages, intérieur)
+    ways = []                                         # (entity, vertices, levels, indoor)
     for e in paths:
         t = dict(e.tags)
         ways.append((e, vertices(e.wkt), levels_or_ground(t), is_indoor(t)))
 
-    # 1. Jonctions d'origine : un sommet partagé avec un autre chemin qui a un étage en commun, ou par lequel le
-    #    chemin repasse lui-même (boucle en lasso)
+    # 1. Original junctions: a vertex shared with another way that has a level in common, or that the way itself goes
+    #    through again (lasso loop)
     cuts: dict[int, set[int]] = defaultdict(set)
     at: dict[str, list[tuple[int, int]]] = defaultdict(list)
     for w, (_, c, _, _) in enumerate(ways):
@@ -136,7 +141,7 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
             if any((w2 != w and ways[w][2] & ways[w2][2]) or (w2 == w and i2 != i) for w2, i2 in occ):
                 cuts[w].add(i)
 
-    # 2. Liaisons déduites, ancrées sur des sommets existants (qui deviennent des jonctions)
+    # 2. Derived connections, anchored on existing vertices (which become junctions)
     vpts, vref = [], []
     for w, (_, c, _, _) in enumerate(ways):
         for i, pt in enumerate(c):
@@ -162,22 +167,22 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
         c = vertices(e.wkt)[0]
         p, lv = projected(c), levels_or_ground(t)
         sides = []
-        for want_indoor, side in ((True, 'intérieur'), (False, 'extérieur')):
+        for want_indoor, side in ((True, 'indoor'), (False, 'outdoor')):
             hit = nearest(p, lv, want_indoor, SNAP_ENTRANCE)
             if hit is None:
-                to_fix.append((e, f'entrée sans chemin {side} à moins de {SNAP_ENTRANCE:g} m au même étage'))
+                to_fix.append((e, f'entrance without an {side} path within {SNAP_ENTRANCE:g} m on the same level'))
                 continue
             _, w, i = hit
             cuts[w].add(i)
             sides.append(side)
             anchor = ways[w][1][i]
-            if anchor != c:                           # sinon l'entrée est déjà sur le chemin
-                links.append(([c, anchor], lv, ways[w][2] & lv, e, 'entrée', side))
-        stats[f"entrées reliées : {' et '.join(sides) or 'aucun côté'}"] += 1
+            if anchor != c:                           # otherwise the entrance already lies on the path
+                links.append(([c, anchor], lv, ways[w][2] & lv, e, 'entrance', side))
+        stats[f"entrances connected: {' and '.join(sides) or 'no side'}"] += 1
 
     for a in areas:
         t = dict(a.tags)
-        kind = 'ascenseur' if t.get('highway') == 'elevator' else 'escalier' if t.get('indoor') == 'stairs' else None
+        kind = 'elevator' if t.get('highway') == 'elevator' else 'stairs' if t.get('indoor') == 'stairs' else None
         if kind is None:
             continue
         poly = transform(projection, shapely_wkt.loads(a.wkt))
@@ -193,12 +198,12 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
                     best[level] = (d, w, i)
         levels = sorted(best)
         if len(levels) < 2:
-            to_fix.append((a, f'{kind} : couloirs trouvés à {len(levels)} étage(s) seulement'))
-            stats[f'{kind}s (zones) non reliés'] += 1
+            to_fix.append((a, f'{kind}: corridors found on {len(levels)} level(s) only'))
+            stats[f'{kind} (areas) not connected'] += 1
             continue
-        stats[f'{kind}s (zones) reliés'] += 1
+        stats[f'{kind} (areas) connected'] += 1
         if wanted - set(levels):
-            to_fix.append((a, f'{kind} : aucun couloir aux étages ' + ', '.join(fmt(l) for l in sorted(wanted - set(levels)))))
+            to_fix.append((a, f'{kind}: no corridor on levels ' + ', '.join(fmt(l) for l in sorted(wanted - set(levels)))))
         for l1, l2 in zip(levels, levels[1:]):
             (_, w1, i1), (_, w2, i2) = best[l1], best[l2]
             cuts[w1].add(i1)
@@ -207,31 +212,32 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
                           f'{fmt(l1)}→{fmt(l2)}'))
     elevator_points = sum(1 for e in points if dict(e.tags).get('highway') == 'elevator')
     if elevator_points:
-        stats['ascenseurs (points) non reliés : sans étages ni couloirs à relier'] += elevator_points
+        stats['elevators (points) not connected: no levels or corridors to connect'] += elevator_points
 
-    # 3. Découpage en tronçons
+    # 3. Cutting into segments
     edges: list[Edge] = []
     segments_of: dict[URIRef, list[Edge]] = {}
     for w, (e, c, lv, _) in enumerate(ways):
         idx = sorted({0, len(c) - 1} | {i for i in cuts[w] if 0 < i < len(c) - 1})
-        segs = [Edge(entity_iri(f'{e.element}#segment={i}-{j}'), c[i:j + 1], lv, lv, e, 'tronçon', '', e.tags)
+        segs = [Edge(entity_iri(f'{e.element}#segment={i}-{j}'), c[i:j + 1], lv, lv, e, 'segment', '', e.tags)
                 for i, j in zip(idx, idx[1:])]
         if len(segs) > 1:
-            stats['chemins OSM découpés'] += 1
+            stats['OSM ways cut'] += 1
         segments_of[e.iri] = segs
         edges += segs
-    stats['tronçons'] = sum(len(s) for s in segments_of.values())
+    stats['segments'] = sum(len(s) for s in segments_of.values())
     for coords, start, end, src, kind, detail in links:
         tags = with_levels(src.tags, start | end)
-        if kind in ('ascenseur', 'escalier') and 'indoor' not in dict(tags):
-            # une liaison verticale ne relie que des couloirs intérieurs (étape 2) : elle est intérieure, même quand la
-            # zone OSM de l'ascenseur ne le dit pas (OSM n'a rien de sacré) ; une valeur explicite, même `no`, est gardée
+        if kind in ('elevator', 'stairs') and 'indoor' not in dict(tags):
+            # a vertical connection only connects indoor corridors (step 2): it is indoors, even when the OSM area of
+            # the elevator does not say so (OSM is not sacred); an explicit value, even `no`, is kept
             tags = tags + [('indoor', 'yes')]
-            stats[f'liaisons déduites ({kind}) sans indoor : indoor=yes ajouté'] += 1
-        edges.append(Edge(entity_iri(f'{src.element}#link={kind}:{detail}'), coords, start, end, src, kind, detail, tags))
-        stats[f'liaisons déduites ({kind})'] += 1
+            stats[f'derived connections ({kind}) without indoor: indoor=yes added'] += 1
+        origin = f'{src.element}#link={IRI_WORDS[kind]}:{IRI_WORDS.get(detail, detail)}'
+        edges.append(Edge(entity_iri(origin), coords, start, end, src, kind, detail, tags))
+        stats[f'derived connections ({kind})'] += 1
 
-    # 4. Adjacence : mêmes coordonnées et un étage en commun
+    # 4. Adjacency: same coordinates and a level in common
     ends: dict[str, list[tuple[Edge, frozenset]]] = defaultdict(list)
     for ed in edges:
         ends[ed.coords[0]].append((ed, ed.start_levels))
@@ -242,7 +248,7 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
                 if a_ is not b_ and la & lb:
                     a_.touches.add(b_.iri)
 
-    # 5. Composantes connexes
+    # 5. Connected components
     parent = {ed.iri: ed.iri for ed in edges}
 
     def find(x: URIRef) -> URIRef:
@@ -254,7 +260,7 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
         for o in ed.touches:
             parent[find(ed.iri)] = find(o)
     sizes = sorted(Counter(find(ed.iri) for ed in edges).values(), reverse=True)
-    stats['composantes connexes'] = len(sizes)
-    stats['arêtes de la composante principale'] = sizes[0] if sizes else 0
-    stats['îlots d\'une seule arête'] = sum(1 for s in sizes if s == 1)
+    stats['connected components'] = len(sizes)
+    stats['edges of the main component'] = sizes[0] if sizes else 0
+    stats['single-edge islands'] = sum(1 for s in sizes if s == 1)
     return Network(edges, segments_of, to_fix, stats)

@@ -1,12 +1,12 @@
-"""Outils communs aux sources de contexte dynamique (pollen, météo ; demain, des flux d'API).
+"""Tools shared by the dynamic context sources (pollen, weather; API feeds tomorrow).
 
-Une zone de contexte est une `piirrite:AreaOfInterest` d'IRI opaque (`base.entity_iri`), typée par son
-`saref:FeatureKind` (`pcv:PollenZone`, `pcv:WeatherZone`). Ses valeurs sont des `saref:PropertyValue` typées d'après
-la fiche de leur propriété (`scripts/data/vocabulary/properties.csv` : type, unité QUDT), chacune avec sa fenêtre de
-validité (`piirrite:hasTemporalValidity` → `time:Interval`, bornes `time:Instant`). Aucun nœud blanc (D4) :
-  <zone>/value/<Propriété>[/<instant>]     valeur (datée quand la zone porte une série)
-  <zone>/validity[/<instant>]              fenêtre de validité
-  <zone>/instant/<instant>                 borne (partagée entre deux fenêtres qui se suivent)
+A context zone is a `piirrite:AreaOfInterest` with an opaque IRI (`base.entity_iri`), typed by its
+`saref:FeatureKind` (`pcv:PollenZone`, `pcv:WeatherZone`). Its values are `saref:PropertyValue`s typed after the
+record of their property (`scripts/data/vocabulary/properties.csv`: datatype, QUDT unit), each with its validity
+window (`piirrite:hasTemporalValidity` → `time:Interval`, bounds `time:Instant`). No blank node:
+  <zone>/value/<Property>[/<instant>]      value (dated when the zone carries a series)
+  <zone>/validity[/<instant>]              validity window
+  <zone>/instant/<instant>                 bound (shared by two consecutive windows)
 """
 from __future__ import annotations
 
@@ -35,13 +35,13 @@ class Field:
 
 
 def fields(source_id: str) -> dict[str, Field]:
-    """Les fiches des propriétés d'une source, par nom de champ des données brutes."""
+    """The property records of a source, by field name of the raw data."""
     return {r['key']: Field(r['key'], pcv[r['name']], r['datatype'], r['unit'])
             for r in read_csv('properties.csv') if r['source'] == source_id}
 
 
 def value_labels(key: str) -> dict[str, tuple[str, str]]:
-    """Libellés FR/EN des valeurs admises d'une énumération."""
+    """FR/EN labels of the allowed values of an enumeration."""
     return {r['value']: (r['label_fr'], r['label_en']) for r in read_csv('values.csv') if r['key'] == key}
 
 
@@ -84,22 +84,22 @@ def add_interval(g: Graph, zone: URIRef, begin: date | datetime, end: date | dat
     return interval
 
 
-#: types des zones de contexte vers lesquelles les arêtes sont reliées à l'assemblage
+#: kinds of the context zones that edges are linked to during assembly
 CONTEXT_KINDS = (pcv.PollenZone, pcv.WeatherZone)
 
 
 def derive_context_links(env: Graph) -> Graph:
-    """Lien de contexte de chaque arête (NavigablePath) vers chaque zone de contexte dont elle traverse l'intérieur :
-    `piirrite:isContextualisedBy` (l'arête hérite des valeurs de la zone) et
-    `geo:sfIntersects`, dont il est un cas particulier (écrit aussi, les requêtes tournant sans raisonneur).
+    """Context link from each edge (NavigablePath) to each context zone whose interior it crosses:
+    `piirrite:isContextualisedBy` (the edge inherits the values of the zone) and
+    `geo:sfIntersects`, of which it is a special case (also written, since queries run without a reasoner).
 
-    C'est la mise en œuvre de la règle publiée avec l'ontologie, `rules/context-links.rq` (SPARQL CONSTRUCT,
-    `geof:relate` en T********), avec un index spatial au lieu de la comparaison de toutes les paires ; XCQ_D6 vérifie
-    que les deux donnent les mêmes liens.
+    This implements the rule published with the ontology, `rules/context-links.rq` (SPARQL CONSTRUCT,
+    `geof:relate` with T********), with a spatial index instead of comparing every pair; XCQ_D6 checks that both give
+    the same links.
 
-    Les arêtes et les zones viennent de sources différentes : le lien est calculé sur l'environnement assemblé et
-    écrit dans un fichier dérivé à part. Une zone de contexte n'a pas d'étage : elle vaut pour tous les étages (savoir
-    si une arête intérieure est exposée à la pluie ou au pollen relève des règles d'environnement, O8).
+    Edges and zones come from different sources: the link is computed on the assembled environment and written to a
+    separate derived file. A context zone has no level: it applies to every level (whether an indoor edge is exposed
+    to rain or pollen is a matter for environment rules).
     """
     def shape(e: URIRef):
         s = shapely_wkt.loads(str(next(env.objects(next(env.objects(e, geo.hasGeometry)), geo.asWKT))))

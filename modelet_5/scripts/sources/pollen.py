@@ -1,10 +1,10 @@
-"""Source pollen : zones de pollen simulées (scripts/data/pollen.csv), temporaires.
+"""Pollen source: simulated pollen zones (scripts/data/pollen.csv), temporary.
 
-Jeu de données : https://w3id.org/piirrite/data/dataset/pollen (triplets dans le graphe …/graph/environment)
+Dataset: https://w3id.org/piirrite/data/dataset/pollen (triples in the graph …/graph/environment)
 
-Contexte dynamique (sous-étape 2.7) : une zone pollinique par ligne du fichier (`pcv:PollenZone`, cercle converti
-en polygone), avec son intensité (`pcv:PollenIntensity`, décimal de 0 à 1) et son type (`pcv:PollenType`), valables
-du jour `valid_from` inclus au jour `valid_from + valid_duration_days` (bornes `xsd:date`). Voir `context`.
+Dynamic context: one pollen zone per line of the file (`pcv:PollenZone`, circle converted into a polygon), with its
+intensity (`pcv:PollenIntensity`, a decimal from 0 to 1) and its type (`pcv:PollenType`), valid from day
+`valid_from` included to day `valid_from + valid_duration_days` (`xsd:date` bounds). See `context`.
 """
 from __future__ import annotations
 

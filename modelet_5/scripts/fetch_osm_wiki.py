@@ -1,15 +1,15 @@
-"""Instantané des définitions du wiki OpenStreetMap utiles au vocabulaire du modelet 5.
+"""Snapshot of the OpenStreetMap wiki definitions used by the vocabulary of modelet 5.
 
-À lancer rarement, à la main : c'est le SEUL script du modelet qui accède au réseau. Il interroge l'API publique du
-wiki OSM (lecture seule) pour les pages Key:<clé> et Tag:<clé>=<valeur> (et leurs versions FR:) des clés et
-étiquettes présentes sur le campus, extrait le paramètre « description » des modèles KeyDescription /
-ValueDescription, et fige le tout dans scripts/data/vocabulary/osm_wiki.json avec la révision de chaque page.
-`creation.py` lit ensuite ce fichier, hors ligne.
+To be run rarely, by hand: it is the ONLY script of the modelet that accesses the network. It queries the public API
+of the OSM wiki (read only) for the Key:<key> and Tag:<key>=<value> pages (and their FR: versions) of the keys and
+tags present on the campus, extracts the "description" parameter of the KeyDescription / ValueDescription
+templates, and freezes everything in scripts/data/vocabulary/osm_wiki.json with the revision of each page.
+`creation.py` then reads this file, offline.
 
-Licence : le contenu du wiki OSM est diffusé sous CC BY-SA 2.0 (© contributeurs du wiki OpenStreetMap) ; les
-définitions sont reprises avec attribution (lien vers la page et sa révision), le balisage wiki étant retiré.
+Licence: the content of the OSM wiki is published under CC BY-SA 2.0 (© OpenStreetMap wiki contributors); the
+definitions are reused with attribution (link to the page and its revision), with the wiki markup removed.
 
-Usage, depuis la racine du dépôt :
+Usage, from the root of the repository:
   python -m modelet_5.scripts.fetch_osm_wiki
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ PAUSE_S = 1.0
 
 
 def clean_wikitext(s: str) -> str:
-    """Retire le balisage wiki d'un texte (repris de l'ancien creation.py)."""
+    """Removes the wiki markup from a text (taken from the former creation.py)."""
     if not s:
         return ''
     s = re.sub(r'<!--.*?-->', ' ', s, flags=re.DOTALL)
@@ -50,7 +50,7 @@ def clean_wikitext(s: str) -> str:
 
 
 def template_block(wikitext: str) -> str:
-    """Bloc du modèle KeyDescription / ValueDescription (modèles imbriqués compris)."""
+    """Block of the KeyDescription / ValueDescription template (nested templates included)."""
     m = re.search(r'\{\{\s*(?:KeyDescription|ValueDescription)\b', wikitext, flags=re.IGNORECASE)
     if not m:
         return ''
@@ -71,11 +71,11 @@ def template_block(wikitext: str) -> str:
 
 
 def description(block: str) -> str:
-    """Paramètre « description » d'un bloc de modèle, jusqu'au paramètre suivant (même sur la même ligne)."""
+    """"description" parameter of a template block, up to the next parameter (even on the same line)."""
     p = re.search(r'\|\s*description\s*=\s*(.*?)(?=\|\s*[A-Za-z0-9_:-]+\s*=|\}\}\s*\Z|\Z)', block,
                   flags=re.IGNORECASE | re.DOTALL)
     d = clean_wikitext(p.group(1)) if p else ''
-    return d if len(re.findall(r'[^\W\d_]', d)) >= 3 else ''   # écarte les « … », « ? » et pages vides
+    return d if len(re.findall(r'[^\W\d_]', d)) >= 3 else ''   # drops "…", "?" and empty pages
 
 
 def wanted_titles() -> list[str]:
@@ -102,7 +102,7 @@ def fetch(titles: list[str]) -> dict[str, dict]:
             'formatversion': 2, 'format': 'json', 'redirects': 1, 'titles': '|'.join(chunk)}, timeout=30)
         r.raise_for_status()
         q = r.json().get('query', {})
-        # titre demandé -> titre final (normalisation puis redirection)
+        # requested title -> final title (normalisation, then redirection)
         final = {t: t for t in chunk}
         norm = {n['from']: n['to'] for n in q.get('normalized', [])}
         redir = {n['from']: n['to'] for n in q.get('redirects', [])}
@@ -120,7 +120,7 @@ def fetch(titles: list[str]) -> dict[str, dict]:
             if block:
                 pages[t] = {'page': final[t], 'revid': revs[0].get('revid'), 'timestamp': revs[0].get('timestamp'),
                             'template': block, 'description': description(block)}
-        print(f'{min(i + BATCH, len(titles))}/{len(titles)} pages demandées, {len(pages)} définitions trouvées')
+        print(f'{min(i + BATCH, len(titles))}/{len(titles)} pages requested, {len(pages)} definitions found')
         time.sleep(PAUSE_S)
     return pages
 
@@ -136,7 +136,7 @@ def main() -> None:
         'requested': len(titles),
         'pages': pages,
     }, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'{len(pages)} définitions figées dans {OUT.name}')
+    print(f'{len(pages)} definitions frozen in {OUT.name}')
 
 
 if __name__ == '__main__':

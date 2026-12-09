@@ -104,7 +104,7 @@ def is_hex_color(var) -> bool:
     if not isinstance(var, str):
         return False
     
-    # Regex pour couleur hex: # suivi de 3 ou 6 caractères hex
+    # Hex colour regex: # followed by 3 or 6 hex digits
     pattern = r'^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$'
     return bool(re.match(pattern, var))
 
@@ -221,7 +221,7 @@ def get_current_path() -> str:
     if frame is None:
         raise RuntimeError('Unable to get the current frame.')
     try:
-        # Remonte d'un cran dans la pile d'appels pour atteindre l'appellent
+        # Go one frame up the call stack to reach the caller
         caller_frame = frame.f_back
         if caller_frame is None:
             raise RuntimeError('Unable to get the caller frame.')

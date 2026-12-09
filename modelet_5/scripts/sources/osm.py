@@ -1,33 +1,32 @@
-"""Source OpenStreetMap : extrait osm2rdf du campus LyonTech-la Doua (scripts/data/osm.ttl).
+"""OpenStreetMap source: osm2rdf extract of the LyonTech-la Doua campus (scripts/data/osm.ttl).
 
-Jeu de données : https://w3id.org/piirrite/data/dataset/osm (triplets dans le graphe …/graph/environment)
+Dataset: https://w3id.org/piirrite/data/dataset/osm (triples in the graph …/graph/environment)
 
-Entités (sous-étape 2.5) :
-  - un élément OSM étiqueté (node, way ou relation) donne au plus une entité, d'IRI opaque
-    `https://w3id.org/piirrite/data/environment/<uuid>` (`base.entity_iri` : l'IRI ne reflète pas la source) ;
-    ses parties ont des IRI dérivés, `<entité>/geometry` et `<entité>/value/<Propriété>[/<n>]` (aucun nœud blanc,
-    D4) ;
-  - la classe dépend d'abord du type de géométrie : point → PointOfInterest, polygone → AreaOfInterest, ligne →
-    NavigablePath si elle est praticable à pied (`is_navigable_line` : étiquette de cheminement ou de quai, petite
-    voie, grande voie avec trottoir ; jamais `foot=no`), PolylineOfInterest sinon. Une way fermée qu'osm2rdf a
-    rendue en polygone mais qui est linéaire d'après les conventions OSM (`highway`, `barrier`, `area=no`) redevient
-    une ligne. Les ways sans étiquette (anneaux des multipolygones) et les relations sans surface (rues associées,
-    arrêts, sites : géométrie GEOMETRYCOLLECTION) ne donnent pas d'entité ;
-  - un multipolygone (relation à plusieurs polygones) est découpé en zones indépendantes, une par polygone, qui
-    reprennent toutes ses étiquettes, son libellé et sa provenance (décision du 2026-11-12 : la TBox veut un
-    `sf:Polygon` par zone ; OSM n'est qu'une source parmi d'autres). IRI : `entity_iri("<élément>#<rang>")`, rang du
-    polygone dans le WKT d'osm2rdf (stable, le dump est figé) ;
-  - libellé (`rdfs:label`) : le nom OSM, sinon un libellé composé en français et en anglais (type d'entité, référence,
-    étage) ;
-  - provenance : l'élément OSM (`dcterms:source`), sa version (`owl:versionInfo`) et sa date (`dcterms:modified`) ;
-  - inclusion : `geo:sfContains` d'une zone vers les entités qu'elle contient, repris des calculs d'osm2rdf
-    (inclusion en plan, sans tenir compte de l'étage) ; pour un multipolygone découpé, l'inclusion va au polygone qui
-    contient l'entité (shapely) ; une inclusion que la géométrie dément (entité à plus de 1 m de la zone) est
-    écartée.
-Graphe de navigation (sous-étape 2.6, module `navigation`) : les chemins navigables sont remplacés par leurs
-tronçons et complétés par des liaisons déduites ; `geo:sfTouches` entre arêtes voisines ; `geo:sfIntersects` d'une
-arête vers chaque zone qu'elle traverse (à un étage compatible) ; `passesBy` vers les points d'intérêt à moins de
-5 m, au même étage et du même côté d'un mur (intérieur ou extérieur ; les entrées valent des deux côtés). La lecture des étiquettes (2.4) est dans `osm_tags`.
+Entities:
+  - a tagged OSM element (node, way or relation) gives at most one entity, with an opaque IRI
+    `https://w3id.org/piirrite/data/environment/<uuid>` (`base.entity_iri`: the IRI does not reflect the source);
+    its parts have derived IRIs, `<entity>/geometry` and `<entity>/value/<Property>[/<n>]` (no blank node);
+  - the class depends first on the geometry type: point → PointOfInterest, polygon → AreaOfInterest, line →
+    NavigablePath if it is walkable (`is_navigable_line`: path or platform tag, minor road, major road with a
+    sidewalk; never `foot=no`), PolylineOfInterest otherwise. A closed way that osm2rdf rendered as a polygon but
+    that is linear according to OSM conventions (`highway`, `barrier`, `area=no`) becomes a line again. Untagged
+    ways (rings of multipolygons) and relations without an area (associated streets, stops, sites: GEOMETRYCOLLECTION
+    geometry) give no entity;
+  - a multipolygon (relation with several polygons) is split into independent areas, one per polygon, which all
+    take over its tags, its label and its provenance (the TBox wants one `sf:Polygon` per area; OSM is only one
+    source among others). IRI: `entity_iri("<element>#<rank>")`, rank of the polygon in the WKT of osm2rdf (stable,
+    the dump is frozen);
+  - label (`rdfs:label`): the OSM name, otherwise a label composed in French and in English (entity kind, reference,
+    level);
+  - provenance: the OSM element (`dcterms:source`), its version (`owl:versionInfo`) and its date (`dcterms:modified`);
+  - containment: `geo:sfContains` from an area to the entities it contains, taken from the computations of osm2rdf
+    (containment in plan, regardless of the level); for a split multipolygon, containment goes to the polygon that
+    contains the entity (shapely); a containment that the geometry contradicts (entity more than 1 m away from the
+    area) is dropped.
+Navigation graph (module `navigation`): navigable paths are replaced by their segments and completed with derived
+connections; `geo:sfTouches` between neighbouring edges; `geo:sfIntersects` from an edge to each area it crosses (on a
+compatible level); `passesBy` to the points of interest less than 5 m away, on the same level and on the same side of
+a wall (indoors or outdoors; entrances count for both sides). Tag reading is in `osm_tags`.
 """
 from __future__ import annotations
 
@@ -54,9 +53,9 @@ from .base import ODBL, BuildContext, FileSource, entity_iri, geo, init_graph, o
 from .navigation import Edge, Network, build_network, declared_levels, is_indoor, levels_or_ground, projection
 from .osm_tags import UNKNOWN, TagTranslator, Translated
 
-#: espace (non standard) des relations topologiques calculées par osm2rdf
+#: (non-standard) namespace of the topological relations computed by osm2rdf
 OSM2RDF_SF = Namespace('http://www.opengis.net/rdf#')
-#: distance maximale entre une arête et un point d'intérêt qu'elle longe (passesBy), en mètres
+#: maximum distance between an edge and a point of interest it passes by (passesBy), in metres
 PASSES_BY_DISTANCE = 5.0
 
 
@@ -76,10 +75,10 @@ class OsmSource(FileSource):
     outline_file = 'scripts/data/osm/campus-outline.geojson'
 
     def read(self, path: Path) -> Graph:
-        print('Récupération des données OSM…')
+        print('Reading the OSM data…')
         osm_graph = Graph()
         osm_graph.parse(path, format='turtle')
-        print('Données OSM récupérées.')
+        print('OSM data read.')
         return osm_graph
 
     def build(self, raw: Graph, context: BuildContext) -> Graph:
@@ -92,63 +91,61 @@ class OsmSource(FileSource):
         reports.mkdir(parents=True, exist_ok=True)
         (reports / 'osm-tags.txt').write_text(''.join(line + '\n' for line in translator.report()), encoding='utf-8')
         (reports / 'osm-entities.txt').write_text(''.join(line + '\n' for line in entity_report), encoding='utf-8')
-        (reports / 'osm-a-corriger.csv').write_text(to_fix, encoding='utf-8')
+        (reports / 'osm-to-fix.csv').write_text(to_fix, encoding='utf-8')
         print(translator.report()[0])
         print('\n'.join(entity_report))
         return data_graph
 
     def extra_metadata(self, raw: Graph, g: Graph) -> None:
-        # Date de la dernière édition OSM présente dans l'extrait : borne inférieure de sa fraîcheur
+        # Date of the latest OSM edit in the extract: lower bound of its freshness
         stamps = [str(o) for o in raw.objects(None, osm['meta/timestamp'])]
         if stamps:
             g.add((self.dataset, DCTERMS.modified, Literal(utc(max(stamps)), datatype=XSD.dateTime)))
 
 
 ###########################
-# Classement
+# Classification
 ###########################
 
-#: étiquettes d'une ligne qui en font un chemin navigable (liste d'origine, écrite en clé=valeur)
+#: tags that make a line a navigable path (original list, written as key=value)
 PATH_TAGS = {
-    # Piétons
+    # Pedestrians
     'highway=footway', 'highway=pedestrian', 'highway=steps', 'highway=path', 'footway=sidewalk',
     'footway=crossing', 'footway=yes', 'sidewalk=both', 'sidewalk=left', 'sidewalk=right', 'sidewalk=yes',
     'foot=yes', 'foot=designated', 'foot=permissive',
-    # Piétons - intérieur
+    # Pedestrians - indoors
     'highway=corridor', 'indoor=corridor', 'highway=elevator', 'elevator=yes', 'conveying=forward',
     'conveying=backward', 'conveying=reversible', 'escalator=yes',
-    # Vélos
+    # Bicycles
     'highway=cycleway', 'bicycle=yes', 'bicycle=designated', 'bicycle=permissive', 'cycleway=lane',
     'cycleway=track', 'cycleway=both', 'cycleway=left', 'cycleway=right', 'cycleway=shared', 'cycleway=opposite',
     'cycleway=opposite_lane', 'cycleway=opposite_track',
     # Skateboards
     'skating=yes',
-    # Fauteuils roulants
+    # Wheelchairs
     'wheelchair=yes', 'wheelchair=designated', 'wheelchair=limited', 'kerb=lowered', 'kerb=flush',
     'ramp:wheelchair=yes', 'tactile_paving=yes',
-    # Quais des transports en commun (décision du 2026-12-08)
+    # Public transport platforms
     'public_transport=platform', 'railway=platform', 'highway=platform',
 }
 
-#: voies où l'on marche sur la chaussée faute de trottoir séparé : praticables sauf `foot=no` ou `foot=use_sidepath` (décisions du 2026-12-08 et 09).
-#: Elles gardent leur valeur `Highway`, que les conditions peuvent viser (« éviter la chaussée »).
+#: roads where people walk on the carriageway for lack of a separate sidewalk: walkable unless `foot=no` or
+#: `foot=use_sidepath`. They keep their `Highway` value, which conditions can target ("avoid the carriageway").
 WALKABLE_ROADS = {'service', 'residential', 'unclassified', 'living_street', 'track', 'tertiary', 'tertiary_link'}
-#: grandes voies : praticables seulement avec un trottoir déclaré sur la voie, ou un accès piéton explicite
+#: major roads: walkable only with a sidewalk declared on the way, or explicit pedestrian access
 MAJOR_ROADS = {'primary', 'primary_link', 'secondary', 'secondary_link', 'trunk', 'trunk_link', 'motorway',
                'motorway_link'}
 SIDEWALK_KEYS = ('sidewalk', 'sidewalk:both', 'sidewalk:left', 'sidewalk:right')
 SIDEWALK_PRESENT = {'both', 'left', 'right', 'yes'}
 FOOT_ALLOWED = {'yes', 'designated', 'permissive'}
 #: walking on the way itself is not allowed; `use_sidepath`: pedestrians must use the separately mapped sidewalk
-#: (decision of 2026-12-09)
 FOOT_FORBIDDEN = {'no', 'use_sidepath'}
 
 
 def is_navigable_line(tags: dict[str, str]) -> bool:
-    """Une ligne OSM est-elle un chemin praticable à pied ? `foot=no` l'emporte toujours ; une grande voie ne l'est
-    qu'avec un trottoir déclaré sur la voie (`sidewalk=separate` ne compte pas : le trottoir est alors un chemin à
-    part) ou un accès piéton explicite ; une petite voie l'est toujours ; sinon, il faut une étiquette de cheminement
-    (`PATH_TAGS`)."""
+    """Is an OSM line a walkable path? `foot=no` always wins; a major road is walkable only with a sidewalk declared
+    on the way (`sidewalk=separate` does not count: the sidewalk is then a separate path) or explicit pedestrian
+    access; a minor road always is; otherwise, a path tag is needed (`PATH_TAGS`)."""
     if tags.get('foot') in FOOT_FORBIDDEN:
         return False
     highway = tags.get('highway')
@@ -157,12 +154,12 @@ def is_navigable_line(tags: dict[str, str]) -> bool:
     if highway in WALKABLE_ROADS:
         return True
     return any(f'{k}={v}' in PATH_TAGS for k, v in tags.items())
-#: sur une way fermée, ces clés font une surface (bâtiment, salle, parc…) même avec `highway` ou `barrier`
+#: on a closed way, these keys make an area (building, room, park…) even with `highway` or `barrier`
 AREA_KEYS = ('building', 'building:part', 'amenity', 'leisure', 'landuse', 'natural', 'indoor', 'room', 'shop',
              'man_made', 'parking', 'place')
-#: étiquettes qui décrivent la structure d'une relation OSM, pas l'entité
+#: tags that describe the structure of an OSM relation, not the entity
 RELATION_STRUCTURE_KEYS = {'type'}
-#: ordre de préférence des clés pour choisir le type d'entité qui nomme une entité sans nom
+#: order of preference of the keys when choosing the entity kind that names an unnamed entity
 KIND_KEY_PRIORITY = ('amenity', 'shop', 'office', 'healthcare', 'tourism', 'leisure', 'sport', 'emergency',
                      'public_transport', 'railway', 'highway', 'entrance', 'door', 'room', 'indoor', 'building',
                      'building:part', 'man_made', 'barrier', 'landuse', 'natural', 'place')
@@ -172,8 +169,10 @@ CLASS_LABELS = {
     piirrite.NavigablePath: ('chemin navigable', 'navigable path'),
     piirrite.AreaOfInterest: ("zone d'intérêt", 'area of interest'),
 }
-LINK_KINDS = {'entrée': ('entrée', 'entrance'), 'ascenseur': ('ascenseur', 'elevator'),
-              'escalier': ("cage d'escalier", 'stairwell')}
+#: French and English labels of the derived connection kinds and of the sides of an entrance (`navigation`)
+LINK_KINDS = {'entrance': ('entrée', 'entrance'), 'elevator': ('ascenseur', 'elevator'),
+              'stairs': ("cage d'escalier", 'stairwell')}
+LINK_SIDES = {'indoor': ('intérieur', 'indoor'), 'outdoor': ('extérieur', 'outdoor')}
 SF_TYPES = {'POINT': sf.Point, 'LINESTRING': sf.LineString, 'POLYGON': sf.Polygon, 'MULTIPOLYGON': sf.MultiPolygon}
 
 
@@ -183,7 +182,7 @@ class Entity:
     cls: URIRef
     wkt: str
     tags: list[tuple[str, str]]
-    element: URIRef                      # l'élément OSM d'origine
+    element: URIRef                      # the original OSM element
 
 
 def shape_of(geometry_as_wkt: str) -> str:
@@ -191,7 +190,7 @@ def shape_of(geometry_as_wkt: str) -> str:
 
 
 def closed_way_is_linear(tags: dict[str, str]) -> bool:
-    """Une way fermée est-elle une boucle (ligne) plutôt qu'une surface, d'après les conventions OSM ?"""
+    """Is a closed way a loop (line) rather than an area, according to OSM conventions?"""
     if tags.get('area') in ('yes', 'no'):
         return tags['area'] == 'no'
     if any(k in tags for k in AREA_KEYS):
@@ -200,7 +199,7 @@ def closed_way_is_linear(tags: dict[str, str]) -> bool:
 
 
 def polygon_parts(geometry_as_wkt: str) -> list[str]:
-    """`MULTIPOLYGON(((…)),((…),(…)))` → un `POLYGON((…))` par polygone (avec ses trous), coordonnées recopiées."""
+    """`MULTIPOLYGON(((…)),((…),(…)))` → one `POLYGON((…))` per polygon (with its holes), coordinates copied."""
     inner = geometry_as_wkt.strip()[len('MULTIPOLYGON'):].strip()[1:-1]
     parts, depth, start = [], 0, 0
     for i, c in enumerate(inner):
@@ -222,17 +221,17 @@ def geometry(geometry_as_wkt: str):
 
 @lru_cache(maxsize=None)
 def metric(geometry_as_wkt: str):
-    """La géométrie en Lambert-93 (mètres), pour les tolérances."""
+    """The geometry in Lambert-93 (metres), for tolerances."""
     return transform(projection, geometry(geometry_as_wkt))
 
 
-#: au-delà de cette distance, une inclusion calculée par osm2rdf est démentie par la géométrie et écartée
+#: beyond this distance, a containment computed by osm2rdf is contradicted by the geometry and dropped
 CONTAINMENT_TOLERANCE_M = 1.0
 
 
 def containing_parts(b: 'Entity', parts: list['Entity']) -> list['Entity']:
-    """Les polygones d'un multipolygone découpé qui contiennent `b` (osm2rdf a calculé l'inclusion sur le tout) :
-    ceux qui le recouvrent, sinon celui qui en recouvre la plus grande part."""
+    """The polygons of a split multipolygon that contain `b` (osm2rdf computed containment on the whole): those that
+    cover it, otherwise the one that covers the largest part of it."""
     if len(parts) == 1:
         return parts
     inside = geometry(b.wkt)
@@ -245,7 +244,7 @@ def containing_parts(b: 'Entity', parts: list['Entity']) -> list['Entity']:
 
 
 def ring_as_linestring(geometry_as_wkt: str) -> str | None:
-    """`POLYGON((x y, …))` à un seul anneau → `LINESTRING(x y, …)`, coordonnées recopiées telles quelles."""
+    """`POLYGON((x y, …))` with a single ring → `LINESTRING(x y, …)`, coordinates copied as they are."""
     inner = geometry_as_wkt.strip()[len('POLYGON'):].strip()
     if inner.startswith('((') and inner.endswith('))') and '),' not in inner.replace(' ', ''):
         return f'LINESTRING({inner[2:-2]})'
@@ -263,7 +262,7 @@ def classify(osm_type: str, shape: str, tags: dict[str, str]) -> URIRef | None:
 
 
 def get_geometry(FoI_OSM_URI: URIRef, osm_graph: Graph) -> str | None:
-    """La géométrie WKT de l'élément, s'il en a exactement une."""
+    """The WKT geometry of the element, if it has exactly one."""
     found = [str(w) for g in osm_graph.objects(FoI_OSM_URI, geo.hasGeometry) for w in osm_graph.objects(g, geo.asWKT)]
     return found[0] if len(found) == 1 else None
 
@@ -293,19 +292,19 @@ def touches_outline(osm_type: str, geometry_as_wkt: str, outline: BaseGeometry |
 
 def make_entities(element: URIRef, osm_type: str, osm_graph: Graph, stats: Counter,
                   outline: BaseGeometry | None = None) -> list[Entity]:
-    """Les entités tirées d'un élément OSM : aucune, une, ou une par polygone d'un multipolygone."""
+    """The entities drawn from an OSM element: none, one, or one per polygon of a multipolygon."""
     tags = get_properties(element, osm_graph)
     if osm_type == 'relation':
         tags = [(k, v) for k, v in tags if k not in RELATION_STRUCTURE_KEYS]
     if not tags:
-        stats[f'{osm_type} sans étiquette : ignoré'] += 1
+        stats[f'{osm_type} without tags: ignored'] += 1
         return []
     geometry_as_wkt = get_geometry(element, osm_graph)
     if geometry_as_wkt is None:
-        stats[f'{osm_type} sans géométrie unique : ignoré'] += 1
+        stats[f'{osm_type} without a single geometry: ignored'] += 1
         return []
     if not touches_outline(osm_type, geometry_as_wkt, outline):
-        stats[f'{osm_type} hors du contour : ignoré'] += 1
+        stats[f'{osm_type} outside the outline: ignored'] += 1
         return []
     tag_dict = dict(tags)
     shape = shape_of(geometry_as_wkt)
@@ -313,25 +312,25 @@ def make_entities(element: URIRef, osm_type: str, osm_graph: Graph, stats: Count
         line = ring_as_linestring(geometry_as_wkt)
         if line:
             geometry_as_wkt, shape = line, 'LINESTRING'
-            stats['way fermée linéaire : polygone rendu en ligne'] += 1
+            stats['linear closed way: polygon turned into a line'] += 1
     cls = classify(osm_type, shape, tag_dict)
     if cls is None:
-        stats[f'{osm_type} de géométrie {shape} : ignoré'] += 1
+        stats[f'{osm_type} with {shape} geometry: ignored'] += 1
         return []
     stats[f'{osm_type} → {str(cls).split("#")[1]}'] += 1
     if shape == 'MULTIPOLYGON':
         parts = polygon_parts(geometry_as_wkt)
         if len(parts) > 1:
-            stats[f'{osm_type} multipolygone découpé en zones indépendantes'] += 1
-            stats['zones issues du découpage des multipolygones'] += len(parts)
+            stats[f'{osm_type} multipolygon split into independent areas'] += 1
+            stats['areas from split multipolygons'] += len(parts)
             return [Entity(entity_iri(f'{element}#{n}'), cls, part, tags, element) for n, part in enumerate(parts, 1)]
         geometry_as_wkt = parts[0]
-        stats[f'{osm_type} multipolygone à un seul polygone : rendu en polygone'] += 1
+        stats[f'{osm_type} single-polygon multipolygon: turned into a polygon'] += 1
     return [Entity(entity_iri(str(element)), cls, geometry_as_wkt, tags, element)]
 
 
 ###########################
-# Libellés, provenance, écriture
+# Labels, provenance, writing
 ###########################
 
 def first_kind(tags: dict[str, str], translator: TagTranslator) -> URIRef | None:
@@ -368,17 +367,18 @@ def labels(tags: dict[str, str], cls: URIRef, translator: TagTranslator, vocabul
 
 
 def link_labels(edge: Edge, source_labels: list[Literal]) -> list[Literal]:
-    """« Liaison déduite (entrée, intérieur) : Bâtiment Ada Byron » / « Derived connection (entrance, …): … »."""
+    """Labels such as "Liaison déduite (entrée, intérieur) : Bâtiment Ada Byron"@fr and
+    "Derived connection (entrance, indoor): Ada Byron building"@en."""
     plain = next((str(l) for l in source_labels if not l.language), None)
     by_lang = {l.language: str(l) for l in source_labels if l.language}
     kind_fr, kind_en = LINK_KINDS[edge.kind]
-    detail_en = {'intérieur': 'indoor', 'extérieur': 'outdoor'}.get(edge.detail, edge.detail)
-    return [Literal(f'Liaison déduite ({kind_fr}, {edge.detail}) : {by_lang.get("fr", plain)}', lang='fr'),
+    detail_fr, detail_en = LINK_SIDES.get(edge.detail, (edge.detail, edge.detail))
+    return [Literal(f'Liaison déduite ({kind_fr}, {detail_fr}) : {by_lang.get("fr", plain)}', lang='fr'),
             Literal(f'Derived connection ({kind_en}, {detail_en}): {by_lang.get("en", plain)}', lang='en')]
 
 
 def utc(stamp: str) -> str:
-    """Les dates OSM sont en UTC ; osm2rdf omet le fuseau horaire."""
+    """OSM dates are in UTC; osm2rdf leaves out the time zone."""
     return stamp if stamp.endswith('Z') or '+' in stamp[10:] else stamp + 'Z'
 
 
@@ -405,7 +405,7 @@ def write_provenance(g: Graph, iri: URIRef, element: URIRef, osm_graph: Graph) -
 
 
 ###########################
-# Graphe de navigation : écriture et contexte
+# Navigation graph: writing and context
 ###########################
 
 def write_network(network: Network, osm_graph: Graph, translator: TagTranslator, vocabulary: Graph,
@@ -413,8 +413,8 @@ def write_network(network: Network, osm_graph: Graph, translator: TagTranslator,
     translated: dict[URIRef, Translated] = {}
     n = len(network.edges)
     for count, ed in enumerate(network.edges):
-        if ed.kind == 'tronçon':
-            # une seule traduction (comptée dans le rapport) par chemin OSM, copiée sur chacun de ses tronçons
+        if ed.kind == 'segment':
+            # a single translation (counted in the report) per OSM way, copied onto each of its segments
             if ed.source.iri not in translated:
                 translated[ed.source.iri] = translator.translate(ed.tags)
             write_entity(g, ed.iri, piirrite.NavigablePath, ed.wkt, translated[ed.source.iri], translator,
@@ -426,7 +426,7 @@ def write_network(network: Network, osm_graph: Graph, translator: TagTranslator,
             g.add((ed.iri, PROV.wasDerivedFrom, ed.source.iri))
         for other in ed.touches:
             g.add((ed.iri, geo.sfTouches, other))
-        display_progress_bar(count, n, message=f'des {n} arêtes écrites…')
+        display_progress_bar(count, n, message=f'of the {n} edges written…')
     print()
 
 
@@ -436,8 +436,8 @@ def edge_shape(ed: Edge):
 
 
 def add_context_links(network: Network, areas: list[Entity], g: Graph, stats: Counter) -> None:
-    """geo:sfIntersects d'une arête vers chaque zone dont elle traverse l'intérieur, à un étage compatible
-    (une zone sans étage déclaré, comme un bâtiment, vaut pour tous les étages)."""
+    """geo:sfIntersects from an edge to each area whose interior it crosses, on a compatible level (an area without
+    a declared level, such as a building, applies to every level)."""
     shapes = [shapely_wkt.loads(a.wkt) for a in areas]
     area_levels = [declared_levels(dict(a.tags)) for a in areas]
     tree = STRtree(shapes)
@@ -448,20 +448,20 @@ def add_context_links(network: Network, areas: list[Entity], g: Graph, stats: Co
                 continue
             if line.relate_pattern(shapes[k], 'T********'):
                 g.add((ed.iri, geo.sfIntersects, areas[k].iri))
-                stats['arête → zone traversée (geo:sfIntersects)'] += 1
+                stats['edge → crossed area (geo:sfIntersects)'] += 1
 
 
 def edge_side(ed: Edge) -> bool | None:
-    """True à l'intérieur, False à l'extérieur, None des deux côtés. Une liaison d'entrée traverse le mur ; une liaison
-    d'ascenseur ou d'escalier est toujours intérieure."""
-    if ed.kind == 'entrée':
+    """True indoors, False outdoors, None on both sides. An entrance connection crosses the wall; an elevator or
+    stairs connection is always indoors."""
+    if ed.kind == 'entrance':
         return None
-    return ed.kind in ('ascenseur', 'escalier') or is_indoor(dict(ed.tags))
+    return ed.kind in ('elevator', 'stairs') or is_indoor(dict(ed.tags))
 
 
 def point_sides(points: list[Entity], areas: list[Entity]) -> list[bool | None]:
-    """Côté de chaque point : None pour une entrée ou une porte (elle est dans le mur), True pour un point étiqueté
-    `indoor` ou posé dans l'emprise d'un bâtiment, False sinon (un banc contre la façade est dehors)."""
+    """Side of each point: None for an entrance or a door (it is in the wall), True for a point tagged `indoor` or
+    lying within the footprint of a building, False otherwise (a bench against the façade is outdoors)."""
     footprints = [shapely_wkt.loads(a.wkt) for a in areas if 'building' in dict(a.tags)]
     tree = STRtree(footprints)
     sides: list[bool | None] = []
@@ -477,9 +477,9 @@ def point_sides(points: list[Entity], areas: list[Entity]) -> list[bool | None]:
 
 
 def add_passes_by(network: Network, points: list[Entity], areas: list[Entity], g: Graph, stats: Counter) -> None:
-    """passesBy d'une arête vers chaque point d'intérêt à moins de PASSES_BY_DISTANCE mètres, au même étage et du même
-    côté d'un mur (intérieur ou extérieur, voir `edge_side` et `point_sides`) : un couloir ne longe pas un banc posé
-    dehors contre la façade."""
+    """passesBy from an edge to each point of interest less than PASSES_BY_DISTANCE metres away, on the same level and
+    on the same side of a wall (indoors or outdoors, see `edge_side` and `point_sides`): a corridor does not pass by a
+    bench standing outdoors against the façade."""
     pts = [transform(projection, shapely_wkt.loads(p.wkt)) for p in points]
     pt_levels = [levels_or_ground(dict(p.tags)) for p in points]
     pt_sides = point_sides(points, areas)
@@ -490,7 +490,7 @@ def add_passes_by(network: Network, points: list[Entity], areas: list[Entity], g
         for k in tree.query(line.buffer(PASSES_BY_DISTANCE)):
             if pt_levels[k] & ed.levels and line.distance(pts[k]) < PASSES_BY_DISTANCE:
                 if side is not None and pt_sides[k] is not None and side != pt_sides[k]:
-                    stats['passesBy écartés : point et arête de part et d’autre d’un mur'] += 1
+                    stats['passesBy dropped: point and edge on either side of a wall'] += 1
                     continue
                 g.add((ed.iri, piirrite.passesBy, points[k].iri))
                 stats['passesBy'] += 1
@@ -499,14 +499,14 @@ def add_passes_by(network: Network, points: list[Entity], areas: list[Entity], g
 def fix_list(network: Network, label_of: dict[URIRef, list[Literal]]) -> str:
     out = io.StringIO()
     w = csv.writer(out, lineterminator='\n')
-    w.writerow(['element_osm', 'probleme', 'libelle'])
+    w.writerow(['osm_element', 'problem', 'label'])
     for e, problem in sorted(network.to_fix, key=lambda x: (x[1], str(x[0].element))):
         w.writerow([str(e.element), problem, str(label_of[e.iri][0])])
     return out.getvalue()
 
 
 ###########################
-# Traduction
+# Translation
 ###########################
 
 def use_osm_data_to_fill_in_data_graph(
@@ -516,11 +516,11 @@ def use_osm_data_to_fill_in_data_graph(
         data_graph: Graph,
         outline: BaseGeometry | None = None
 ) -> tuple[list[str], str]:
-    """Remplit `data_graph` ; renvoie le rapport sur les entités et la liste CSV des éléments à corriger dans OSM."""
+    """Fills `data_graph`; returns the report on entities and the CSV list of the elements to fix in OSM."""
     stats: Counter = Counter()
-    parts_of: dict[URIRef, list[Entity]] = {}       # élément OSM → ses entités (plusieurs : multipolygone découpé)
+    parts_of: dict[URIRef, list[Entity]] = {}       # OSM element → its entities (several: split multipolygon)
 
-    # Passe 1 : nodes, ways, relations
+    # Pass 1: nodes, ways, relations
     for osm_type in ('node', 'way', 'relation'):
         elements = sorted(s for s in set(osm_graph.subjects(RDF.type, osm[osm_type])) if isinstance(s, URIRef))
         n = len(elements)
@@ -528,7 +528,7 @@ def use_osm_data_to_fill_in_data_graph(
             found = make_entities(element, osm_type, osm_graph, stats, outline)
             if found:
                 parts_of[element] = found
-            display_progress_bar(count, n, message=f'des {n} {osm_type}s OSM lus…')
+            display_progress_bar(count, n, message=f'of the {n} OSM {osm_type}s read…')
         print()
 
     entities = [e for found in parts_of.values() for e in found]
@@ -537,18 +537,18 @@ def use_osm_data_to_fill_in_data_graph(
         by_class[piirrite.AreaOfInterest]
     label_of = {e.iri: labels(dict(e.tags), e.cls, translator, vocabulary) for e in entities}
 
-    # Passe 2 : entités autres que les chemins navigables (ceux-ci sont remplacés par leurs tronçons)
+    # Pass 2: entities other than navigable paths (those are replaced by their segments)
     for e in entities:
         if e.cls != piirrite.NavigablePath:
             write_entity(data_graph, e.iri, e.cls, e.wkt, translator.translate(e.tags), translator, label_of[e.iri])
             write_provenance(data_graph, e.iri, e.element, osm_graph)
 
-    # Passe 3 : graphe de navigation
-    print('Construction du graphe de navigation…')
+    # Pass 3: navigation graph
+    print('Building the navigation graph…')
     network = build_network(paths, points, areas)
     write_network(network, osm_graph, translator, vocabulary, label_of, data_graph)
 
-    # Passe 4 : inclusions calculées par osm2rdf (une way navigable est remplacée par ses tronçons)
+    # Pass 4: containments computed by osm2rdf (a navigable way is replaced by its segments)
     for s, o in osm_graph.subject_objects(OSM2RDF_SF.sfContains):
         containers, contained = parts_of.get(s), parts_of.get(o)
         if not containers or not contained or s == o or containers[0].cls != piirrite.AreaOfInterest:
@@ -556,22 +556,22 @@ def use_osm_data_to_fill_in_data_graph(
         for b in contained:
             targets = [ed.iri for ed in network.segments_of[b.iri]] if b.cls == piirrite.NavigablePath else [b.iri]
             for a in containing_parts(b, containers):
-                # OSM n'est qu'une source : une inclusion que la géométrie dément (à plus de 1 m) est écartée
+                # OSM is only a source: a containment that the geometry contradicts (more than 1 m) is dropped
                 if metric(a.wkt).distance(metric(b.wkt)) > CONTAINMENT_TOLERANCE_M:
-                    stats['inclusions osm2rdf démenties par la géométrie : écartées'] += 1
+                    stats['osm2rdf containments contradicted by the geometry: dropped'] += 1
                     continue
                 for t in targets:
                     data_graph.add((a.iri, geo.sfContains, t))
-                    stats['inclusions (geo:sfContains)'] += 1
+                    stats['containments (geo:sfContains)'] += 1
 
-    # Passe 5 : contexte et points d'intérêt longés, par arête et par étage
-    print('Zones traversées et points d\'intérêt longés…')
+    # Pass 5: context and points of interest passed by, per edge and per level
+    print('Crossed areas and points of interest passed by…')
     add_context_links(network, areas, data_graph, stats)
     add_passes_by(network, points, areas, data_graph, stats)
 
     named = sum(1 for e in entities if dict(e.tags).get('name', '').strip() not in UNKNOWN)
-    lines = [f'Entités OSM : {len(entities)} (dont {named} nommées dans OSM, {len(entities) - named} à libellé composé)']
-    lines += [f'{k} : {n}' for k, n in sorted(stats.items())]
-    lines += ['', 'Graphe de navigation :'] + [f'{k} : {n}' for k, n in sorted(network.stats.items())]
-    lines += [f'éléments à corriger dans OSM : {len(network.to_fix)} (ABox/reports/osm-a-corriger.csv)']
+    lines = [f'OSM entities: {len(entities)} ({named} named in OSM, {len(entities) - named} with a composed label)']
+    lines += [f'{k}: {n}' for k, n in sorted(stats.items())]
+    lines += ['', 'Navigation graph:'] + [f'{k}: {n}' for k, n in sorted(network.stats.items())]
+    lines += [f'elements to fix in OSM: {len(network.to_fix)} (ABox/reports/osm-to-fix.csv)']
     return lines, fix_list(network, label_of)

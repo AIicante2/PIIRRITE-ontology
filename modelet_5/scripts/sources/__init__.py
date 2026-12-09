@@ -1,7 +1,7 @@
-"""Sources de données de l'ABox : une classe par source, un graphe nommé par source.
+"""Data sources of the ABox: one class per source.
 
-Pour ajouter une source (fichier ou flux d'API), écrire une sous-classe de `base.Source` (ou `base.FileSource`) dans
-un nouveau module et l'ajouter à `SOURCES`.
+To add a source (a file or an API feed), write a subclass of `base.Source` (or `base.FileSource`) in a new module and
+add it to `SOURCES`.
 """
 from .meteo import MeteoSource
 from .osm import OsmSource

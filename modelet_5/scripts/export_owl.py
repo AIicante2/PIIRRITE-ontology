@@ -1,11 +1,9 @@
-"""Écrit `PIIRRITE.owl` (racine du dépôt) à partir de `modelet_5/TBox.ttl`, seule source de la TBox.
+"""Writes `PIIRRITE.owl` (root of the repository) from `modelet_5/TBox.ttl`, the only source of the TBox.
 
-`PIIRRITE.owl` était tenu à la main dans Protégé (OWL/XML) et divergeait de `TBox.ttl` ; Protégé y avait aussi recopié
-quelque 300 déclarations de termes importés (QUDT, VAEM, schema.org…). Depuis le 2026-11-13, il est **généré** : même
-graphe RDF que `TBox.ttl`, sérialisé en RDF/XML (lisible par Protégé, l'OWL API, Widoco, Jena). Ne plus l'éditer : on
-édite `TBox.ttl`, puis on relance ce script.
+`PIIRRITE.owl` is **generated**: the same RDF graph as `TBox.ttl`, serialised as RDF/XML (readable by Protégé, the OWL
+API, Widoco, Jena). Do not edit it: edit `TBox.ttl`, then run this script again.
 
-Usage, depuis la racine du dépôt :
+Usage, from the root of the repository:
   python -m modelet_5.scripts.export_owl
 """
 from pathlib import Path
@@ -20,11 +18,11 @@ MODELET = Path(get_current_path()).parent
 TBOX = MODELET / 'TBox.ttl'
 OWL = MODELET.parent / 'PIIRRITE.owl'
 
-# garder les formes lexicales telles quelles : rdflib réécrirait "INF"^^xsd:double en « inf », invalide en XSD
+# keep lexical forms as they are: rdflib would rewrite "INF"^^xsd:double as "inf", which is invalid in XSD
 rdflib.NORMALIZE_LITERALS = False
 tbox = Graph().parse(TBOX, format='turtle')
 OWL.write_text(tbox.serialize(format='xml'), encoding='utf-8')
 back = Graph().parse(OWL, format='xml')
 if not isomorphic(tbox, back):
-    raise SystemExit(f'{OWL.name} ne relit pas le même graphe que {TBOX.name}')
-print(f'{len(tbox)} triplets : {TBOX.relative_to(MODELET.parent)} -> {OWL.name} (relu à l’identique)')
+    raise SystemExit(f'{OWL.name} does not read back the same graph as {TBOX.name}')
+print(f'{len(tbox)} triples: {TBOX.relative_to(MODELET.parent)} -> {OWL.name} (read back identically)')

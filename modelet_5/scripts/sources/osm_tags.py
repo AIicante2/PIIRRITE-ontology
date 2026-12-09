@@ -1,20 +1,20 @@
-"""Lecture des étiquettes OSM (sous-étape 2.4).
+"""Reading of OSM tags.
 
-Une étiquette OSM est un couple (clé, valeur) : osm2rdf les fournit déjà séparés (prédicat `wiki/Key:<clé>`, objet
-= valeur). On ne découpe donc jamais sur « : » : les clés composées (`addr:street`, `building:levels`) et les valeurs
-qui contiennent « : » (adresses web, horaires) restent entières.
+An OSM tag is a (key, value) pair: osm2rdf already gives them separately (predicate `wiki/Key:<key>`, object = value).
+We therefore never split on ":": compound keys (`addr:street`, `building:levels`) and values that contain ":" (web
+addresses, opening hours) stay whole.
 
-Chaque étiquette est traduite d'après la fiche de sa propriété (`scripts/data/vocabulary/properties.csv`, via le
-GoT) :
-  - en une ou plusieurs valeurs SAREF typées (une par élément de liste) :
+Each tag is translated according to the record of its property (`scripts/data/vocabulary/properties.csv`, through
+the GoT):
+  - into one or several typed SAREF values (one per list item):
       boolean  yes / no                   -> xsd:boolean
-      integer  « 12 »                     -> xsd:integer
-      decimal  « 5.5 », « 30 km/h »       -> xsd:decimal, converti dans l'unité de la fiche (saref:isMeasuredIn)
-      enum, text, date                    -> chaîne, telle quelle
-    `incline` : un pourcentage devient un décimal en %, un sens (« up », « down ») reste une chaîne ;
-  - en types d'entité (`saref:hasFeatureKind`) pour les étiquettes qui classent une entité (`amenity=bench`).
-Les valeurs inconnues (« ? ») ne produisent pas de valeur (inconnu n'est pas « non ») ; une valeur non conforme à sa
-fiche est conservée en chaîne. Rien n'est perdu en silence : tout est compté dans le rapport.
+      integer  "12"                       -> xsd:integer
+      decimal  "5.5", "30 km/h"           -> xsd:decimal, converted into the unit of the record (saref:isMeasuredIn)
+      enum, text, date                    -> string, as it is
+    `incline`: a percentage becomes a decimal in %, a direction ("up", "down") stays a string;
+  - into entity kinds (`saref:hasFeatureKind`) for the tags that classify an entity (`amenity=bench`).
+Unknown values ("?") produce no value (unknown is not "no"); a value that does not match its record is kept as a
+string. Nothing is lost silently: everything is counted in the report.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ OSM_WIKI_KEY = 'https://wiki.openstreetmap.org/wiki/Key:'
 UNKNOWN = {'?', 'unknown', ''}
 BOOLEANS = {'yes': True, 'no': False}
 
-# facteurs de conversion vers l'unité de la fiche, selon l'unité écrite après le nombre
+# conversion factors into the unit of the record, according to the unit written after the number
 CONVERSIONS: dict[str, dict[str, Decimal]] = {
     'M': {'': Decimal(1), 'm': Decimal(1), 'cm': Decimal('0.01'), 'mm': Decimal('0.001'), 'km': Decimal(1000),
           'ft': Decimal('0.3048')},
@@ -47,8 +47,7 @@ NUMBER = re.compile(r'^\s*(-?\d+(?:[.,]\d+)?)\s*([A-Za-z/%]*)\s*$')
 
 def value_name(prop: URIRef) -> str:
     """Last segment of a property value IRI, `<entity>/value/<name>`. A raw OSM key keeps its full name
-    (`roof:height` → `roof%3Aheight`): its last part alone collides with other keys (`height`).
-    Decision of 2026-12-09."""
+    (`roof:height` → `roof%3Aheight`): its last part alone collides with other keys (`height`)."""
     iri = str(prop)
     if iri.startswith(OSM_WIKI_KEY):
         return quote(iri[len(OSM_WIKI_KEY):], safe='')
@@ -96,7 +95,7 @@ class TagTranslator:
         self.examples: dict[tuple[str, str], list[str]] = defaultdict(list)
         self.counting = True
 
-    # -- comptes rendus ------------------------------------------------------------------------------------------
+    # -- reports ------------------------------------------------------------------------------------------------
     def note(self, key: str, outcome: str, raw: str = '') -> None:
         if not self.counting:
             return
@@ -109,33 +108,33 @@ class TagTranslator:
         total = Counter()
         for c in self.stats.values():
             total.update(c)
-        lines = ['Bilan global : ' + ', '.join(f'{k} {n}' for k, n in total.most_common())]
+        lines = ['Overall: ' + ', '.join(f'{k} {n}' for k, n in total.most_common())]
         for key in sorted(self.stats):
             c = self.stats[key]
-            odd = {o: n for o, n in c.items() if o not in ('typée', 'chaîne', 'type d\'entité')}
+            odd = {o: n for o, n in c.items() if o not in ('typed', 'string', 'entity kind')}
             if odd:
-                parts = [f"{o} {n} (ex. {', '.join(repr(x) for x in self.examples[(key, o)])})" for o, n in odd.items()]
-                lines.append(f'{key} : ' + ' ; '.join(parts))
+                parts = [f"{o} {n} (e.g. {', '.join(repr(x) for x in self.examples[(key, o)])})" for o, n in odd.items()]
+                lines.append(f'{key}: ' + '; '.join(parts))
         return lines
 
-    # -- traduction ----------------------------------------------------------------------------------------------
+    # -- translation --------------------------------------------------------------------------------------------
     def values(self, key: str, raw: str) -> list[Value]:
         spec = self.specs.get(key)
         if spec is None:
-            self.note(key, 'clé absente du vocabulaire (chaîne)', raw)
+            self.note(key, 'key missing from the vocabulary (string)', raw)
             return [Value(Literal(raw))]
         parts = [x.strip() for x in raw.split(spec.separator)] if spec.separator else [raw.strip()]
         out = []
         for part in parts:
             if part in UNKNOWN:
-                self.note(key, 'inconnue, ignorée', raw)
+                self.note(key, 'unknown, ignored', raw)
                 continue
             v = self.convert(spec, part)
             if v is None:
-                self.note(key, 'non conforme, gardée en chaîne', part)
+                self.note(key, 'not conforming, kept as a string', part)
                 v = Value(Literal(part))
             else:
-                self.note(key, 'typée' if v.literal.datatype else 'chaîne')
+                self.note(key, 'typed' if v.literal.datatype else 'string')
             out.append(v)
         return out
 
@@ -174,14 +173,14 @@ class TagTranslator:
             if k is not None and k not in found:
                 found.append(k)
         if found:
-            self.note(key, "type d'entité")
+            self.note(key, 'entity kind')
         return found
 
     def prop(self, key: str) -> URIRef:
         return self.specs[key].prop if key in self.specs else URIRef(OSM_WIKI_KEY + key)
 
     def translate(self, tags: list[tuple[str, str]], count: bool = True) -> Translated:
-        """Types d'entité et valeurs tirés des étiquettes. `count=False` : sans compter dans le rapport (copies)."""
+        """Entity kinds and values drawn from the tags. `count=False`: without counting in the report (copies)."""
         saved, self.counting = self.counting, count
         try:
             kinds: list[URIRef] = []
@@ -194,14 +193,14 @@ class TagTranslator:
             self.counting = saved
 
     def add(self, subject: URIRef, tags: list[tuple[str, str]], g: Graph) -> None:
-        """Ajoute à `subject` les valeurs SAREF et les types d'entité tirés de ses étiquettes."""
+        """Adds to `subject` the SAREF values and entity kinds drawn from its tags."""
         self.write(subject, self.translate(tags), g)
 
     def write(self, subject: URIRef, translated: Translated, g: Graph) -> None:
-        """Écrit des étiquettes déjà traduites sur `subject` (une entité, ou chaque tronçon d'un chemin).
+        """Writes already translated tags on `subject` (an entity, or each segment of a way).
 
-        Pas de nœud blanc (D4) : une valeur reçoit un IRI dérivé de celui de son entité,
-        `<entité>/value/<Propriété>`, numéroté (`/1`, `/2`…) quand la propriété a plusieurs valeurs (liste).
+        No blank node: a value receives an IRI derived from that of its entity, `<entity>/value/<Property>`, numbered
+        (`/1`, `/2`…) when the property has several values (list).
         """
         for kind in translated.kinds:
             g.add((subject, saref.hasFeatureKind, kind))

@@ -1,29 +1,30 @@
-"""Génère le vocabulaire SKOS du modelet 5 (GoT.ttl), sans aucun accès réseau.
+"""Generates the SKOS vocabulary of modelet 5 (GoT.ttl), without any network access.
 
-Entrées, figées dans le modelet :
-  scripts/data/osm.ttl                     clés et valeurs OSM réellement présentes sur le campus
-  scripts/data/vocabulary/properties.csv   fiches des propriétés curées (OSM, météo, pollen) : type, unité, libellés
-  scripts/data/vocabulary/kinds.csv        types d'entité, un par étiquette clé=valeur qui classe une entité
-  scripts/data/vocabulary/values.csv       valeurs admises des énumérations qui ne classent pas d'entité
-  scripts/data/vocabulary/osm_wiki.json    définitions du wiki OSM (EN, FR), figées par fetch_osm_wiki.py
-                                           (CC BY-SA 2.0, attribuées à la révision de chaque page)
+Inputs, frozen in the modelet:
+  scripts/data/osm.ttl                     OSM keys and values actually present on the campus
+  scripts/data/vocabulary/properties.csv   records of the curated properties (OSM, weather, pollen): datatype, unit,
+                                           labels
+  scripts/data/vocabulary/kinds.csv        entity kinds, one per key=value tag that classifies an entity
+  scripts/data/vocabulary/values.csv       allowed values of the enumerations that do not classify an entity
+  scripts/data/vocabulary/osm_wiki.json    definitions from the OSM wiki (EN, FR), frozen by fetch_osm_wiki.py
+                                           (CC BY-SA 2.0, attributed to the revision of each page)
 
-Licence du vocabulaire produit : CC BY-SA 4.0.
+Licence of the vocabulary produced: CC BY-SA 4.0.
 
-Sorties :
-  GoT.ttl                                  le vocabulaire (graphe …/vocabulary)
-  scripts/data/vocabulary/rapport.txt      clés non curées, valeurs hors énumération, noms résolus à la main
-  scripts/data/vocabulary/correspondance.csv  anciens noms (P_*, K_*, S_*) -> nouveaux, avec --correspondance
+Outputs:
+  GoT.ttl                                  the vocabulary (graph …/vocabulary)
+  scripts/data/vocabulary/report.txt       uncurated keys, values outside enumerations, names resolved by hand
+  scripts/data/vocabulary/mapping.csv      old names (P_*, K_*, S_*) -> new ones, with --mapping
 
-Règles de nommage (noms plats dans pcv:, sans préfixe de type) :
-  - propriété : clé OSM en CamelCase (addr:street -> AddrStreet), sauf nom imposé par properties.csv ;
-  - type d'entité : nom donné par kinds.csv (ex. amenity=bicycle_parking -> BicycleParking) ;
-  - valeur admise : nom de la propriété + valeur en CamelCase (surface=asphalt -> SurfaceAsphalt).
-  Deux concepts différents ne peuvent pas porter le même nom : la génération s'arrête et liste les collisions,
-  à trancher dans les fichiers CSV.
+Naming rules (flat names in pcv:, without a type prefix):
+  - property: OSM key in CamelCase (addr:street -> AddrStreet), unless properties.csv imposes a name;
+  - entity kind: name given by kinds.csv (e.g. amenity=bicycle_parking -> BicycleParking);
+  - allowed value: name of the property + value in CamelCase (surface=asphalt -> SurfaceAsphalt).
+  Two different concepts cannot have the same name: the generation stops and lists the collisions, to be resolved
+  in the CSV files.
 
-Usage, depuis la racine du dépôt :
-  python -m modelet_5.scripts.creation [--correspondance ANCIEN_GoT.ttl]
+Usage, from the root of the repository:
+  python -m modelet_5.scripts.creation [--mapping OLD_GoT.ttl]
 """
 from __future__ import annotations
 
@@ -49,13 +50,13 @@ unit = Namespace('http://qudt.org/vocab/unit/')
 OSM_KEY = 'https://www.openstreetmap.org/wiki/Key:'
 OSM_TAG = 'https://wiki.openstreetmap.org/wiki/Tag:'
 OSM_WIKI_KEY = 'https://wiki.openstreetmap.org/wiki/Key:'
-DATASET = 'https://w3id.org/piirrite/data/dataset/'   # jeu de données d'une source (sources/base.py)
+DATASET = 'https://w3id.org/piirrite/data/dataset/'   # dataset of a source (sources/base.py)
 
 MODELET = Path(get_current_path()).parent
 DATA = MODELET / 'scripts' / 'data'
 VOCAB = DATA / 'vocabulary'
 GOT_FILE = MODELET / 'GoT.ttl'
-WIKI_FILE = VOCAB / 'osm_wiki.json'          # instantané figé par fetch_osm_wiki.py
+WIKI_FILE = VOCAB / 'osm_wiki.json'          # snapshot frozen by fetch_osm_wiki.py
 WIKI_REVISION = 'https://wiki.openstreetmap.org/w/index.php?oldid='
 VOCABULARY = URIRef('https://w3id.org/piirrite/vocabulary')
 CC_BY_SA = URIRef('https://creativecommons.org/licenses/by-sa/4.0/')
@@ -79,7 +80,7 @@ def natural(s: str) -> str:
 
 
 def old_local(s: str) -> str:
-    """Nom local produit par l'ancien creation.py (pour la table de correspondance)."""
+    """Local name produced by the former creation.py (for the mapping table)."""
     s = ascii_fold(s.replace('-', '_'))
     s = re.sub(r'[^A-Za-z0-9_]+', '_', s)
     s = re.sub(r'_+', '_', s).strip('_')
@@ -92,8 +93,8 @@ def read_csv(name: str) -> list[dict[str, str]]:
 
 
 def campus_tags() -> dict[str, Counter]:
-    """Toutes les clés OSM du campus et leurs valeurs (avec le nombre d'usages)."""
-    print('Lecture des étiquettes OSM du campus…')
+    """All the OSM keys of the campus and their values (with their number of uses)."""
+    print('Reading the OSM tags of the campus…')
     g = Graph()
     g.parse(DATA / 'osm.ttl', format='turtle')
     tags: dict[str, Counter] = defaultdict(Counter)
@@ -110,7 +111,7 @@ class Vocabulary:
                            ('unit', unit), ('dcterms', DCTERMS), ('rdfs', RDFS)):
             self.g.bind(prefix, ns)
         self.g.bind('prov', PROV)
-        self.owner: dict[str, str] = {}          # nom -> ce qui le porte (pour détecter les collisions)
+        self.owner: dict[str, str] = {}          # name -> what bears it (to detect collisions)
         self.collisions: list[str] = []
         self.report: list[str] = []
         self.wiki_meta = json.loads(WIKI_FILE.read_text(encoding='utf-8')) if WIKI_FILE.exists() else {'pages': {}}
@@ -118,8 +119,8 @@ class Vocabulary:
         self.used = Counter()
 
     def definitions(self, s: URIRef, mine_fr: str, mine_en: str, title_en: str = '') -> None:
-        """Définition du wiki OSM si elle existe (attribuée à sa révision), sinon la nôtre ; quand le wiki en
-        fournit une, notre texte (précisions propres à PIIRRITE) devient une note d'application."""
+        """Definition from the OSM wiki if there is one (attributed to its revision), otherwise ours; when the wiki
+        provides one, our text (details specific to PIIRRITE) becomes a scope note."""
         for lang, mine, title in (('en', mine_en, title_en), ('fr', mine_fr, f'FR:{title_en}' if title_en else '')):
             page = self.wiki.get(title) if title else None
             if page:
@@ -158,7 +159,7 @@ class Vocabulary:
 
     def claim(self, name: str, what: str) -> URIRef:
         if name in self.owner and self.owner[name] != what:
-            self.collisions.append(f'{name} : {self.owner[name]}  /  {what}')
+            self.collisions.append(f'{name}: {self.owner[name]}  /  {what}')
         self.owner.setdefault(name, what)
         return pcv[name]
 
@@ -173,7 +174,7 @@ class Vocabulary:
             self.g.add((s, SKOS.definition, Literal(def_en, lang='en')))
 
     def scheme(self, name: str, fr: str, en: str) -> URIRef:
-        s = self.claim(name, 'schéma')
+        s = self.claim(name, 'scheme')
         self.g.add((s, RDF.type, SKOS.ConceptScheme))
         self.labels(s, fr, en)
         return s
@@ -186,7 +187,7 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
     values_scheme = v.scheme('PropertyValues', 'Valeurs admises', 'Allowed values')
     names: dict = {'property': {}, 'kind': {}, 'value': {}}
 
-    # 1. Types d'entité (kinds.csv) ; plusieurs étiquettes peuvent partager un même type
+    # 1. Entity kinds (kinds.csv); several tags may share the same kind
     kind_rows = read_csv('kinds.csv')
     classifying = {r['tag'].split('=', 1)[0] for r in kind_rows if '=' in r['tag']}
     kinds: dict[str, URIRef] = {}
@@ -194,7 +195,7 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
     for r in kind_rows:
         by_name[r['name']].append(r)
     for name, rows in by_name.items():
-        k = v.claim(name, 'type ' + ' + '.join(r['tag'] for r in rows))
+        k = v.claim(name, 'kind ' + ' + '.join(r['tag'] for r in rows))
         v.g.add((k, RDF.type, saref.FeatureKind))
         v.g.add((k, RDF.type, SKOS.Concept))
         v.g.add((k, SKOS.inScheme, kinds_scheme))
@@ -211,9 +212,9 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
                 v.g.add((k, SKOS.broader, pcv[r['broader']]))
     for name, rows in by_name.items():
         if len(rows) > 1:
-            v.report.append(f"type fusionné : {name} <- {', '.join(r['tag'] for r in rows)}")
+            v.report.append(f"merged kind: {name} <- {', '.join(r['tag'] for r in rows)}")
 
-    # 2. Propriétés : fiches curées + toutes les autres clés du campus (non curées)
+    # 2. Properties: curated records + all the other keys of the campus (uncurated)
     rows = read_csv('properties.csv')
     curated = {(r['source'], r['key']): r for r in rows}
     for key in sorted(tags):
@@ -224,9 +225,9 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
     properties: dict[tuple[str, str], URIRef] = {}
     for (source, key), r in sorted(curated.items()):
         if r['datatype'] not in DATATYPES:
-            sys.exit(f'type inconnu pour {source}:{key} : {r["datatype"]!r}')
+            sys.exit(f'unknown datatype for {source}:{key}: {r["datatype"]!r}')
         name = r['name'] or camel(key)
-        p = v.claim(name, f'propriété {source}:{key}')
+        p = v.claim(name, f'property {source}:{key}')
         properties[(source, key)] = p
         names['property'][(source, key)] = name
         v.g.add((p, RDF.type, saref.Property))
@@ -240,15 +241,16 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
             v.g.add((p, qudt.applicableUnit, unit[r['unit']]))
         if r.get('uncurated'):
             v.g.add((p, SKOS.editorialNote, Literal('Propriété non curée : valeur conservée en texte.', lang='fr')))
+            v.g.add((p, SKOS.editorialNote, Literal('Uncurated property: value kept as text.', lang='en')))
         if r['name'] and r['name'] != camel(key):
-            v.report.append(f'nom imposé : {source}:{key} -> {r["name"]}')
-        # les types d'entité issus de cette clé sont aussi ses valeurs admises
+            v.report.append(f'imposed name: {source}:{key} -> {r["name"]}')
+        # the entity kinds drawn from this key are also its allowed values
         if source == 'osm' and key in classifying:
             for tag, k in kinds.items():
                 if tag.split('=', 1)[0] == key:
                     v.g.add((p, piirrite.hasAllowedValue, k))
 
-    # 3. Valeurs admises des autres énumérations
+    # 3. Allowed values of the other enumerations
     by_key: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for (source, key) in curated:
         by_key[key].append((source, key))
@@ -256,10 +258,10 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
     for r in read_csv('values.csv'):
         owners = by_key.get(r['key'], [])
         if len(owners) != 1:
-            sys.exit(f"values.csv : clé {r['key']!r} introuvable ou ambiguë ({owners})")
+            sys.exit(f"values.csv: key {r['key']!r} not found or ambiguous ({owners})")
         owner = owners[0]
         name = f"{names['property'][owner]}{camel(r['value'])}"
-        val = v.claim(name, f"valeur {owner[1]}={r['value']}")
+        val = v.claim(name, f"value {owner[1]}={r['value']}")
         v.g.add((val, RDF.type, SKOS.Concept))
         v.g.add((val, SKOS.inScheme, values_scheme))
         v.g.add((val, SKOS.notation, Literal(r['value'])))
@@ -271,7 +273,7 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
         enum_values[owner].add(r['value'])
         names['value'][(owner, r['value'])] = name
 
-    # 4. Contrôles : valeurs du campus hors énumération, inconnues
+    # 4. Checks: campus values outside enumerations, unknown values
     for (source, key), r in sorted(curated.items()):
         if source != 'osm' or key not in tags:
             continue
@@ -283,31 +285,31 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
                 seen[part.strip()] += n
         unknown = sum(n for x, n in seen.items() if x in UNKNOWN)
         if unknown:
-            v.report.append(f'valeur inconnue (« ? ») : {key} x{unknown}')
+            v.report.append(f'unknown value ("?"): {key} x{unknown}')
         if r['datatype'] == 'enum':
             outside = {x: n for x, n in seen.items() if x not in allowed and x not in UNKNOWN}
             if outside:
-                v.report.append(f'hors énumération : {key} : {dict(sorted(outside.items(), key=lambda i: -i[1]))}')
+                v.report.append(f'outside enumeration: {key}: {dict(sorted(outside.items(), key=lambda i: -i[1]))}')
         if r['datatype'] == 'boolean':
             outside = {x: n for x, n in seen.items() if x not in {'yes', 'no'} | UNKNOWN}
             if outside:
-                v.report.append(f'booléen non conforme : {key} : {outside}')
+                v.report.append(f'non-conforming boolean: {key}: {outside}')
         if r['datatype'] in ('integer', 'decimal'):
             bad = {x: n for x, n in seen.items() if x not in UNKNOWN and not re.fullmatch(r'-?\d+(\.\d+)?', x)}
             if bad:
-                v.report.append(f'nombre illisible : {key} : {bad}')
+                v.report.append(f'unreadable number: {key}: {bad}')
     for tag in sorted(f'{k}={x}' for k in classifying for x in tags.get(k, {})):
         if tag not in kinds and tag.split('=', 1)[1] not in {'no'} | UNKNOWN:
-            v.report.append(f'étiquette classante sans type d\'entité : {tag}')
+            v.report.append(f'classifying tag without an entity kind: {tag}')
     n_uncurated = sum(1 for r in curated.values() if r.get('uncurated'))
     v.header()
-    v.report.insert(0, f'{len(curated)} propriétés ({len(curated) - n_uncurated} curées, {n_uncurated} non curées), '
-                       f'{len(by_name)} types d\'entité, {len(names["value"])} valeurs admises ; définitions : '
+    v.report.insert(0, f'{len(curated)} properties ({len(curated) - n_uncurated} curated, {n_uncurated} uncurated), '
+                       f'{len(by_name)} entity kinds, {len(names["value"])} allowed values; definitions: '
                        + ', '.join(f'{k} {n}' for k, n in sorted(v.used.items())))
     return v, names
 
 
-def correspondance(old_file: Path, names: dict) -> list[tuple[str, str, str]]:
+def mapping(old_file: Path, names: dict) -> list[tuple[str, str, str]]:
     old = Graph()
     old.parse(old_file, format='turtle')
     old_names = {str(s)[len(str(pcv)):] for s in old.subjects() if str(s).startswith(str(pcv))}
@@ -315,39 +317,39 @@ def correspondance(old_file: Path, names: dict) -> list[tuple[str, str, str]]:
     for (source, key), name in sorted(names['property'].items()):
         for cand in (f'P_{old_local(key)}', f'S_{old_local(key)}', f'P_{key}'):
             if cand in old_names:
-                rows.append((cand, name, f'propriété {source}:{key}'))
+                rows.append((cand, name, f'property {source}:{key}'))
     for tag, name in sorted(names['kind'].items()):
         value = tag.split('=', 1)[-1]
         for cand in (f'K_{old_local(value)}', f'K_{value}'):
             if cand in old_names:
-                rows.append((cand, name, f'type {tag}'))
+                rows.append((cand, name, f'kind {tag}'))
     return sorted(set(rows))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--correspondance', type=Path, help='ancien GoT.ttl, pour écrire la table de correspondance')
+    parser.add_argument('--mapping', type=Path, help='former GoT.ttl, to write the mapping table')
     args = parser.parse_args()
 
     v, names = build(campus_tags())
     if v.collisions:
-        print('Collisions de noms à trancher dans les fichiers CSV :')
+        print('Name collisions, to be resolved in the CSV files:')
         for c in sorted(set(v.collisions)):
             print('  ', c)
         sys.exit(1)
 
-    if args.correspondance:
-        rows = correspondance(args.correspondance, names)
-        with open(VOCAB / 'correspondance.csv', 'w', encoding='utf-8', newline='') as f:
+    if args.mapping:
+        rows = mapping(args.mapping, names)
+        with open(VOCAB / 'mapping.csv', 'w', encoding='utf-8', newline='') as f:
             w = csv.writer(f)
-            w.writerow(['ancien', 'nouveau', 'origine'])
+            w.writerow(['old', 'new', 'origin'])
             w.writerows(rows)
-        print(f'{len(rows)} correspondances écrites.')
+        print(f'{len(rows)} mappings written.')
 
     v.g.serialize(GOT_FILE, format='turtle')
-    (VOCAB / 'rapport.txt').write_text('\n'.join(v.report) + '\n', encoding='utf-8')
+    (VOCAB / 'report.txt').write_text('\n'.join(v.report) + '\n', encoding='utf-8')
     print(v.report[0])
-    print(f'{len(v.g)} triplets écrits dans GoT.ttl ; rapport : scripts/data/vocabulary/rapport.txt')
+    print(f'{len(v.g)} triples written to GoT.ttl; report: scripts/data/vocabulary/report.txt')
 
 
 if __name__ == '__main__':

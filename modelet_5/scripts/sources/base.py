@@ -1,14 +1,14 @@
-"""Socle commun des sources de données de l'ABox.
+"""Common ground of the ABox data sources.
 
-Chaque source (fichier statique aujourd'hui, flux d'API demain) :
-  1. charge ses données brutes (`load`) ;
-  2. les traduit en triplets PIIRRITE (`build`), écrits dans son propre fichier (`ABox/environment/<source>.ttl`) ;
-  3. se décrit comme jeu de données (`describe`, `…/data/dataset/<source>`, dans le graphe des métadonnées) :
-     origine, licence, empreinte, fréquence de mise à jour.
+Each source (a static file today, an API feed tomorrow):
+  1. loads its raw data (`load`);
+  2. translates it into PIIRRITE triples (`build`), written to its own file (`ABox/environment/<source>.ttl`);
+  3. describes itself as a dataset (`describe`, `…/data/dataset/<source>`, in the metadata graph):
+     origin, licence, checksum, update frequency.
 
-Les fichiers restent séparés (une description sémantisée par source, régénérable seule), mais tout l'environnement
-est fusionné dans un seul graphe nommé, `…/graph/environment`, le seul requêté (décision du 2026-11-11). La provenance
-d'une entité est portée par `dcterms:source` ; celle d'un jeu de données par sa description.
+The files stay separate (one semantic description per source, which can be regenerated on its own), but the whole
+environment is merged into a single named graph, `…/graph/environment`, the only one queried. The provenance of an
+entity is given by `dcterms:source`; that of a dataset by its description.
 """
 from __future__ import annotations
 
@@ -27,18 +27,18 @@ from rdflib.namespace import DCAT, DCTERMS, OWL, PROV, RDF, RDFS, SKOS, XSD
 
 piirrite = Namespace('https://w3id.org/piirrite/core#')
 pcv      = Namespace('https://w3id.org/piirrite/vocabulary#')
-data    = Namespace('https://w3id.org/piirrite/data/')   # IRI hiérarchiques en « / » (section 3 de l'architecture)
+data    = Namespace('https://w3id.org/piirrite/data/')   # hierarchical IRIs, with "/"
 environment = Namespace(data + 'environment/')
-datasets = Namespace(data + 'dataset/')       # un jeu de données par source : …/data/dataset/osm
-#: espace des UUID v5 des entités de l'environnement. Figé sur l'ancien espace de noms des données (avant le passage
-#: en w3id le 2026-11-16) pour que les UUID, opaques, restent stables d'une génération à l'autre.
+datasets = Namespace(data + 'dataset/')       # one dataset per source: …/data/dataset/osm
+#: namespace of the v5 UUIDs of environment entities. Frozen on the former data namespace (before the move to w3id)
+#: so that the UUIDs, which are opaque, stay stable from one generation to the next.
 ENTITY_UUID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, 'http://piirrite.univ-lyon1.fr/data/environment/')
-#: ancien espace des jeux de données : les origines des zones de pollen et de météo y restent exprimées (même raison)
+#: former dataset namespace: the origins of the pollen and weather zones are still expressed in it (same reason)
 LEGACY_DATASETS = 'http://piirrite.univ-lyon1.fr/data/dataset/'
 
 
 def legacy_origin(dataset) -> str:
-    """IRI d'un jeu de données dans l'ancien espace, pour calculer des UUID stables (voir ENTITY_UUID_NAMESPACE)."""
+    """IRI of a dataset in the former namespace, to compute stable UUIDs (see ENTITY_UUID_NAMESPACE)."""
     return LEGACY_DATASETS + str(dataset).removeprefix(str(datasets))
 osm      = Namespace('https://www.openstreetmap.org/')
 saref    = Namespace('https://saref.etsi.org/core/')
@@ -58,12 +58,12 @@ CC_BY_SA = URIRef('https://creativecommons.org/licenses/by-sa/4.0/')
 
 
 def entity_iri(origin: str) -> URIRef:
-    """IRI opaque d'une entité de l'environnement : `…/data/environment/<uuid>`.
+    """Opaque IRI of an environment entity: `…/data/environment/<uuid>`.
 
-    L'IRI ne dit rien de la source (une entité peut être décrite par plusieurs sources ; sa provenance est portée par
-    `dcterms:source`). L'UUID (version 5) est calculé à partir de l'identifiant d'origine de l'élément (pour OSM, son
-    IRI `https://www.openstreetmap.org/way/123`) : la même entité garde donc le même IRI d'une génération à l'autre,
-    sans table de correspondance. Cet UUID ne doit jamais être réinterprété.
+    The IRI says nothing about the source (an entity may be described by several sources; its provenance is given by
+    `dcterms:source`). The UUID (version 5) is computed from the original identifier of the element (for OSM, its IRI
+    `https://www.openstreetmap.org/way/123`): the same entity therefore keeps the same IRI from one generation to the
+    next, without a mapping table. This UUID must never be interpreted.
     """
     return environment[str(uuid.uuid5(ENTITY_UUID_NAMESPACE, origin))]
 
@@ -79,52 +79,52 @@ def init_graph() -> Graph:
 
 @dataclass
 class BuildContext:
-    """Ce que toutes les sources partagent pendant une génération."""
-    vocabulary: Graph          # glossaire SKOS (GoT.ttl)
-    generated_at: datetime     # instant de la génération, avec fuseau horaire
+    """What all sources share during a generation."""
+    vocabulary: Graph          # SKOS glossary (GoT.ttl)
+    generated_at: datetime     # time of the generation, with its time zone
     modelet_dir: Path
 
 
 class Source(ABC):
-    """Une source de données qui alimente un graphe nommé de l'environnement."""
+    """A data source that feeds a named graph of the environment."""
 
-    #: identifiant court, utilisé dans les IRI et les noms de fichiers
+    #: short identifier, used in IRIs and file names
     id: str
-    #: famille du graphe : 'environment' (carte, contexte)…
+    #: graph family: 'environment' (map, context)…
     family: str = 'environment'
     title: dict[str, str]
     description: dict[str, str]
     license: URIRef
     rights_holder: str
-    #: fréquence de mise à jour (vocabulaire « frequency » de l'UE) : NEVER pour un instantané figé
+    #: update frequency (EU "frequency" vocabulary): NEVER for a frozen snapshot
     periodicity: URIRef = freq.NEVER
-    #: données simulées (temporaires) plutôt que mesurées
+    #: simulated (temporary) rather than measured data
     synthetic: bool = False
 
     @property
     def dataset(self) -> URIRef:
-        """Le jeu de données de la source (dcat:Dataset), décrit dans le graphe des métadonnées."""
+        """The dataset of the source (dcat:Dataset), described in the metadata graph."""
         return datasets[self.id]
 
     @property
     def graph(self) -> URIRef:
-        """Le graphe nommé où vont ses triplets : un seul par famille (`…/graph/environment`), le seul requêté."""
+        """The named graph its triples go to: one per family (`…/graph/environment`), the only one queried."""
         return URIRef(GRAPH + self.family)
 
     @abstractmethod
     def load(self, context: BuildContext) -> Any:
-        """Charge les données brutes (fichier, appel d'API…)."""
+        """Loads the raw data (file, API call…)."""
 
     @abstractmethod
     def build(self, raw: Any, context: BuildContext) -> Graph:
-        """Traduit les données brutes en triplets PIIRRITE."""
+        """Translates the raw data into PIIRRITE triples."""
 
     def distribution(self, g: Graph) -> URIRef | None:
-        """Décrit d'où viennent les données brutes ; renvoie le nœud de la distribution."""
+        """Describes where the raw data comes from; returns the distribution node."""
         return None
 
     def extra_metadata(self, raw: Any, g: Graph) -> None:
-        """Métadonnées propres à la source (ex. date de dernière édition OSM)."""
+        """Source-specific metadata (e.g. date of the latest OSM edit)."""
 
     def describe(self, raw: Any, data: Graph, context: BuildContext) -> Graph:
         g = init_graph()
@@ -153,9 +153,9 @@ class Source(ABC):
 
 
 class FileSource(Source):
-    """Une source figée dans un fichier, conservé avec le modelet (`scripts/data/`)."""
+    """A source frozen in a file, kept with the modelet (`scripts/data/`)."""
 
-    #: chemin relatif au modelet
+    #: path relative to the modelet
     file: str
     media_type: str
 
@@ -182,7 +182,7 @@ class FileSource(Source):
 
     @abstractmethod
     def read(self, path: Path) -> Any:
-        """Lit le fichier."""
+        """Reads the file."""
 
 
 def sha256(path: Path) -> str:
@@ -200,8 +200,8 @@ def circle_to_polygon_wkt(circle: str, num_points: int = 36) -> str:
 
     lat, lon, radius = map(float, match.groups())
 
-    # Conversion du rayon en degrés
-    # 1 degré de latitude ≈ 111320 mètres
+    # Radius converted to degrees
+    # 1 degree of latitude ≈ 111320 metres
     radius_lat = radius / 111320
     radius_lon = radius / (111320 * math.cos(math.radians(lat)))
 
@@ -212,7 +212,7 @@ def circle_to_polygon_wkt(circle: str, num_points: int = 36) -> str:
         point_lon = lon + radius_lon * math.cos(angle)
         points.append(f"{point_lon} {point_lat}")
 
-    # Fermer le polygone (répéter le premier point)
+    # Close the polygon (repeat the first point)
     points.append(points[0])
 
     return f"POLYGON(({', '.join(points)}))"
