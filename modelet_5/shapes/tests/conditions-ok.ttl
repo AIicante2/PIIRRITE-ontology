@@ -6,13 +6,13 @@
 @prefix pcv:      <https://w3id.org/piirrite/vocabulary#> .
 @prefix t:        <http://example.org/piirrite-test/> .
 
-# Jeu d'essai des formes `piirrite.ttl` : tout ce qui suit est CONFORME à PIIRRITE (aucune violation attendue).
-# IRI d'essai en example.org : ce ne sont ni des profils ni des règles réels.
+# Test set of the shapes `piirrite.ttl`: everything below CONFORMS to PIIRRITE (no violation expected).
+# Test IRIs in example.org: these are neither real profiles nor real rules.
 
 t:profile a piirrite:UserProfile ;
     piirrite:hasRequirement t:no-stairs, t:two-conditions .
 
-# Une exigence, une condition composée qui réutilise une condition partagée : NOT(stairs)
+# A requirement, a composed condition that reuses a shared condition: NOT(stairs)
 t:no-stairs a piirrite:Requirement ;
     piirrite:hasImportance "1.0"^^xsd:double ;
     piirrite:hasFlexibility "0.0"^^xsd:double ;
@@ -37,34 +37,34 @@ t:indoor-stairs a piirrite:AtomicCondition ;
     piirrite:hasOperator piirrite:EQUALS ;
     piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "stairs" ] .
 
-# PIIRRITE admet plusieurs conditions par exigence (Opaline n'en utilise qu'une : choix de mise en œuvre)
-# … et une importance INF : exigence obligatoire (admise par la TBox depuis le 2026-11-12)
+# PIIRRITE allows several conditions per requirement (Opaline uses only one: an implementation choice)
+# … and an importance INF: mandatory requirement (allowed by the TBox)
 t:two-conditions a piirrite:Requirement ;
     piirrite:hasImportance "INF"^^xsd:double ;
     piirrite:hasFlexibility "0.2"^^xsd:double ;
     piirrite:hasCondition t:smooth, t:near-bench, t:toilets-on-the-way, t:gentle-slope .
 
-# Facteur de distance PASSES_BY : sans valeur exigée (ni opérateur)
+# PASSES_BY distance factor: without a required value (nor an operator)
 t:toilets-on-the-way a piirrite:AtomicCondition ;
     piirrite:hasTargetProperty pcv:Amenity ;
     piirrite:hasOperator piirrite:EQUALS ;
     piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "toilets" ] ;
     piirrite:hasDistanceFactor [ a piirrite:DistanceFactor ; piirrite:hasDistanceType piirrite:PASSES_BY ] .
 
-# Comparaison numérique : « pente inférieure à 5 % » s'écrit 5 GREATER_THAN pente (valeur exigée à gauche)
+# Numeric comparison: "incline lower than 5 %" is written 5 GREATER_THAN incline (required value on the left)
 t:gentle-slope a piirrite:AtomicCondition ;
     piirrite:hasTargetProperty pcv:Incline ;
     piirrite:hasOperator piirrite:GREATER_THAN ;
     piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "5"^^xsd:decimal ;
                                 saref:isMeasuredIn unit:PERCENT ] .
 
-# Ensemble de valeurs admises (opérateur IN)
+# Set of allowed values (IN operator)
 t:smooth a piirrite:AtomicCondition ;
     piirrite:hasTargetProperty pcv:Smoothness ;
     piirrite:hasOperator piirrite:IN ;
     piirrite:hasRequiredValue [ a piirrite:RequiredValue ; piirrite:hasValue "excellent", "good" ] .
 
-# Condition à facteur de distance : « à moins de 50 m » s'écrit 50 GREATER_THAN distance (valeur exigée à gauche)
+# Condition with a distance factor: "less than 50 m away" is written 50 GREATER_THAN distance (required value on the left)
 t:near-bench a piirrite:AtomicCondition ;
     piirrite:hasTargetProperty pcv:Amenity ;
     piirrite:hasOperator piirrite:EQUALS ;

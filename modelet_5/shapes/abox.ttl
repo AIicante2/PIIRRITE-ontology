@@ -14,12 +14,12 @@
 @prefix pcv:      <https://w3id.org/piirrite/vocabulary#> .
 @prefix sha:      <https://w3id.org/piirrite/shapes/abox#> .
 
-# Formes SHACL de qualité de l'ABox du modelet 5 (pipeline `scripts/instanciation.py`).
+# Quality SHACL shapes of the modelet 5 ABox (pipeline `scripts/instantiation.py`).
 #
-# Ce sont des règles de PRODUCTION de ces données (identification, étiquetage, provenance, typage, temps, graphe de
-# navigation), pas des affirmations de l'ontologie : celles-ci sont dans `piirrite.ttl`. Les formes qui vérifient le
-# type, l'énumération et l'unité de chaque propriété sont générées à partir des fiches du vocabulaire
-# (`values.ttl`, écrit par `scripts/validation.py`). L'absence de nœud blanc est vérifiée par le script.
+# These are PRODUCTION rules of these data (identification, labelling, provenance, typing, time, navigation graph),
+# not statements of the ontology: those are in `piirrite.ttl`. The shapes that check the datatype, enumeration and
+# unit of each property are generated from the records of the vocabulary (`values.ttl`, written by
+# `scripts/validation.py`). The absence of blank nodes is checked by the script.
 
 sha: rdfs:label "Formes SHACL de qualité de l'ABox du modelet 5"@fr, "Quality SHACL shapes of the modelet 5 ABox"@en ;
     dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
@@ -29,39 +29,39 @@ sha: rdfs:label "Formes SHACL de qualité de l'ABox du modelet 5"@fr, "Quality S
                [ sh:prefix "pcv" ; sh:namespace "https://w3id.org/piirrite/vocabulary#"^^xsd:anyURI ] .
 
 #################################################################
-# Entités de l'environnement : IRI opaque, libellés FR/EN, provenance, type d'entité
+# Environment entities: opaque IRI, FR/EN labels, provenance, entity kind
 #################################################################
 
 sha:Entity a sh:NodeShape ;
     sh:targetClass piirrite:PointOfInterest, piirrite:PolylineOfInterest, piirrite:AreaOfInterest ;
     sh:nodeKind sh:IRI ;
-    # UUID v5 (décision du 2026-11-11 : l'IRI ne reflète jamais la source)
+    # v5 UUID (the IRI never reflects the source)
     sh:pattern "^https://w3id\\.org/piirrite/data/environment/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
-    # Libellés : un nom propre (OSM `name`) n'a pas de langue et reste sans étiquette de langue, éventuellement
-    # accompagné de name:fr / name:en ; sans nom, osm.labels() fabrique un libellé FR et un libellé EN.
+    # Labels: a proper name (OSM `name`) has no language and stays without a language tag, possibly together
+    # with name:fr / name:en; without a name, osm.labels() builds an FR label and an EN label.
     sh:property [ sh:path rdfs:label ; sh:qualifiedValueShape [ sh:languageIn ( "fr" ) ] ; sh:qualifiedMaxCount 1 ;
-                  sh:message "Une entité a au plus un libellé en français."@fr ] ,
+                  sh:message "Une entité a au plus un libellé en français."@fr, "An entity has at most one French label."@en ] ,
                 [ sh:path rdfs:label ; sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ; sh:qualifiedMaxCount 1 ;
-                  sh:message "Une entité a au plus un libellé en anglais."@fr ] ,
+                  sh:message "Une entité a au plus un libellé en anglais."@fr, "An entity has at most one English label."@en ] ,
                 [ sh:path rdfs:label ; sh:qualifiedValueShape [ sh:datatype xsd:string ] ; sh:qualifiedMaxCount 1 ;
-                  sh:message "Une entité a au plus un nom propre (libellé sans langue)."@fr ] ,
-                # 396 entités OSM n'ont que des étiquettes secondaires (adresse, building:part, noexit…) :
-                # une préférence de production, pas une règle de la TBox
+                  sh:message "Une entité a au plus un nom propre (libellé sans langue)."@fr, "An entity has at most one proper name (label without a language)."@en ] ,
+                # 396 OSM entities only have secondary tags (address, building:part, noexit…):
+                # a production preference, not a rule of the TBox
                 [ sh:path saref:hasFeatureKind ; sh:minCount 1 ; sh:severity sh:Warning ;
-                  sh:message "Entité sans type d'entité (saref:FeatureKind)."@fr ] ,
+                  sh:message "Entité sans type d'entité (saref:FeatureKind)."@fr, "Entity without an entity kind (saref:FeatureKind)."@en ] ,
                 [ sh:path saref:hasFeatureKind ; sh:class saref:FeatureKind ] ,
                 [ sh:path geo:sfContains ;
                   sh:or ( [ sh:class piirrite:PointOfInterest ] [ sh:class piirrite:PolylineOfInterest ]
                           [ sh:class piirrite:AreaOfInterest ] ) ] ;
-    # provenance : la source (élément OSM, jeu de données) ou, pour une liaison déduite, l'entité d'origine
+    # provenance: the source (OSM element, dataset) or, for a derived connection, the originating entity
     sh:or ( [ sh:path dcterms:source ; sh:minCount 1 ] [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ] ) ,
-          # un nom propre, ou bien un libellé FR et un libellé EN
+          # a proper name, or else an FR label and an EN label
           ( [ sh:path rdfs:label ; sh:qualifiedValueShape [ sh:datatype xsd:string ] ; sh:qualifiedMinCount 1 ]
             [ sh:and ( [ sh:path rdfs:label ; sh:qualifiedValueShape [ sh:languageIn ( "fr" ) ] ; sh:qualifiedMinCount 1 ]
                        [ sh:path rdfs:label ; sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ; sh:qualifiedMinCount 1 ] ) ] ) .
 
 #################################################################
-# Géométries : un WKT typé, cohérent avec le type de la géométrie
+# Geometries: a typed WKT, consistent with the type of the geometry
 #################################################################
 
 sha:Geometry a sh:NodeShape ;
@@ -72,10 +72,10 @@ sha:Geometry a sh:NodeShape ;
 sha:Point a sh:NodeShape ; sh:targetClass sf:Point ;
     sh:property [ sh:path geo:asWKT ; sh:pattern "^POINT ?\\(" ] .
 
-# un tronçon a deux extrémités : au moins deux sommets
+# a section has two ends: at least two vertices
 sha:LineString a sh:NodeShape ; sh:targetClass sf:LineString ;
     sh:property [ sh:path geo:asWKT ; sh:pattern "^LINESTRING ?\\([^,]+,[^,]+" ;
-                  sh:message "Une ligne a au moins deux sommets."@fr ] .
+                  sh:message "Une ligne a au moins deux sommets."@fr, "A line has at least two vertices."@en ] .
 
 sha:Polygon a sh:NodeShape ; sh:targetClass sf:Polygon ;
     sh:property [ sh:path geo:asWKT ; sh:pattern "^POLYGON ?\\(\\(" ] .
@@ -84,7 +84,7 @@ sha:MultiPolygon a sh:NodeShape ; sh:targetClass sf:MultiPolygon ;
     sh:property [ sh:path geo:asWKT ; sh:pattern "^MULTIPOLYGON ?\\(\\(\\(" ] .
 
 #################################################################
-# Graphe de navigation : arêtes reliées par sfTouches (relation symétrique), liens vers des zones
+# Navigation graph: edges connected by sfTouches (symmetric relation), links to zones
 #################################################################
 
 sha:NavigationEdge a sh:NodeShape ;
@@ -92,7 +92,7 @@ sha:NavigationEdge a sh:NodeShape ;
     sh:property [ sh:path geo:sfTouches ; sh:class piirrite:NavigablePath ; sh:nodeKind sh:IRI ] ,
                 [ sh:path geo:sfIntersects ; sh:class piirrite:AreaOfInterest ] ;
     sh:sparql [
-        sh:message "geo:sfTouches n'est pas symétrique : l'arête {?value} ne touche pas en retour {$this}."@fr ;
+        sh:message "geo:sfTouches n'est pas symétrique : l'arête {?value} ne touche pas en retour {$this}."@fr, "geo:sfTouches is not symmetric: the edge {?value} does not touch {$this} back."@en ;
         sh:prefixes sha: ;
         sh:select """
             SELECT $this ?value WHERE {
@@ -101,18 +101,18 @@ sha:NavigationEdge a sh:NodeShape ;
             }""" ] .
 
 #################################################################
-# Valeurs de propriété : une propriété, une valeur, au plus une fenêtre de validité
+# Property values: one property, one value, at most one validity window
 #################################################################
 
 sha:PropertyValue a sh:NodeShape ;
     sh:targetClass saref:PropertyValue ;
     sh:nodeKind sh:IRI ;
     sh:pattern "/value/" ;
-    # RCQ_3 et RCQ_4 sont dans la TBox depuis le 2026-11-12 (formes dans piirrite.ttl) ; ici, la production :
-    # une valeur porte toujours un littéral
+    # RCQ_3 and RCQ_4 are in the TBox (shapes in piirrite.ttl); here, production:
+    # a value always carries a literal
     sh:property [ sh:path saref:hasValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] .
 
-# Contexte dynamique : chaque valeur d'une zone de pollen ou de météo est datée
+# Dynamic context: each value of a pollen or weather zone is dated
 sha:ContextValue a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:prefixes sha: ; sh:select """
         SELECT ?this WHERE {
@@ -120,10 +120,10 @@ sha:ContextValue a sh:NodeShape ;
             VALUES ?kind { pcv:PollenZone pcv:WeatherZone }
         }""" ] ;
     sh:property [ sh:path piirrite:hasTemporalValidity ; sh:minCount 1 ;
-                  sh:message "Une valeur de contexte dynamique a une fenêtre de validité."@fr ] .
+                  sh:message "Une valeur de contexte dynamique a une fenêtre de validité."@fr, "A dynamic context value has a validity window."@en ] .
 
 #################################################################
-# Temps : intervalles bornés, instants avec fuseau horaire (xsd:dateTimeStamp) ou dates
+# Time: bounded intervals, instants with a time zone (xsd:dateTimeStamp) or dates
 #################################################################
 
 sha:Interval a sh:NodeShape ;
@@ -132,7 +132,7 @@ sha:Interval a sh:NodeShape ;
     sh:property [ sh:path time:hasBeginning ; sh:minCount 1 ; sh:maxCount 1 ; sh:class time:Instant ] ,
                 [ sh:path time:hasEnd ; sh:minCount 1 ; sh:maxCount 1 ; sh:class time:Instant ] ;
     sh:sparql [
-        sh:message "Le début de la fenêtre de validité n'est pas avant sa fin."@fr ;
+        sh:message "Le début de la fenêtre de validité n'est pas avant sa fin."@fr, "The beginning of the validity window is not before its end."@en ;
         sh:prefixes sha: ;
         sh:select """
             SELECT $this WHERE {
@@ -148,7 +148,7 @@ sha:Instant a sh:NodeShape ;
               [ sh:path time:inXSDDate ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ) .
 
 #################################################################
-# Métadonnées : chaque jeu de données a un titre FR/EN, une description et une licence
+# Metadata: each dataset has an FR/EN title, a description and a licence
 #################################################################
 
 sha:Dataset a sh:NodeShape ;

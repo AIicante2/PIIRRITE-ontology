@@ -11,17 +11,17 @@
 @prefix unit:     <http://qudt.org/vocab/unit/> .
 @prefix shp:      <https://w3id.org/piirrite/shapes/core#> .
 
-# Formes SHACL de PIIRRITE : la TBox (et les restrictions de SAREF qu'elle réutilise) lue en monde fermé.
+# SHACL shapes of PIIRRITE: the TBox (and the SAREF restrictions it reuses) read under a closed world.
 #
-# Règle de ce fichier : il ne contient QUE ce que la TBox (ou SAREF) affirme déjà, sans rien y ajouter. Une règle
-# propre à une exploitation de PIIRRITE (ex. une seule Condition par Requirement dans Opaline) n'a rien à faire ici ;
-# les règles de qualité de l'ABox du modelet 5 sont dans `abox.ttl`.
+# Rule of this file: it contains ONLY what the TBox (or SAREF) already states, without adding anything. A rule
+# specific to one use of PIIRRITE (e.g. a single Condition per Requirement in Opaline) does not belong here; the
+# quality rules of the modelet 5 ABox are in `abox.ttl`.
 
 shp: rdfs:label "Formes SHACL de PIIRRITE (TBox en monde fermé)"@fr, "PIIRRITE SHACL shapes (closed-world TBox)"@en ;
     dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> .
 
 #################################################################
-# Entités de l'environnement : une géométrie du bon type, au moins une valeur de propriété
+# Environment entities: a geometry of the right type, at least one property value
 #################################################################
 
 shp:PointOfInterest a sh:NodeShape ;
@@ -39,7 +39,7 @@ shp:AreaOfInterest a sh:NodeShape ;
     sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sf:Polygon ] ,
                 [ sh:path saref:hasPropertyValue ; sh:minCount 1 ; sh:class saref:PropertyValue ] .
 
-# Lien de contexte (domaine saref:FeatureOfInterest, portée AreaOfInterest)
+# Context link (domain saref:FeatureOfInterest, range AreaOfInterest)
 shp:ContextLink a sh:NodeShape ;
     sh:targetSubjectsOf piirrite:isContextualisedBy ;
     sh:class saref:FeatureOfInterest ;
@@ -50,7 +50,7 @@ shp:NavigablePath a sh:NodeShape ;
     sh:property [ sh:path piirrite:passesBy ; sh:class piirrite:PointOfInterest ] .
 
 #################################################################
-# Valeurs de propriété (SAREF 4.1.1 : au plus une valeur, au plus une unité ; TBox : RCQ_3 et RCQ_4)
+# Property values (SAREF 4.1.1: at most one value, at most one unit; TBox: RCQ_3 and RCQ_4)
 #################################################################
 
 shp:PropertyValue a sh:NodeShape ;
@@ -58,28 +58,28 @@ shp:PropertyValue a sh:NodeShape ;
     sh:property [ sh:path saref:hasValue ; sh:maxCount 1 ] ,
                 [ sh:path saref:isMeasuredIn ; sh:maxCount 1 ] ,
                 [ sh:path saref:isValueOfProperty ; sh:minCount 1 ; sh:maxCount 1 ; sh:class saref:Property ;
-                  sh:message "Une valeur se rapporte à exactement une propriété (RCQ_3)."@fr ] ,
+                  sh:message "Une valeur se rapporte à exactement une propriété (RCQ_3)."@fr, "A value refers to exactly one property (RCQ_3)."@en ] ,
                 [ sh:path piirrite:hasTemporalValidity ; sh:maxCount 1 ; sh:class time:Interval ;
-                  sh:message "Une valeur a au plus une fenêtre de validité (RCQ_4)."@fr ] .
+                  sh:message "Une valeur a au plus une fenêtre de validité (RCQ_4)."@fr, "A value has at most one validity window (RCQ_4)."@en ] .
 
 #################################################################
-# Classes de premier niveau deux à deux disjointes (owl:AllDisjointClasses, depuis le 2026-11-18)
+# Pairwise disjoint top-level classes (owl:AllDisjointClasses)
 #################################################################
 
-# Un nœud d'une de ces classes n'appartient qu'à une seule d'entre elles (les sous-classes comptent pour leur classe :
-# une AtomicCondition est une Condition, un NavigablePath une PolylineOfInterest).
+# A node of one of these classes belongs to only one of them (subclasses count for their class: an AtomicCondition
+# is a Condition, a NavigablePath a PolylineOfInterest).
 shp:DisjointClasses a sh:NodeShape ;
     sh:targetClass piirrite:UserProfile, piirrite:Requirement, piirrite:Condition, piirrite:DistanceFactor,
                    piirrite:RequiredValue, piirrite:Operator, piirrite:DistanceType, piirrite:PointOfInterest,
                    piirrite:PolylineOfInterest, piirrite:AreaOfInterest ;
-    sh:message "Un nœud appartient à au plus une classe de premier niveau de PIIRRITE (classes disjointes)."@fr ;
+    sh:message "Un nœud appartient à au plus une classe de premier niveau de PIIRRITE (classes disjointes)."@fr, "A node belongs to at most one top-level class of PIIRRITE (disjoint classes)."@en ;
     sh:xone ( [ sh:class piirrite:UserProfile ] [ sh:class piirrite:Requirement ] [ sh:class piirrite:Condition ]
               [ sh:class piirrite:DistanceFactor ] [ sh:class piirrite:RequiredValue ] [ sh:class piirrite:Operator ]
               [ sh:class piirrite:DistanceType ] [ sh:class piirrite:PointOfInterest ]
               [ sh:class piirrite:PolylineOfInterest ] [ sh:class piirrite:AreaOfInterest ] ) .
 
 #################################################################
-# Profils, exigences et conditions
+# Profiles, requirements and conditions
 #################################################################
 
 shp:UserProfile a sh:NodeShape ;
@@ -89,13 +89,13 @@ shp:UserProfile a sh:NodeShape ;
 shp:Requirement a sh:NodeShape ;
     sh:targetClass piirrite:Requirement ;
     sh:property [ sh:path piirrite:hasCondition ; sh:minCount 1 ; sh:class piirrite:Condition ] ,
-                # importance et flexibilité : des littéraux, exactement un de chaque (fonctionnelles, et obligatoires
-                # depuis le 2026-11-18), sans enveloppe de valeur
-                # piirrite:ImportanceLevel : un réel de [0, 1], ou INF pour une exigence obligatoire (bornes en
-                # xsd:double : comparées en décimal, NaN fait planter pySHACL)
+                # importance and flexibility: literals, exactly one of each (functional and mandatory), without a
+                # value wrapper
+                # piirrite:ImportanceLevel: a real in [0, 1], or INF for a mandatory requirement (bounds as
+                # xsd:double: compared as decimals, NaN makes pySHACL crash)
                 [ sh:path piirrite:hasImportance ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ;
                   sh:or ( [ sh:minInclusive "0.0"^^xsd:double ; sh:maxInclusive "1.0"^^xsd:double ] [ sh:in ( "INF"^^xsd:double ) ] ) ] ,
-                # piirrite:FlexibilityLevel : un réel de [0, 1]
+                # piirrite:FlexibilityLevel: a real in [0, 1]
                 [ sh:path piirrite:hasFlexibility ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:double ;
                   sh:minInclusive "0.0"^^xsd:double ; sh:maxInclusive "1.0"^^xsd:double ] .
 
@@ -107,17 +107,17 @@ shp:AtomicCondition a sh:NodeShape ;
                 [ sh:path piirrite:hasRequiredValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:class piirrite:RequiredValue ] ,
                 [ sh:path piirrite:hasDistanceFactor ; sh:maxCount 1 ; sh:class piirrite:DistanceFactor ] .
 
-# Sauf avec IN, la valeur exigée est une seule valeur
+# Except with IN, the required value is a single value
 shp:AtomicConditionSingleValue a sh:NodeShape ;
     sh:targetClass piirrite:AtomicCondition ;
-    sh:message "Sauf avec l'opérateur IN, la valeur exigée d'une condition atomique est une seule valeur."@fr ;
+    sh:message "Sauf avec l'opérateur IN, la valeur exigée d'une condition atomique est une seule valeur."@fr, "Except with the IN operator, the required value of an atomic condition is a single value."@en ;
     sh:or ( [ sh:property [ sh:path piirrite:hasOperator ; sh:hasValue piirrite:IN ] ]
             [ sh:property [ sh:path ( piirrite:hasRequiredValue piirrite:hasValue ) ; sh:maxCount 1 ] ] ) .
 
-# Avec LESS_THAN et GREATER_THAN, la valeur exigée est numérique
+# With LESS_THAN and GREATER_THAN, the required value is numeric
 shp:AtomicConditionNumericValue a sh:NodeShape ;
     sh:targetClass piirrite:AtomicCondition ;
-    sh:message "Avec LESS_THAN et GREATER_THAN, la valeur exigée est un nombre."@fr ;
+    sh:message "Avec LESS_THAN et GREATER_THAN, la valeur exigée est un nombre."@fr, "With LESS_THAN and GREATER_THAN, the required value is a number."@en ;
     sh:or ( [ sh:property [ sh:path piirrite:hasOperator ; sh:minCount 1 ; sh:in ( piirrite:EQUALS piirrite:IN ) ] ]
             [ sh:property [ sh:path ( piirrite:hasRequiredValue piirrite:hasValue ) ;
                             sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ] ] ) .
@@ -126,18 +126,18 @@ shp:ComposedCondition a sh:NodeShape ;
     sh:targetClass piirrite:ComposedCondition ;
     sh:property [ sh:path piirrite:hasOperand ; sh:minCount 1 ; sh:maxCount 2 ; sh:class piirrite:Condition ] ,
                 [ sh:path piirrite:hasOperator ; sh:minCount 1 ; sh:maxCount 1 ; sh:class piirrite:LogicalOperator ] ;
-    # hasOperand est asymétrique (donc irréflexive) : ni A opérande de A, ni A et B opérandes l'un de l'autre
+    # hasOperand is asymmetric (hence irreflexive): neither A operand of A, nor A and B operands of each other
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "Une condition ne peut pas être opérande d'une de ses opérandes, ni d'elle-même (hasOperand asymétrique)."@fr ;
+        sh:message "Une condition ne peut pas être opérande d'une de ses opérandes, ni d'elle-même (hasOperand asymétrique)."@fr, "A condition cannot be an operand of one of its operands, nor of itself (hasOperand is asymmetric)."@en ;
         sh:select """SELECT $this ?value WHERE {
             $this <https://w3id.org/piirrite/core#hasOperand> ?value .
             ?value <https://w3id.org/piirrite/core#hasOperand> $this .
         }""" ] .
 
-# Arité : un opérande pour NOT, deux pour AND et OR
+# Arity: one operand for NOT, two for AND and OR
 shp:ComposedConditionArity a sh:NodeShape ;
     sh:targetClass piirrite:ComposedCondition ;
-    sh:message "Une condition composée a un opérande avec NOT, deux avec AND et OR."@fr ;
+    sh:message "Une condition composée a un opérande avec NOT, deux avec AND et OR."@fr, "A composed condition has one operand with NOT, two with AND and OR."@en ;
     sh:or ( [ sh:property [ sh:path piirrite:hasOperator ; sh:hasValue piirrite:NOT ] ,
                           [ sh:path piirrite:hasOperand ; sh:minCount 1 ; sh:maxCount 1 ] ]
             [ sh:property [ sh:path piirrite:hasOperator ; sh:minCount 1 ; sh:in ( piirrite:AND piirrite:OR ) ] ,
@@ -151,15 +151,15 @@ shp:DistanceFactor a sh:NodeShape ;
                 [ sh:path piirrite:hasRequiredValue ; sh:maxCount 1 ; sh:class piirrite:RequiredValue ;
                   sh:node shp:ValueInMetres ] ,                                  # ∀ hasRequiredValue.∀ isMeasuredIn.{M}
                 [ sh:path piirrite:passesBy ; sh:maxCount 1 ; sh:class piirrite:PointOfInterest ] ,
-                # la valeur exigée est un seul nombre
+                # the required value is a single number
                 [ sh:path ( piirrite:hasRequiredValue piirrite:hasValue ) ; sh:maxCount 1 ;
                   sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ;
-                  sh:message "La valeur exigée d'un facteur de distance est un seul nombre."@fr ] .
+                  sh:message "La valeur exigée d'un facteur de distance est un seul nombre."@fr, "The required value of a distance factor is a single number."@en ] .
 
-# PASSES_BY : pas de valeur exigée ; STRAIGHT_LINE et ALONG_PATHS : un opérateur et une valeur exigée
+# PASSES_BY: no required value; STRAIGHT_LINE and ALONG_PATHS: an operator and a required value
 shp:DistanceFactorByType a sh:NodeShape ;
     sh:targetClass piirrite:DistanceFactor ;
-    sh:message "Un facteur PASSES_BY n'a pas de valeur exigée ; un facteur STRAIGHT_LINE ou ALONG_PATHS a un opérateur et une valeur exigée."@fr ;
+    sh:message "Un facteur PASSES_BY n'a pas de valeur exigée ; un facteur STRAIGHT_LINE ou ALONG_PATHS a un opérateur et une valeur exigée."@fr, "A PASSES_BY factor has no required value; a STRAIGHT_LINE or ALONG_PATHS factor has an operator and a required value."@en ;
     sh:or ( [ sh:property [ sh:path piirrite:hasDistanceType ; sh:hasValue piirrite:PASSES_BY ] ,
                           [ sh:path piirrite:hasRequiredValue ; sh:maxCount 0 ] ]
             [ sh:property [ sh:path piirrite:hasDistanceType ; sh:minCount 1 ;
@@ -169,7 +169,7 @@ shp:DistanceFactorByType a sh:NodeShape ;
 
 shp:ValueInMetres a sh:NodeShape ;
     sh:property [ sh:path saref:isMeasuredIn ; sh:in ( unit:M ) ;
-                  sh:message "La valeur exigée d'un facteur de distance est en mètres."@fr ] .
+                  sh:message "La valeur exigée d'un facteur de distance est en mètres."@fr, "The required value of a distance factor is in metres."@en ] .
 
 shp:RequiredValue a sh:NodeShape ;
     sh:targetClass piirrite:RequiredValue ;

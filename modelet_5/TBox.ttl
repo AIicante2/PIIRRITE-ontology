@@ -293,7 +293,7 @@ piirrite:AtomicCondition rdf:type owl:Class ;
                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                            owl:onClass piirrite:RequiredValue
                                          ] ,
-                                         # sauf avec IN, la valeur exigée est une seule valeur
+                                         # except with IN, the required value is a single value
                                          [ rdf:type owl:Class ;
                                            owl:unionOf ( [ rdf:type owl:Restriction ;
                                                            owl:onProperty piirrite:hasOperator ;
@@ -308,7 +308,7 @@ piirrite:AtomicCondition rdf:type owl:Class ;
                                                          ]
                                                        )
                                          ] ,
-                                         # avec LESS_THAN et GREATER_THAN, la valeur exigée est numérique
+                                         # with LESS_THAN and GREATER_THAN, the required value is numeric
                                          [ rdf:type owl:Class ;
                                            owl:unionOf ( [ rdf:type owl:Restriction ;
                                                            owl:onProperty piirrite:hasOperator ;
@@ -361,7 +361,7 @@ piirrite:ComposedCondition rdf:type owl:Class ;
                                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                              owl:onClass piirrite:LogicalOperator
                                            ] ,
-                                           # arité : un opérande pour NOT, deux pour AND et OR
+                                           # arity: one operand for NOT, two for AND and OR
                                            [ rdf:type owl:Class ;
                                              owl:unionOf ( [ rdf:type owl:Class ;
                                                              owl:intersectionOf ( [ rdf:type owl:Restriction ;
@@ -427,7 +427,7 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                           owl:onClass piirrite:DistanceType
                                         ] ,
-                                        # PASSES_BY : pas de valeur exigée ; STRAIGHT_LINE, ALONG_PATHS : un opérateur et une valeur exigée
+                                        # PASSES_BY: no required value; STRAIGHT_LINE, ALONG_PATHS: one operator and one required value
                                         [ rdf:type owl:Class ;
                                           owl:unionOf ( [ rdf:type owl:Class ;
                                                           owl:intersectionOf ( [ rdf:type owl:Restriction ;
@@ -463,7 +463,7 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                                         ]
                                                       )
                                         ] ,
-                                        # la valeur exigée d'un facteur de distance est un seul nombre
+                                        # the required value of a distance factor is a single number
                                         [ rdf:type owl:Restriction ;
                                           owl:onProperty piirrite:hasRequiredValue ;
                                           owl:allValuesFrom [ rdf:type owl:Class ;
@@ -482,7 +482,7 @@ piirrite:DistanceFactor rdf:type owl:Class ;
                                                                                  )
                                                             ]
                                         ] ,
-                                        # la valeur exigée d'un facteur de distance est en mètres (comme geof:distance)
+                                        # the required value of a distance factor is in metres (like geof:distance)
                                         [ rdf:type owl:Restriction ;
                                           owl:onProperty piirrite:hasRequiredValue ;
                                           owl:allValuesFrom [ rdf:type owl:Restriction ;
@@ -614,7 +614,7 @@ piirrite:Requirement rdf:type owl:Class ;
                                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                        owl:onClass piirrite:Condition
                                      ] ,
-                                     # importance et flexibilité obligatoires (décision du 2026-11-18)
+                                     # importance and flexibility are mandatory
                                      [ rdf:type owl:Restriction ;
                                        owl:onProperty piirrite:hasImportance ;
                                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
@@ -681,13 +681,13 @@ saref:Property rdf:type owl:Class .
 
 ###  https://saref.etsi.org/core/PropertyValue
 saref:PropertyValue rdf:type owl:Class ;
-                    # RCQ_3 : une valeur se rapporte à exactement une propriété (ajouté le 2026-11-12)
+                    # RCQ_3: a value refers to exactly one property
                     rdfs:subClassOf [ rdf:type owl:Restriction ;
                                       owl:onProperty saref:isValueOfProperty ;
                                       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                       owl:onClass saref:Property
                                     ] ,
-                                    # RCQ_4 : au plus une fenêtre de validité ; sans fenêtre, la valeur est éternelle
+                                    # RCQ_4: at most one validity window; without a window, the value is eternal
                                     [ rdf:type owl:Restriction ;
                                       owl:onProperty piirrite:hasTemporalValidity ;
                                       owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
@@ -764,9 +764,8 @@ piirrite:ScalarValue rdf:type rdfs:Datatype ;
 #    Disjoint classes
 #################################################################
 
-###  Les classes de premier niveau de PIIRRITE sont deux à deux disjointes (remplace, depuis le 2026-11-18, les
-###  owl:disjointWith entre points, polylignes et régions d'intérêt). Avec les domaines et les portées, un raisonneur
-###  repère ainsi une propriété employée sur la mauvaise sorte de nœud.
+###  The top-level classes of PIIRRITE are pairwise disjoint (this covers points, polylines and areas of interest).
+###  With the domains and ranges, a reasoner thus spots a property used on the wrong kind of node.
 [ rdf:type owl:AllDisjointClasses ;
   owl:members ( piirrite:UserProfile
                 piirrite:Requirement
@@ -786,7 +785,7 @@ piirrite:ScalarValue rdf:type rdfs:Datatype ;
 #    Individuals
 #################################################################
 
-###  Les opérateurs et les types de distance sont deux à deux distincts (OWL ne présuppose pas l'unicité des noms)
+###  The operators and distance types are pairwise different (OWL does not assume unique names)
 [ rdf:type owl:AllDifferent ;
   owl:distinctMembers ( piirrite:AND
                         piirrite:NOT
