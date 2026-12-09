@@ -1,8 +1,8 @@
 <!--
-Gabarit du prompt du juge LLM (protocole piirrite-llm-judge/1, voir config.json).
-Écrit pour ce protocole, en anglais comme l'ontologie ; inspiré de la tâche d'OE-Assist (Lippolis et al., 2025) sans
-en reprendre le texte ni les exemples. Champs à remplir : {ontology}, {vocabulary_excerpt}, {cq}.
-Tout ce qui précède la ligne « ---8<--- » n'est pas envoyé.
+Prompt template of the LLM judge (protocol piirrite-llm-judge/1, see config.json).
+Written for this protocol, in English like the ontology; inspired by the task of OE-Assist (Lippolis et al., 2025)
+without reusing its text or examples. Fields to fill: {ontology}, {vocabulary_excerpt}, {cq}.
+Everything before the line "---8<---" is not sent.
 -->
 ---8<---
 You are an ontology engineer evaluating whether an OWL ontology models a competency question (CQ).

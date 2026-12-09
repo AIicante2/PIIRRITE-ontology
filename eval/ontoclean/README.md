@@ -1,52 +1,52 @@
 # OntoClean
 
-Étape 9 du protocole (phase 2, exigence QR7) : vérifier que la taxonomie de PIIRRITE ne confond pas types et rôles,
-entités et valeurs.
+Phase 2 of the protocol, quality requirement QR7: check that the PIIRRITE taxonomy does not confuse types and roles,
+entities and values.
 
-## Méta-propriétés (Guarino & Welty)
+## Meta-properties (Guarino & Welty)
 
-| Méta-propriété | Valeurs | Question à se poser pour une classe φ |
+| Meta-property | Values | Question to ask for a class φ |
 |---|---|---|
-| Rigidité R | +R rigide, -R semi-rigide, ~R anti-rigide | Une instance de φ peut-elle cesser de l'être sans cesser d'exister ? Jamais : +R. Toujours possible : ~R. Pour certaines instances seulement : -R |
-| Identité I | +I, -I | φ fournit-elle (ou hérite-t-elle) un critère pour dire si deux instances sont la même ? |
-| Unité U | +U, -U, ~U | Chaque instance est-elle un tout, unifié par une même relation (+U) ? aucune ne l'est (~U) ? ni l'un ni l'autre (-U) ? |
-| Dépendance D | +D, -D | Une instance de φ ne peut-elle exister sans une instance d'une autre classe, qui n'en est ni une partie ni un constituant ? |
+| Rigidity R | +R rigid, -R semi-rigid, ~R anti-rigid | Can an instance of φ stop being one without ceasing to exist? Never: +R. Always possible: ~R. For some instances only: -R |
+| Identity I | +I, -I | Does φ provide (or inherit) a criterion to tell whether two instances are the same? |
+| Unity U | +U, -U, ~U | Is each instance a whole, unified by a same relation (+U)? is none (~U)? neither (-U)? |
+| Dependence D | +D, -D | Can an instance of φ not exist without an instance of another class, which is neither a part nor a constituent of it? |
 
-## Protocole (décidé le 2026-11-18)
+## Protocol
 
-1. **A1** (l'assistant de la session d'évaluation) tague toutes les classes, avec une confiance et une justification
-   par classe : `tags-A1.csv`.
-2. **A2** (l'auteur de l'ontologie) vérifie et corrige à la main : `tags-A2.csv`.
-3. **A3**, une session indépendante qui n'a vu ni `tags-A1.csv` ni `tags-A2.csv`, tague à l'aveugle avec les seules
-   consignes ci-dessous : `tags-A3.csv`.
-4. Le script contrôle chaque fichier et mesure l'accord (κ de Cohen par méta-propriété) :
+1. **A1** (the assistant of the evaluation session) tags every class, with a confidence and a justification per
+   class: `tags-A1.csv`.
+2. **A2** (the author of the ontology) checks and corrects by hand: `tags-A2.csv`.
+3. **A3**, an independent session that has seen neither `tags-A1.csv` nor `tags-A2.csv`, tags blind, with only the
+   instructions below: `tags-A3.csv`.
+4. The script checks each file and measures agreement (Cohen's κ per meta-property):
 
    ```
-   python eval/ontoclean/check_ontoclean.py eval/ontoclean/tags-A1.csv eval/ontoclean/tags-A2.csv eval/ontoclean/tags-A3.csv --json eval/ontoclean/rapport.json
+   python eval/ontoclean/check_ontoclean.py eval/ontoclean/tags-A1.csv eval/ontoclean/tags-A2.csv eval/ontoclean/tags-A3.csv --json eval/ontoclean/report.json
    ```
 
-5. Les désaccords sont journalisés puis résolus ; le taux de désaccord initial est rapporté, et les tags finaux sont
-   ceux de l'auteur de l'ontologie.
+5. Disagreements are logged then resolved; the initial disagreement rate is reported, and the final tags are those
+   of the author of the ontology.
 
-On rapporte toujours l'accord brut à côté du κ : quand une valeur domine (presque toutes les classes sont +R), un
-seul désaccord fait tomber κ à 0 alors que 16 tags sur 17 coïncident (paradoxe du κ, Feinstein & Cicchetti, 1990).
+Raw agreement is always reported next to κ: when one value dominates (almost every class is +R), a single
+disagreement brings κ down to 0 while 16 tags out of 17 match (κ paradox, Feinstein & Cicchetti, 1990).
 
-Ce que le script vérifie : la complétude et la forme des tags ; les contraintes de subsomption C1 à C5 (anti-rigidité,
-identité, unité, anti-unité, dépendance portées vers le bas) ; l'individuation sortale (avertissement) ; l'accord entre
-annotateurs. Ce qu'il ne vérifie pas : que deux critères d'identité ou d'unité sont *les mêmes*, l'expansibilité
-sortale (elle demande l'histoire des instances), et la justesse des tags eux-mêmes, qui reste un jugement.
+What the script checks: completeness and form of the tags; the subsumption constraints C1 to C5 (anti-rigidity,
+identity, unity, anti-unity, dependence carried downwards); sortal individuation (warning); inter-annotator
+agreement. What it does not check: that two identity or unity criteria are *the same*, sortal expandability (it
+requires the history of the instances), and the correctness of the tags themselves, which remains a judgement.
 
-## Consignes pour l'annotateur A3 (à transmettre telles quelles)
+## Instructions for annotator A3 (to be passed on as is)
 
-> Tu tagues les classes de l'ontologie PIIRRITE selon OntoClean (Guarino & Welty), sans consulter d'autre fichier de
-> tags du dépôt (`eval/ontoclean/tags-*.csv`). Lis `modelet_5/TBox.ttl` (définitions, commentaires, axiomes) et, pour
-> les deux classes importées, la définition de GeoSPARQL (`geo:Feature`) et de SAREF 4 (`saref:FeatureOfInterest`).
-> Pour chacune des 17 classes suivantes : `geo:Feature`, `saref:FeatureOfInterest`, `piirrite:PointOfInterest`,
-> `piirrite:PolylineOfInterest`, `piirrite:AreaOfInterest`, `piirrite:NavigablePath`, `piirrite:UserProfile`,
-> `piirrite:Requirement`, `piirrite:Condition`, `piirrite:AtomicCondition`, `piirrite:ComposedCondition`,
-> `piirrite:DistanceFactor`, `piirrite:RequiredValue`, `piirrite:Operator`, `piirrite:ComparisonOperator`,
-> `piirrite:LogicalOperator`, `piirrite:DistanceType`, attribue R (+R, -R, ~R), I (+I, -I), U (+U, -U, ~U) et D (+D, -D), une confiance
-> (haute, moyenne, faible) et une justification d'une ou deux phrases, en t'appuyant sur le sens voulu par la TBox, pas
-> sur les noms seuls. Écris le résultat dans `eval/ontoclean/tags-A3.csv`, avec l'en-tête
-> `classe,R,I,U,D,confiance,justification` et les classes en CURIE (`piirrite:Requirement`, `geo:Feature`…). Ne corrige
-> rien dans l'ontologie.
+> You tag the classes of the PIIRRITE ontology according to OntoClean (Guarino & Welty), without looking at any other
+> tag file of the repository (`eval/ontoclean/tags-*.csv`). Read `modelet_5/TBox.ttl` (definitions, comments, axioms)
+> and, for the two imported classes, the definition of GeoSPARQL (`geo:Feature`) and of SAREF 4
+> (`saref:FeatureOfInterest`). For each of the following 17 classes: `geo:Feature`, `saref:FeatureOfInterest`,
+> `piirrite:PointOfInterest`, `piirrite:PolylineOfInterest`, `piirrite:AreaOfInterest`, `piirrite:NavigablePath`,
+> `piirrite:UserProfile`, `piirrite:Requirement`, `piirrite:Condition`, `piirrite:AtomicCondition`,
+> `piirrite:ComposedCondition`, `piirrite:DistanceFactor`, `piirrite:RequiredValue`, `piirrite:Operator`,
+> `piirrite:ComparisonOperator`, `piirrite:LogicalOperator`, `piirrite:DistanceType`, assign R (+R, -R, ~R),
+> I (+I, -I), U (+U, -U, ~U) and D (+D, -D), a confidence (high, medium, low) and a justification of one or two
+> sentences, based on the meaning intended by the TBox, not on the names alone. Write the result to
+> `eval/ontoclean/tags-A3.csv`, with the header `class,R,I,U,D,confidence,justification` and the classes as CURIEs
+> (`piirrite:Requirement`, `geo:Feature`…). Do not correct anything in the ontology.
