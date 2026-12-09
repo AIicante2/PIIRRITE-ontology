@@ -45,6 +45,16 @@ CONVERSIONS: dict[str, dict[str, Decimal]] = {
 NUMBER = re.compile(r'^\s*(-?\d+(?:[.,]\d+)?)\s*([A-Za-z/%]*)\s*$')
 
 
+def value_name(prop: URIRef) -> str:
+    """Last segment of a property value IRI, `<entity>/value/<name>`. A raw OSM key keeps its full name
+    (`roof:height` → `roof%3Aheight`): its last part alone collides with other keys (`height`).
+    Decision of 2026-12-09."""
+    iri = str(prop)
+    if iri.startswith(OSM_WIKI_KEY):
+        return quote(iri[len(OSM_WIKI_KEY):], safe='')
+    return quote(re.split(r'[#/:]', iri)[-1], safe='')
+
+
 @dataclass(frozen=True)
 class Spec:
     key: str
@@ -199,7 +209,7 @@ class TagTranslator:
         per_prop = Counter(p for p, _ in found)
         rank: Counter = Counter()
         for p, v in found:
-            name = quote(re.split(r'[#/:]', str(p))[-1], safe='')
+            name = value_name(p)
             rank[p] += 1
             pv = URIRef(f'{subject}/value/{name}' + (f'/{rank[p]}' if per_prop[p] > 1 else ''))
             g.add((subject, saref.hasPropertyValue, pv))

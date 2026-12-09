@@ -62,6 +62,14 @@ pcv:Access a skos:Concept,
         pcv:AccessWheelchair,
         pcv:AccessYes .
 
+pcv:AccessConditional a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:access:conditional> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "access:conditional" ;
+    skos:prefLabel "access conditional"@en .
+
 pcv:AccessDisabled a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:access:disabled> ;
@@ -94,17 +102,13 @@ pcv:AddrCity a skos:Concept,
     skos:scopeNote "City of the address."@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2963765> .
 
-pcv:AddrCountry a skos:Concept,
+pcv:AddrFloor a skos:Concept,
         saref:Property ;
-    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:addr:country> ;
-    skos:definition "The country code of the current address."@en,
-        "Le code pays de l'adresse courante."@fr ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:addr:floor> ;
     skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
     skos:inScheme pcv:Properties ;
-    skos:notation "addr:country" ;
-    skos:prefLabel "addr country"@en ;
-    prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3103920>,
-        <https://wiki.openstreetmap.org/w/index.php?oldid=3105581> .
+    skos:notation "addr:floor" ;
+    skos:prefLabel "addr floor"@en .
 
 pcv:AddrHousename a skos:Concept,
         saref:Property ;
@@ -271,6 +275,30 @@ pcv:ArcadeLeft a skos:Concept,
     skos:notation "arcade:left" ;
     skos:prefLabel "arcade left"@en .
 
+pcv:Architect a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:architect> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "architect" ;
+    skos:prefLabel "architect"@en .
+
+pcv:ArchitectWikidata a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:architect:wikidata> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "architect:wikidata" ;
+    skos:prefLabel "architect wikidata"@en .
+
+pcv:ArchitectWikipedia a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:architect:wikipedia> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "architect:wikipedia" ;
+    skos:prefLabel "architect wikipedia"@en .
+
 pcv:Area a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:area> ;
@@ -379,6 +407,22 @@ pcv:AtmosphericPressure a skos:Concept,
     skos:prefLabel "atmospheric pressure"@en,
         "pression atmosphérique"@fr .
 
+pcv:AuthenticationApp a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:app> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "authentication:app" ;
+    skos:prefLabel "authentication app"@en .
+
+pcv:AuthenticationDebitCard a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:debit_card> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "authentication:debit_card" ;
+    skos:prefLabel "authentication debit card"@en .
+
 pcv:AuthenticationMembershipCard a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:membership_card> ;
@@ -387,6 +431,14 @@ pcv:AuthenticationMembershipCard a skos:Concept,
     skos:notation "authentication:membership_card" ;
     skos:prefLabel "authentication membership card"@en .
 
+pcv:AuthenticationMoneyCard a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:money_card> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "authentication:money_card" ;
+    skos:prefLabel "authentication money card"@en .
+
 pcv:AuthenticationNfc a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:nfc> ;
@@ -394,6 +446,30 @@ pcv:AuthenticationNfc a skos:Concept,
     skos:inScheme pcv:Properties ;
     skos:notation "authentication:nfc" ;
     skos:prefLabel "authentication nfc"@en .
+
+pcv:AuthenticationNone a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:none> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "authentication:none" ;
+    skos:prefLabel "authentication none"@en .
+
+pcv:AuthenticationPhoneCall a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:phone_call> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "authentication:phone_call" ;
+    skos:prefLabel "authentication phone call"@en .
+
+pcv:AuthenticationShortMessage a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:authentication:short_message> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "authentication:short_message" ;
+    skos:prefLabel "authentication short message"@en .
 
 pcv:AutomaticDoor a skos:Concept,
         saref:Property ;
@@ -422,6 +498,14 @@ pcv:Backrest a skos:Concept,
         "Le banc a un dossier."@fr ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2843021>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=2940192> .
+
+pcv:Bar a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:bar> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "bar" ;
+    skos:prefLabel "bar"@en .
 
 pcv:Barrier a skos:Concept,
         saref:Property ;
@@ -914,6 +998,38 @@ pcv:CarrelWallsGlass a skos:Concept,
     skos:notation "carrel:walls:glass" ;
     skos:prefLabel "carrel walls glass"@en .
 
+pcv:Cemetery a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:cemetery> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "cemetery" ;
+    skos:prefLabel "cemetery"@en .
+
+pcv:CemeteryCapacity a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:cemetery:capacity> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "cemetery:capacity" ;
+    skos:prefLabel "cemetery capacity"@en .
+
+pcv:CemeteryConflict a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:cemetery:conflict> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "cemetery:conflict" ;
+    skos:prefLabel "cemetery conflict"@en .
+
+pcv:CemeteryCountry a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:cemetery:country> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "cemetery:country" ;
+    skos:prefLabel "cemetery country"@en .
+
 pcv:ChangingTable a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:changing_table> ;
@@ -945,6 +1061,14 @@ pcv:CheckDateCapacity a skos:Concept,
     skos:inScheme pcv:Properties ;
     skos:notation "check_date:capacity" ;
     skos:prefLabel "check date capacity"@en .
+
+pcv:CheckDateCycleway a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:check_date:cycleway> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "check_date:cycleway" ;
+    skos:prefLabel "check date cycleway"@en .
 
 pcv:CheckDateHandrail a skos:Concept,
         saref:Property ;
@@ -1032,6 +1156,14 @@ pcv:ColdWater a skos:Concept,
     skos:notation "cold_water" ;
     skos:prefLabel "cold water"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2823582> .
+
+pcv:CollectionTimes a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:collection_times> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "collection_times" ;
+    skos:prefLabel "collection times"@en .
 
 pcv:Colour a skos:Concept,
         saref:Property ;
@@ -1145,6 +1277,14 @@ pcv:ConstructionVoltage a skos:Concept,
     skos:notation "construction:voltage" ;
     skos:prefLabel "construction voltage"@en .
 
+pcv:ContactEmail a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:contact:email> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "contact:email" ;
+    skos:prefLabel "contact email"@en .
+
 pcv:ContactFacebook a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:contact:facebook> ;
@@ -1154,6 +1294,14 @@ pcv:ContactFacebook a skos:Concept,
     skos:notation "contact:facebook" ;
     skos:prefLabel "contact facebook"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3083024> .
+
+pcv:ContactFax a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:contact:fax> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "contact:fax" ;
+    skos:prefLabel "contact fax"@en .
 
 pcv:ContactHousename a skos:Concept,
         saref:Property ;
@@ -1220,6 +1368,14 @@ pcv:ContactTwitter a skos:Concept,
     skos:prefLabel "contact twitter"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2473381>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3110745> .
+
+pcv:ContactWebsite a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:contact:website> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "contact:website" ;
+    skos:prefLabel "contact website"@en .
 
 pcv:ContactYoutube a skos:Concept,
         saref:Property ;
@@ -1358,17 +1514,13 @@ pcv:CurrencyEUR a skos:Concept,
     skos:notation "currency:EUR" ;
     skos:prefLabel "currency EUR"@en .
 
-pcv:Cutting a skos:Concept,
+pcv:CycleNetwork a skos:Concept,
         saref:Property ;
-    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:cutting> ;
-    skos:definition "Signifies that a linear feature (e.g. a road) cuts into the surrounding land."@en,
-        "Signifie qu'un tracé, comme une route, passe sur un niveau plus bas que celui du sol environnent."@fr ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:cycle_network> ;
     skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
     skos:inScheme pcv:Properties ;
-    skos:notation "cutting" ;
-    skos:prefLabel "cutting"@en ;
-    prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2550355>,
-        <https://wiki.openstreetmap.org/w/index.php?oldid=2971509> .
+    skos:notation "cycle_network" ;
+    skos:prefLabel "cycle network"@en .
 
 pcv:CyclewayBoth a skos:Concept,
         saref:Property ;
@@ -1522,6 +1674,14 @@ pcv:DefibrillatorLocationFr a skos:Concept,
     skos:notation "defibrillator:location:fr" ;
     skos:prefLabel "defibrillator location fr"@en .
 
+pcv:Delivery a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:delivery> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "delivery" ;
+    skos:prefLabel "delivery"@en .
+
 pcv:Denotation a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:denotation> ;
@@ -1556,6 +1716,14 @@ pcv:DeparturesBoard a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2554042>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3070021> .
 
+pcv:Depot a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:depot> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "depot" ;
+    skos:prefLabel "depot"@en .
+
 pcv:Description a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:description> ;
@@ -1589,6 +1757,14 @@ pcv:DescriptionEn a skos:Concept,
     skos:notation "description:en" ;
     skos:prefLabel "description en"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3109349> .
+
+pcv:DestinationForward a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:destination:forward> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "destination:forward" ;
+    skos:prefLabel "destination forward"@en .
 
 pcv:DietHalal a skos:Concept,
         saref:Property ;
@@ -1668,6 +1844,14 @@ pcv:DisplaySurface a skos:Concept,
     skos:prefLabel "display surface"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3084386> .
 
+pcv:Dog a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:dog> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "dog" ;
+    skos:prefLabel "dog"@en .
+
 pcv:DoorType a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:door> ;
@@ -1697,6 +1881,22 @@ pcv:DrinkingWaterPresence a skos:Concept,
         "Présence d'eau potable."@fr ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2570121>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3109462> .
+
+pcv:DriveThrough a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:drive_through> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "drive_through" ;
+    skos:prefLabel "drive through"@en .
+
+pcv:Education a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:education> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "education" ;
+    skos:prefLabel "education"@en .
 
 pcv:Ele a skos:Concept,
         saref:Property ;
@@ -1929,6 +2129,14 @@ pcv:FireHydrantType a skos:Concept,
     skos:prefLabel "fire hydrant type"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3055561> .
 
+pcv:FireMains a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:fire_mains> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "fire_mains" ;
+    skos:prefLabel "fire mains"@en .
+
 pcv:Fireplace a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:fireplace> ;
@@ -2017,6 +2225,14 @@ pcv:Frequency a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3071714>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3071715> .
 
+pcv:From a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:from> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "from" ;
+    skos:prefLabel "from"@en .
+
 pcv:GardenStyle a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:garden:style> ;
@@ -2040,6 +2256,14 @@ pcv:GardenType a skos:Concept,
     skos:prefLabel "garden type"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2914397>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3102424> .
+
+pcv:GateType a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:gate:type> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "gate:type" ;
+    skos:prefLabel "gate type"@en .
 
 pcv:Gauge a skos:Concept,
         saref:Property ;
@@ -2176,6 +2400,14 @@ pcv:Handrail a skos:Concept,
         pcv:HandrailNo,
         pcv:HandrailYes .
 
+pcv:HandrailCenter a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:handrail:center> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "handrail:center" ;
+    skos:prefLabel "handrail center"@en .
+
 pcv:HandrailLeft a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:handrail:left> ;
@@ -2239,6 +2471,22 @@ pcv:Height a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2866317>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=2876705> .
 
+pcv:Heritage a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:heritage> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "heritage" ;
+    skos:prefLabel "heritage"@en .
+
+pcv:HeritageOperator a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:heritage:operator> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "heritage:operator" ;
+    skos:prefLabel "heritage operator"@en .
+
 pcv:Hgv a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:hgv> ;
@@ -2248,6 +2496,14 @@ pcv:Hgv a skos:Concept,
     skos:notation "hgv" ;
     skos:prefLabel "hgv"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3070033> .
+
+pcv:Highchair a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:highchair> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "highchair" ;
+    skos:prefLabel "highchair"@en .
 
 pcv:Highway a skos:Concept,
         saref:Property ;
@@ -2415,6 +2671,14 @@ pcv:IndoorSeating a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2431992>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=2708453> .
 
+pcv:Informal a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:informal> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "informal" ;
+    skos:prefLabel "informal"@en .
+
 pcv:Information a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:information> ;
@@ -2467,17 +2731,13 @@ pcv:InternetAccessFee a skos:Concept,
     skos:prefLabel "internet access fee"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3083043> .
 
-pcv:InternetAccessSsid a skos:Concept,
+pcv:Isced2011Level a skos:Concept,
         saref:Property ;
-    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:internet_access:ssid> ;
-    skos:definition "Specifies the \"ssid\", also know as the network name, of a WLAN wireless internet network (Wi-Fi)."@en,
-        "Specifies the \"ssid\", also know as the network name, of a WLAN wireless internet network (Wi-Fi)"@fr ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:isced:2011:level> ;
     skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
     skos:inScheme pcv:Properties ;
-    skos:notation "internet_access:ssid" ;
-    skos:prefLabel "internet access ssid"@en ;
-    prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2680140>,
-        <https://wiki.openstreetmap.org/w/index.php?oldid=2788470> .
+    skos:notation "isced:2011:level" ;
+    skos:prefLabel "isced 2011 level"@en .
 
 pcv:IscedLevel a skos:Concept,
         saref:Property ;
@@ -2824,6 +3084,14 @@ pcv:Lit a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2932534>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3083914> .
 
+pcv:LocName a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:loc_name> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "loc_name" ;
+    skos:prefLabel "loc name"@en .
+
 pcv:Location a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:location> ;
@@ -3029,17 +3297,29 @@ pcv:MaxspeedType a skos:Concept,
     skos:prefLabel "maxspeed type"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3112546> .
 
-pcv:Maxweight a skos:Concept,
+pcv:Maxstay a skos:Concept,
         saref:Property ;
-    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:maxweight> ;
-    skos:definition "Permissible maximum actual weight in metric tonnes (or other explicitly specified unit)."@en,
-        "autorisé, en tonnes"@fr ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:maxstay> ;
     skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
     skos:inScheme pcv:Properties ;
-    skos:notation "maxweight" ;
-    skos:prefLabel "maxweight"@en ;
-    prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2941404>,
-        <https://wiki.openstreetmap.org/w/index.php?oldid=2969835> .
+    skos:notation "maxstay" ;
+    skos:prefLabel "maxstay"@en .
+
+pcv:Maxweightrating a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:maxweightrating> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "maxweightrating" ;
+    skos:prefLabel "maxweightrating"@en .
+
+pcv:MaxwidthPhysical a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:maxwidth:physical> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "maxwidth:physical" ;
+    skos:prefLabel "maxwidth physical"@en .
 
 pcv:MemorialType a skos:Concept,
         saref:Property ;
@@ -3067,6 +3347,14 @@ pcv:Message a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2385878>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=2780879> .
 
+pcv:MhsInscriptionDate a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:mhs:inscription_date> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "mhs:inscription_date" ;
+    skos:prefLabel "mhs inscription date"@en .
+
 pcv:MinAge a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:min_age> ;
@@ -3078,6 +3366,14 @@ pcv:MinAge a skos:Concept,
     skos:prefLabel "min age"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3062468>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3084961> .
+
+pcv:MinHeight a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:min_height> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "min_height" ;
+    skos:prefLabel "min height"@en .
 
 pcv:Mobile a skos:Concept,
         saref:Property ;
@@ -3209,6 +3505,14 @@ pcv:NameEtymologyWikipedia a skos:Concept,
     skos:prefLabel "name etymology wikipedia"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3108129> .
 
+pcv:NameFr a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:name:fr> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "name:fr" ;
+    skos:prefLabel "name fr"@en .
+
 pcv:Natural a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:natural> ;
@@ -3282,6 +3586,14 @@ pcv:Nobrand a skos:Concept,
     skos:prefLabel "nobrand"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2924057> .
 
+pcv:Noele a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:noele> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "noele" ;
+    skos:prefLabel "noele"@en .
+
 pcv:Noexit a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:noexit> ;
@@ -3306,6 +3618,14 @@ pcv:Noname a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2621693>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=2941047> .
 
+pcv:Noref a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:noref> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "noref" ;
+    skos:prefLabel "noref"@en .
+
 pcv:Note a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:note> ;
@@ -3317,6 +3637,14 @@ pcv:Note a skos:Concept,
     skos:prefLabel "note"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2042374>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3050923> .
+
+pcv:ObservatoryType a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:observatory:type> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "observatory:type" ;
+    skos:prefLabel "observatory type"@en .
 
 pcv:OfficeType a skos:Concept,
         saref:Property ;
@@ -3538,6 +3866,14 @@ pcv:Panoramax a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2927070>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=2974263> .
 
+pcv:Panoramax0 a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:panoramax:0> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "panoramax:0" ;
+    skos:prefLabel "panoramax 0"@en .
+
 pcv:ParkRide a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:park_ride> ;
@@ -3573,6 +3909,14 @@ pcv:ParkingBothOrientation a skos:Concept,
     skos:prefLabel "parking both orientation"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2683289>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3044899> .
+
+pcv:ParkingFee a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:parking:fee> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "parking:fee" ;
+    skos:prefLabel "parking fee"@en .
 
 pcv:ParkingLeft a skos:Concept,
         saref:Property ;
@@ -3729,6 +4073,38 @@ pcv:Phone a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2794809>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3061330> .
 
+pcv:Place a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:place> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "place" ;
+    skos:prefLabel "place"@en .
+
+pcv:PlantOutputElectricity a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:plant:output:electricity> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "plant:output:electricity" ;
+    skos:prefLabel "plant output electricity"@en .
+
+pcv:PlantOutputHotWater a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:plant:output:hot_water> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "plant:output:hot_water" ;
+    skos:prefLabel "plant output hot water"@en .
+
+pcv:PlantSource a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:plant:source> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "plant:source" ;
+    skos:prefLabel "plant source"@en .
+
 pcv:PollenIntensity a skos:Concept,
         saref:Property ;
     dcterms:source <https://w3id.org/piirrite/data/dataset/pollen> ;
@@ -3761,6 +4137,14 @@ pcv:PollenZone a skos:Concept,
     skos:notation "pollen" ;
     skos:prefLabel "pollen zone"@en,
         "zone pollinique"@fr .
+
+pcv:PostBoxType a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:post_box:type> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "post_box:type" ;
+    skos:prefLabel "post box type"@en .
 
 pcv:Power a skos:Concept,
         saref:Property ;
@@ -3819,6 +4203,14 @@ pcv:PublicTransport a skos:Concept,
         pcv:StopArea,
         pcv:StopPosition .
 
+pcv:PublicTransportVersion a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:public_transport:version> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "public_transport:version" ;
+    skos:prefLabel "public transport version"@en .
+
 pcv:Pump a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:pump> ;
@@ -3861,6 +4253,14 @@ pcv:RailwayMaxspeedDiverging a skos:Concept,
     skos:inScheme pcv:Properties ;
     skos:notation "railway:maxspeed:diverging" ;
     skos:prefLabel "railway maxspeed diverging"@en .
+
+pcv:RailwayMaxspeedDiverted a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:railway:maxspeed:diverted> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "railway:maxspeed:diverted" ;
+    skos:prefLabel "railway maxspeed diverted"@en .
 
 pcv:RailwayMaxspeedStraight a skos:Concept,
         saref:Property ;
@@ -3936,6 +4336,14 @@ pcv:RailwaySwitchElectric a skos:Concept,
     skos:notation "railway:switch:electric" ;
     skos:prefLabel "railway switch electric"@en .
 
+pcv:RailwaySwitchHeated a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:railway:switch:heated> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "railway:switch:heated" ;
+    skos:prefLabel "railway switch heated"@en .
+
 pcv:RailwaySwitchResetting a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:railway:switch:resetting> ;
@@ -3943,6 +4351,16 @@ pcv:RailwaySwitchResetting a skos:Concept,
     skos:inScheme pcv:Properties ;
     skos:notation "railway:switch:resetting" ;
     skos:prefLabel "railway switch resetting"@en .
+
+pcv:RailwaySwitchType a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:railway:switch> ;
+    skos:definition "Type of railway switch (default, double…)."@en,
+        "Type d'aiguillage (simple, double…)."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "railway:switch" ;
+    skos:prefLabel "railway switch type"@en,
+        "type d'aiguillage"@fr .
 
 pcv:RailwayTurnoutSide a skos:Concept,
         saref:Property ;
@@ -4190,6 +4608,14 @@ pcv:RefFRANFR a skos:Concept,
     skos:prefLabel "ref FR ANFR"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2782182> .
 
+pcv:RefFRDREAL a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:ref:FR:DREAL> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "ref:FR:DREAL" ;
+    skos:prefLabel "ref FR DREAL"@en .
+
 pcv:RefFRFANTOIR a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:ref:FR:FANTOIR> ;
@@ -4249,6 +4675,14 @@ pcv:RefFRTCL a skos:Concept,
     skos:inScheme pcv:Properties ;
     skos:notation "ref:FR:TCL" ;
     skos:prefLabel "ref FR TCL"@en .
+
+pcv:RefMhs a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:ref:mhs> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "ref:mhs" ;
+    skos:prefLabel "ref mhs"@en .
 
 pcv:RefSigned a skos:Concept,
         saref:Property ;
@@ -4313,6 +4747,22 @@ pcv:RoofColour a skos:Concept,
     skos:notation "roof:colour" ;
     skos:prefLabel "roof colour"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2915892> .
+
+pcv:RoofDirection a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:roof:direction> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "roof:direction" ;
+    skos:prefLabel "roof direction"@en .
+
+pcv:RoofHeight a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:roof:height> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "roof:height" ;
+    skos:prefLabel "roof height"@en .
 
 pcv:RoofLevels a skos:Concept,
         saref:Property ;
@@ -4415,6 +4865,30 @@ pcv:Route a skos:Concept,
     skos:notation "route" ;
     skos:prefLabel "route"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3107824> .
+
+pcv:RouteMaster a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:route_master> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "route_master" ;
+    skos:prefLabel "route master"@en .
+
+pcv:SchoolFR a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:school:FR> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "school:FR" ;
+    skos:prefLabel "school FR"@en .
+
+pcv:SchoolGender a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:school:gender> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "school:gender" ;
+    skos:prefLabel "school gender"@en .
 
 pcv:Scooter a skos:Concept,
         saref:Property ;
@@ -4707,6 +5181,14 @@ pcv:SidewalkRightSide a skos:Concept,
     skos:scopeNote "Sidewalk on the right side of the road (presence or separate mapping)."@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3102430> .
 
+pcv:Site a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:site> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "site" ;
+    skos:prefLabel "site"@en .
+
 pcv:Size a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:size> ;
@@ -4794,6 +5276,14 @@ pcv:SocketType2 a skos:Concept,
     skos:notation "socket:type2" ;
     skos:prefLabel "socket type2"@en .
 
+pcv:SocketType2Output a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:socket:type2:output> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "socket:type2:output" ;
+    skos:prefLabel "socket type2 output"@en .
+
 pcv:SocketTypee a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:socket:typee> ;
@@ -4814,6 +5304,14 @@ pcv:Source a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3051828>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3101349> .
 
+pcv:SourceArchitect a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:architect> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "source:architect" ;
+    skos:prefLabel "source architect"@en .
+
 pcv:SourceCycleway a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:cycleway> ;
@@ -4821,6 +5319,14 @@ pcv:SourceCycleway a skos:Concept,
     skos:inScheme pcv:Properties ;
     skos:notation "source:cycleway" ;
     skos:prefLabel "source cycleway"@en .
+
+pcv:SourceHeritage a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:heritage> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "source:heritage" ;
+    skos:prefLabel "source heritage"@en .
 
 pcv:SourceMaxheight a skos:Concept,
         saref:Property ;
@@ -4842,6 +5348,38 @@ pcv:SourceMaxspeed a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3065414>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3108303> .
 
+pcv:SourceOpeningHours a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:opening_hours> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "source:opening_hours" ;
+    skos:prefLabel "source opening hours"@en .
+
+pcv:SourceSpecies a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:species> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "source:species" ;
+    skos:prefLabel "source species"@en .
+
+pcv:SourceSpeciesWikidata a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:species:wikidata> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "source:species:wikidata" ;
+    skos:prefLabel "source species wikidata"@en .
+
+pcv:SourceUrl a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:url> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "source:url" ;
+    skos:prefLabel "source url"@en .
+
 pcv:SourceWidth a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:width> ;
@@ -4851,6 +5389,14 @@ pcv:SourceWidth a skos:Concept,
     skos:notation "source:width" ;
     skos:prefLabel "source width"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=3051828> .
+
+pcv:SourceYearOfConstruction a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:source:year_of_construction> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "source:year_of_construction" ;
+    skos:prefLabel "source year of construction"@en .
 
 pcv:Species a skos:Concept,
         saref:Property ;
@@ -5229,6 +5775,14 @@ pcv:TheatreType a skos:Concept,
     skos:prefLabel "theatre type"@en ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2692934> .
 
+pcv:To a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:to> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "to" ;
+    skos:prefLabel "to"@en .
+
 pcv:ToiletsAccess a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:toilets:access> ;
@@ -5502,6 +6056,14 @@ pcv:Type a skos:Concept,
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2060502>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3107823> .
 
+pcv:TypeFRFINESS a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:type:FR:FINESS> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "type:FR:FINESS" ;
+    skos:prefLabel "type FR FINESS"@en .
+
 pcv:Unisex a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:unisex> ;
@@ -5515,6 +6077,16 @@ pcv:Unisex a skos:Concept,
         "Les toilettes sont mixtes."@fr ;
     prov:wasDerivedFrom <https://wiki.openstreetmap.org/w/index.php?oldid=2661308>,
         <https://wiki.openstreetmap.org/w/index.php?oldid=3066383> .
+
+pcv:UniversityUnitType a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:university> ;
+    skos:definition "Type of university unit (department, faculty…)."@en,
+        "Type d'unité universitaire (département, faculté…)."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "university" ;
+    skos:prefLabel "university unit type"@en,
+        "type d'unité universitaire"@fr .
 
 pcv:Usage a skos:Concept,
         saref:Property ;
@@ -5572,6 +6144,14 @@ pcv:Vending a skos:Concept,
         pcv:VendingSnacks,
         pcv:VendingSweets,
         pcv:VendingWater .
+
+pcv:Via a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:via> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "via" ;
+    skos:prefLabel "via"@en .
 
 pcv:Visibility a skos:Concept,
         saref:Property ;
@@ -5852,6 +6432,14 @@ pcv:WindowModel a skos:Concept,
     skos:inScheme pcv:Properties ;
     skos:notation "window:model" ;
     skos:prefLabel "window model"@en .
+
+pcv:YearOfConstruction a skos:Concept,
+        saref:Property ;
+    dcterms:source <https://wiki.openstreetmap.org/wiki/Key:year_of_construction> ;
+    skos:editorialNote "Propriété non curée : valeur conservée en texte."@fr ;
+    skos:inScheme pcv:Properties ;
+    skos:notation "year_of_construction" ;
+    skos:prefLabel "year of construction"@en .
 
 pcv:ZoneMaxspeed a skos:Concept,
         saref:Property ;

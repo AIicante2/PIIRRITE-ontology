@@ -59,9 +59,9 @@ Which buildings have no entrance on their outline (within 1 m)?
 Which areas share the same source (split multipolygons)?
 *Quelles zones partagent une même source (multipolygones découpés) ?*
 
-*Checks:* Le découpage des multipolygones (décision du 2026-11-12) : 15 relations OSM, chacune en plusieurs zones.
+*Checks:* Le découpage des multipolygones (décision du 2026-11-12) : 18 relations OSM, chacune en plusieurs zones (dump OSM du 2026-12-08 ; 15 avec le dump de 2025).
 
-*Expected answer:* `lignes = 15` — [`XCQ_A5.rq`](../modelet_5/queries/xcq/XCQ_A5.rq)
+*Expected answer:* `lignes = 18` — [`XCQ_A5.rq`](../modelet_5/queries/xcq/XCQ_A5.rq)
 
 ### $XCQ_{A6}$
 Does any entity IRI reveal its source?
@@ -153,9 +153,9 @@ What is the distribution of Highway values over the edges?
 Which values fall outside the enumeration of their property?
 *Quelles valeurs sortent de l'énumération de leur propriété ?*
 
-*Checks:* Les valeurs OSM hors liste, gardées et signalées en avertissement par SHACL : écart accepté en 2.9 (6 couples, 22 valeurs) ; la règle surveille qu'il ne grandisse pas.
+*Checks:* Les valeurs OSM hors liste, gardées et signalées en avertissement par SHACL : écart accepté en 2.9 (6 couples, 22 valeurs), porté à 44 couples avec le dump OSM du 2026-12-08 (zone élargie aux éléments qui touchent le contour) ; la règle surveille qu'il ne grandisse pas.
 
-*Expected answer:* `lignes <= 6` — [`XCQ_C2.rq`](../modelet_5/queries/xcq/XCQ_C2.rq)
+*Expected answer:* `lignes <= 44` — [`XCQ_C2.rq`](../modelet_5/queries/xcq/XCQ_C2.rq)
 
 ### $XCQ_{C3}$
 Which observed properties have no description sheet?
@@ -322,9 +322,9 @@ Which required values are not in the canonical unit of their target property?
 Which edges satisfy a given atomic condition?
 *Quelles arêtes satisfont une condition atomique donnée ?*
 
-*Checks:* L'évaluation d'une feuille, quel que soit son opérateur (ici « voie en escalier » : 75 arêtes, comme CQ_stairs).
+*Checks:* L'évaluation d'une feuille, quel que soit son opérateur (ici « voie en escalier » : 103 arêtes avec le dump OSM du 2026-12-08, 75 avec celui de 2025).
 
-*Expected answer:* `?edges = 75` — [`XCQ_F1.rq`](../modelet_5/queries/xcq/XCQ_F1.rq)
+*Expected answer:* `?edges = 103` — [`XCQ_F1.rq`](../modelet_5/queries/xcq/XCQ_F1.rq)
 
 ### $XCQ_{F2}$
 Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
@@ -332,7 +332,7 @@ Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
 
 *Checks:* Ce que le compilateur (étape 4) générera pour un arbre. Monde ouvert : une arête sans valeur pour la propriété visée satisfait le NOT (à trancher pour le compilateur).
 
-*Expected answer:* `?satisfying = 7573` — [`XCQ_F2.rq`](../modelet_5/queries/xcq/XCQ_F2.rq)
+*Expected answer:* `?satisfying = 7823` — [`XCQ_F2.rq`](../modelet_5/queries/xcq/XCQ_F2.rq)
 
 ### $XCQ_{F3}$
 For a profile, which edges break a mandatory requirement?
@@ -340,7 +340,7 @@ For a profile, which edges break a mandatory requirement?
 
 *Checks:* Les arêtes interdites (importance INF) du profil A : celles où « escalier » est vrai, complément de XCQ_F2.
 
-*Expected answer:* `?forbidden = 245` — [`XCQ_F3.rq`](../modelet_5/queries/xcq/XCQ_F3.rq)
+*Expected answer:* `?forbidden = 273` — [`XCQ_F3.rq`](../modelet_5/queries/xcq/XCQ_F3.rq)
 
 ### $XCQ_{F4}$
 Does a condition on a context area apply to the edges crossing it?

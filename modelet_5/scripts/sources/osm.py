@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 from collections import Counter
 from functools import lru_cache
 from dataclasses import dataclass
@@ -42,6 +43,8 @@ from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, OWL, PROV, RDF, RDFS, SKOS, XSD
 from shapely import wkt as shapely_wkt
 from shapely.geometry import LineString, Point
+from shapely.geometry import shape as geojson_shape
+from shapely.geometry.base import BaseGeometry
 from shapely.ops import transform
 from shapely.strtree import STRtree
 
@@ -63,10 +66,14 @@ class OsmSource(FileSource):
     media_type = 'text/turtle'
     title = {'fr': 'OpenStreetMap : campus LyonTech-la Doua',
              'en': 'OpenStreetMap: LyonTech-la Doua campus'}
-    description = {'fr': 'Extrait OpenStreetMap du campus converti en RDF par osm2rdf, traduit dans le modèle PIIRRITE.',
-                   'en': 'OpenStreetMap extract of the campus converted to RDF by osm2rdf, translated into the PIIRRITE model.'}
+    description = {'fr': 'Extrait OpenStreetMap des éléments qui touchent le contour du campus (way 394434727), '
+                         'converti en RDF par osm2rdf et traduit dans le modèle PIIRRITE.',
+                   'en': 'OpenStreetMap extract of the elements that touch the campus outline (way 394434727), '
+                         'converted to RDF by osm2rdf and translated into the PIIRRITE model.'}
     license = ODBL
     rights_holder = '© OpenStreetMap contributors'
+    #: outline of the extracted area (extraction_osm/README.md), relative to the modelet directory
+    outline_file = 'scripts/data/osm/campus-outline.geojson'
 
     def read(self, path: Path) -> Graph:
         print('Récupération des données OSM…')
@@ -78,7 +85,9 @@ class OsmSource(FileSource):
     def build(self, raw: Graph, context: BuildContext) -> Graph:
         data_graph = init_graph()
         translator = TagTranslator(context.vocabulary)
-        entity_report, to_fix = use_osm_data_to_fill_in_data_graph(raw, translator, context.vocabulary, data_graph)
+        outline = load_outline(context.modelet_dir / self.outline_file)
+        entity_report, to_fix = use_osm_data_to_fill_in_data_graph(raw, translator, context.vocabulary, data_graph,
+                                                                   outline)
         reports = context.modelet_dir / 'ABox' / 'reports'
         reports.mkdir(parents=True, exist_ok=True)
         (reports / 'osm-tags.txt').write_text(''.join(line + '\n' for line in translator.report()), encoding='utf-8')
@@ -121,7 +130,7 @@ PATH_TAGS = {
     'public_transport=platform', 'railway=platform', 'highway=platform',
 }
 
-#: voies où l'on marche sur la chaussée faute de trottoir séparé : praticables sauf `foot=no` (décision du 2026-12-08).
+#: voies où l'on marche sur la chaussée faute de trottoir séparé : praticables sauf `foot=no` ou `foot=use_sidepath` (décisions du 2026-12-08 et 09).
 #: Elles gardent leur valeur `Highway`, que les conditions peuvent viser (« éviter la chaussée »).
 WALKABLE_ROADS = {'service', 'residential', 'unclassified', 'living_street', 'track', 'tertiary', 'tertiary_link'}
 #: grandes voies : praticables seulement avec un trottoir déclaré sur la voie, ou un accès piéton explicite
@@ -130,6 +139,9 @@ MAJOR_ROADS = {'primary', 'primary_link', 'secondary', 'secondary_link', 'trunk'
 SIDEWALK_KEYS = ('sidewalk', 'sidewalk:both', 'sidewalk:left', 'sidewalk:right')
 SIDEWALK_PRESENT = {'both', 'left', 'right', 'yes'}
 FOOT_ALLOWED = {'yes', 'designated', 'permissive'}
+#: walking on the way itself is not allowed; `use_sidepath`: pedestrians must use the separately mapped sidewalk
+#: (decision of 2026-12-09)
+FOOT_FORBIDDEN = {'no', 'use_sidepath'}
 
 
 def is_navigable_line(tags: dict[str, str]) -> bool:
@@ -137,7 +149,7 @@ def is_navigable_line(tags: dict[str, str]) -> bool:
     qu'avec un trottoir déclaré sur la voie (`sidewalk=separate` ne compte pas : le trottoir est alors un chemin à
     part) ou un accès piéton explicite ; une petite voie l'est toujours ; sinon, il faut une étiquette de cheminement
     (`PATH_TAGS`)."""
-    if tags.get('foot') == 'no':
+    if tags.get('foot') in FOOT_FORBIDDEN:
         return False
     highway = tags.get('highway')
     if highway in MAJOR_ROADS:
@@ -264,7 +276,23 @@ def get_properties(FoI_OSM_URI: URIRef, osm_graph: Graph) -> list[tuple[str, str
     return properties
 
 
-def make_entities(element: URIRef, osm_type: str, osm_graph: Graph, stats: Counter) -> list[Entity]:
+def load_outline(path: Path) -> BaseGeometry | None:
+    """The outline of the extracted area (GeoJSON written by extraction_osm/extract.sh), or None if absent."""
+    if not path.exists():
+        return None
+    features = json.loads(path.read_text(encoding='utf-8'))['features']
+    return geojson_shape(features[0]['geometry'])
+
+
+def touches_outline(osm_type: str, geometry_as_wkt: str, outline: BaseGeometry | None) -> bool:
+    """Is the element in the area? osmium's `smart` strategy also brings in ways and relations that do not touch
+    the outline (pulled in through relations): they are dropped. Nodes are always kept: they belong to ways that
+    touch the outline and are kept whole."""
+    return outline is None or osm_type == 'node' or shapely_wkt.loads(geometry_as_wkt).intersects(outline)
+
+
+def make_entities(element: URIRef, osm_type: str, osm_graph: Graph, stats: Counter,
+                  outline: BaseGeometry | None = None) -> list[Entity]:
     """Les entités tirées d'un élément OSM : aucune, une, ou une par polygone d'un multipolygone."""
     tags = get_properties(element, osm_graph)
     if osm_type == 'relation':
@@ -275,6 +303,9 @@ def make_entities(element: URIRef, osm_type: str, osm_graph: Graph, stats: Count
     geometry_as_wkt = get_geometry(element, osm_graph)
     if geometry_as_wkt is None:
         stats[f'{osm_type} sans géométrie unique : ignoré'] += 1
+        return []
+    if not touches_outline(osm_type, geometry_as_wkt, outline):
+        stats[f'{osm_type} hors du contour : ignoré'] += 1
         return []
     tag_dict = dict(tags)
     shape = shape_of(geometry_as_wkt)
@@ -482,7 +513,8 @@ def use_osm_data_to_fill_in_data_graph(
         osm_graph: Graph,
         translator: TagTranslator,
         vocabulary: Graph,
-        data_graph: Graph
+        data_graph: Graph,
+        outline: BaseGeometry | None = None
 ) -> tuple[list[str], str]:
     """Remplit `data_graph` ; renvoie le rapport sur les entités et la liste CSV des éléments à corriger dans OSM."""
     stats: Counter = Counter()
@@ -493,7 +525,7 @@ def use_osm_data_to_fill_in_data_graph(
         elements = sorted(s for s in set(osm_graph.subjects(RDF.type, osm[osm_type])) if isinstance(s, URIRef))
         n = len(elements)
         for count, element in enumerate(elements):
-            found = make_entities(element, osm_type, osm_graph, stats)
+            found = make_entities(element, osm_type, osm_graph, stats, outline)
             if found:
                 parts_of[element] = found
             display_progress_bar(count, n, message=f'des {n} {osm_type}s OSM lus…')

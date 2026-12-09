@@ -1,7 +1,7 @@
 # XCQ_F2. Quelles arêtes satisfont un arbre complet, NOT(OR(voie en escalier, escalier intérieur)) ?
 # Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
 # Vérifie : Ce que le compilateur (étape 4) générera pour un arbre. Monde ouvert : une arête sans valeur pour la propriété visée satisfait le NOT (à trancher pour le compilateur).
-# attendu : ?satisfying = 7573
+# attendu : ?satisfying = 7823
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

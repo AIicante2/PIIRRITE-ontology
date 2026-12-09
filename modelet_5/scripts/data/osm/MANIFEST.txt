@@ -1,0 +1,18 @@
+Extraction OSM pour PIIRRITE (modelet_5/scripts/extraction_osm/extraire.sh)
+Lancée le        : 2026-12-09T14:12:47+01:00
+Machine          : Ubuntu 26.04.1 LTS
+Extrait régional : https://download.geofabrik.de/europe/france/rhone-alpes/rhone-alpes-latest.osm.pbf
+MD5 régional     : 708d6b28fbd658869f3684d709d0e93d
+Date des données : 2026-12-08T21:21:32Z
+Contour          : w394434727
+osmium           : osmium version 1.19.0
+osm2rdf (commit) : 0e17cd77f2e245d9cb89b4ca5217f37eadc24c8a
+Commandes        :
+  osmium getid -r -O -o contour.osm.pbf rhone-alpes-latest.osm.pbf w394434727
+  osmium export -O -f geojson --geometry-types=polygon -o campus-contour.geojson contour.osm.pbf
+  osmium extract -O -p campus-contour.geojson -s smart -o extrait.osm.pbf rhone-alpes-latest.osm.pbf
+  osm2rdf --output-format ttl --output-compression none --simplify-wkt 0 --simplify-geometries 0 --wkt-precision 7 --add-hascentroid --no-untagged-nodes -t osm2rdf-cache -o osm.ttl extrait.osm.pbf
+SHA-256          :
+  7dd8c28e8b41a273e4b3f5dba2c9e045d1cb984bde1b12b50f48154567bffe8d  campus-contour.geojson
+  7aaf67e190d9380799a5769bd7456d8210c48eb5037f0449ed3bc11da468d750  extrait.osm.pbf
+  0981504002a74116b09163a31b5d72f761468b1781ed8edc2e716a9717e63100  osm.ttl

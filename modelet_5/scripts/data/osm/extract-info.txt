@@ -1,0 +1,39 @@
+File:
+  Name: extrait.osm.pbf
+  Format: PBF
+  Compression: none
+  Size: 425093
+Header:
+  Bounding boxes:
+  With history: no
+  Options:
+    generator=osmium/1.19.0
+    pbf_dense_nodes=true
+    pbf_optional_feature_0=Sort.Type_then_ID
+    sorting=Type_then_ID
+Data:
+  Bounding box: (4.4078311,45.4361219,5.244671,46.2154813)
+  Timestamps:
+    First: 2009-10-23T09:20:31Z
+    Last: 2026-12-08T10:11:52Z
+  Objects ordered (by type and id): yes
+  Multiple versions of same object: no
+  CRC32: not calculated (use --crc/-c to enable)
+  Number of changesets: 0
+  Number of nodes: 30030
+  Number of ways: 7909
+  Number of relations: 73
+  Smallest changeset ID: 0
+  Smallest node ID: 16050354
+  Smallest way ID: 5235854
+  Smallest relation ID: 146066
+  Largest changeset ID: 0
+  Largest node ID: 14432581301
+  Largest way ID: 1566666670
+  Largest relation ID: 21607364
+  Number of buffers: 60 (avg 633 objects per buffer)
+  Sum of buffer sizes: 3787184 (0.003 GB)
+  Sum of buffer capacities: 3932160 (0.003 GB, 96% full)
+Metadata:
+  All objects have following metadata attributes: version+timestamp
+  Some objects have following metadata attributes: version+timestamp

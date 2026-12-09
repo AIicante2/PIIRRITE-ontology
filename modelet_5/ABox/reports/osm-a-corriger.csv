@@ -2,6 +2,7 @@ element_osm,probleme,libelle
 https://www.openstreetmap.org/way/1300677997,ascenseur : aucun couloir aux étages -1,"Ascenseur, niveaux -1, 0, 1, 2"
 https://www.openstreetmap.org/way/1303693887,ascenseur : aucun couloir aux étages -1,"Ascenseur, niveaux -1, 0, 1, 2, 3"
 https://www.openstreetmap.org/way/1356349455,"ascenseur : aucun couloir aux étages -1, 2","Ascenseur, niveaux -1, 0, 1, 2"
+https://www.openstreetmap.org/way/1303893152,ascenseur : aucun couloir aux étages 0,"Ascenseur, niveaux -1, 0, 1, 2, 3"
 https://www.openstreetmap.org/way/1355335156,ascenseur : aucun couloir aux étages 0,"Ascenseur, niveaux 0, 1, 2"
 https://www.openstreetmap.org/way/1353387864,ascenseur : aucun couloir aux étages 1,"Ascenseur, niveaux 0, 1, 2, 3, 4, 5"
 https://www.openstreetmap.org/way/1355138873,ascenseur : aucun couloir aux étages 1,"Ascenseur, niveaux 0, 1, 2, 3"
@@ -14,8 +15,6 @@ https://www.openstreetmap.org/node/10100500921,entrée sans chemin extérieur à
 https://www.openstreetmap.org/node/10300639291,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/10300639297,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau -1"
 https://www.openstreetmap.org/node/10300639298,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau -1"
-https://www.openstreetmap.org/node/10300664913,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau 0"
-https://www.openstreetmap.org/node/10300664927,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée de garage
 https://www.openstreetmap.org/node/10300664935,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0.5"
 https://www.openstreetmap.org/node/10304931562,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/10705445225,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
@@ -24,7 +23,6 @@ https://www.openstreetmap.org/node/10732765321,entrée sans chemin extérieur à
 https://www.openstreetmap.org/node/10732765322,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/10732875236,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée A
 https://www.openstreetmap.org/node/10732875237,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée D
-https://www.openstreetmap.org/node/10732875256,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/10792127569,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/10807481806,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau -1"
 https://www.openstreetmap.org/node/10807481853,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
@@ -43,6 +41,7 @@ https://www.openstreetmap.org/node/11020766871,entrée sans chemin extérieur à
 https://www.openstreetmap.org/node/11020766885,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0"
 https://www.openstreetmap.org/node/11020771035,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0"
 https://www.openstreetmap.org/node/11020771215,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 2"
+https://www.openstreetmap.org/node/11078592627,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/11141020119,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0"
 https://www.openstreetmap.org/node/11141020226,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0"
 https://www.openstreetmap.org/node/11141105188,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 1"
@@ -57,6 +56,7 @@ https://www.openstreetmap.org/node/11143131389,entrée sans chemin extérieur à
 https://www.openstreetmap.org/node/11148556089,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/11802437375,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée principale, niveau 0"
 https://www.openstreetmap.org/node/11802437376,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/11840570935,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/11916435688,entrée sans chemin extérieur à moins de 5 m au même étage,"Sortie, niveau 2"
 https://www.openstreetmap.org/node/11916435689,entrée sans chemin extérieur à moins de 5 m au même étage,"Sortie de secours, niveau 0"
 https://www.openstreetmap.org/node/12006421065,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée principale, niveau 0"
@@ -69,7 +69,6 @@ https://www.openstreetmap.org/node/12076945213,entrée sans chemin extérieur à
 https://www.openstreetmap.org/node/12169804658,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12169812919,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12339478168,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
-https://www.openstreetmap.org/node/12425185075,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12526145032,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau 1"
 https://www.openstreetmap.org/node/12526490279,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/12528830144,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
@@ -124,11 +123,11 @@ https://www.openstreetmap.org/node/1783057004,entrée sans chemin extérieur à 
 https://www.openstreetmap.org/node/1804050964,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/1804050974,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/1804050977,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/2865088742,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/4413410301,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/4413410302,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/4830894751,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée principale, niveau 0"
 https://www.openstreetmap.org/node/4830894752,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
-https://www.openstreetmap.org/node/4830894753,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/4830894754,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/4830894755,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/4830894757,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
@@ -171,7 +170,6 @@ https://www.openstreetmap.org/node/5102063766,entrée sans chemin extérieur à 
 https://www.openstreetmap.org/node/5102063767,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/5178105417,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/5333179663,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
-https://www.openstreetmap.org/node/538824732,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/5664240328,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/5900046424,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0"
 https://www.openstreetmap.org/node/6053451512,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau -1"
@@ -180,7 +178,9 @@ https://www.openstreetmap.org/node/6053564150,entrée sans chemin extérieur à 
 https://www.openstreetmap.org/node/6053616138,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/6053616142,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau -1"
 https://www.openstreetmap.org/node/6053742453,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
-https://www.openstreetmap.org/node/7576367847,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0"
+https://www.openstreetmap.org/node/6126511344,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée principale
+https://www.openstreetmap.org/node/6579719292,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/7576367847,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 0.5"
 https://www.openstreetmap.org/node/7576367852,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau -1"
 https://www.openstreetmap.org/node/7576369981,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau 1"
 https://www.openstreetmap.org/node/7576369982,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée de service, niveau 1"
@@ -189,7 +189,6 @@ https://www.openstreetmap.org/node/7725593130,entrée sans chemin extérieur à 
 https://www.openstreetmap.org/node/7727464898,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 2"
 https://www.openstreetmap.org/node/7762413330,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/986570082,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
-https://www.openstreetmap.org/node/986701652,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/986706230,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/986707443,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/986707991,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
@@ -205,6 +204,8 @@ https://www.openstreetmap.org/node/9880944568,entrée sans chemin extérieur à 
 https://www.openstreetmap.org/node/9880944570,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/9880944574,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/9880944576,entrée sans chemin extérieur à moins de 5 m au même étage,"Entrée, niveau 1"
+https://www.openstreetmap.org/node/9896785339,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/9896785340,entrée sans chemin extérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/10089726651,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/10154398017,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/10255220079,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
@@ -249,10 +250,14 @@ https://www.openstreetmap.org/node/10807481853,entrée sans chemin intérieur à
 https://www.openstreetmap.org/node/10807481862,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/10824098941,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau 1"
 https://www.openstreetmap.org/node/10824098945,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/11078592627,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/11141020119,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau 0"
 https://www.openstreetmap.org/node/11428924898,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/11428924907,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/11840570935,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12006421065,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée principale, niveau 0"
+https://www.openstreetmap.org/node/12016575941,entrée sans chemin intérieur à moins de 5 m au même étage,Sortie
+https://www.openstreetmap.org/node/12016575942,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de parking
 https://www.openstreetmap.org/node/12056722199,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée principale, niveau 0"
 https://www.openstreetmap.org/node/12056742650,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/12073586120,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -0.5"
@@ -260,7 +265,10 @@ https://www.openstreetmap.org/node/12073586130,entrée sans chemin intérieur à
 https://www.openstreetmap.org/node/12076945213,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12169804658,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12169812919,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/12260949784,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/12261153433,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
 https://www.openstreetmap.org/node/12339478168,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/12415920457,entrée sans chemin intérieur à moins de 5 m au même étage,Sortie de secours
 https://www.openstreetmap.org/node/12415920476,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/12425185075,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12526490256,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau 0"
@@ -295,6 +303,8 @@ https://www.openstreetmap.org/node/12553439416,entrée sans chemin intérieur à
 https://www.openstreetmap.org/node/12600548941,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12684548608,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/12684548609,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/12973652749,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/13882870721,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/1421018194,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée principale, niveau -0.5"
 https://www.openstreetmap.org/node/1421018212,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/1421707055,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
@@ -302,6 +312,8 @@ https://www.openstreetmap.org/node/1423386924,entrée sans chemin intérieur à 
 https://www.openstreetmap.org/node/1455473878,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/1463130316,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/1463130317,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/1609314008,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/1609314011,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
 https://www.openstreetmap.org/node/1780424661,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/1783056940,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/1783056954,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
@@ -314,8 +326,10 @@ https://www.openstreetmap.org/node/1804050964,entrée sans chemin intérieur à 
 https://www.openstreetmap.org/node/1804050971,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/1804050974,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/1804050977,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/2408669706,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
 https://www.openstreetmap.org/node/2408669709,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/2572744362,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
+https://www.openstreetmap.org/node/2865088742,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/3251363284,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/3868053568,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/4413410301,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
@@ -348,7 +362,6 @@ https://www.openstreetmap.org/node/4830894778,entrée sans chemin intérieur à 
 https://www.openstreetmap.org/node/4830894779,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/4830894780,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/4830894781,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
-https://www.openstreetmap.org/node/4830894782,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/4830894783,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/4830894784,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
 https://www.openstreetmap.org/node/4830894787,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
@@ -372,6 +385,10 @@ https://www.openstreetmap.org/node/5178105417,entrée sans chemin intérieur à 
 https://www.openstreetmap.org/node/5178105418,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/5178105419,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/5178105420,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
+https://www.openstreetmap.org/node/5227904547,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/5227904548,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/5227904549,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/5227904550,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
 https://www.openstreetmap.org/node/5333179662,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
 https://www.openstreetmap.org/node/5333179663,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/538824732,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de service
@@ -387,6 +404,9 @@ https://www.openstreetmap.org/node/6053616138,entrée sans chemin intérieur à 
 https://www.openstreetmap.org/node/6053616142,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée de service, niveau -1"
 https://www.openstreetmap.org/node/6053616164,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/6053616165,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/6053772857,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée de cage d'escalier
+https://www.openstreetmap.org/node/6126511344,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
+https://www.openstreetmap.org/node/6579719292,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/7576367842,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/7576369979,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée de service, niveau 2"
 https://www.openstreetmap.org/node/7576369981,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée de service, niveau 1"
@@ -407,6 +427,8 @@ https://www.openstreetmap.org/node/986707443,entrée sans chemin intérieur à m
 https://www.openstreetmap.org/node/986707953,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/986707991,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/986709597,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée principale
+https://www.openstreetmap.org/node/986815022,entrée sans chemin intérieur à moins de 5 m au même étage,Sortie de secours
+https://www.openstreetmap.org/node/986816146,entrée sans chemin intérieur à moins de 5 m au même étage,Sortie de secours
 https://www.openstreetmap.org/node/986978047,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/node/9880944556,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/9880944558,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
@@ -417,6 +439,8 @@ https://www.openstreetmap.org/node/9880944566,entrée sans chemin intérieur à 
 https://www.openstreetmap.org/node/9880944568,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/9880944570,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
 https://www.openstreetmap.org/node/9880944574,entrée sans chemin intérieur à moins de 5 m au même étage,"Entrée, niveau -1"
+https://www.openstreetmap.org/node/9896785339,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
+https://www.openstreetmap.org/node/9896785340,entrée sans chemin intérieur à moins de 5 m au même étage,Entrée
 https://www.openstreetmap.org/way/1300264929,escalier : aucun couloir aux étages -1,"Cage d'escalier, niveaux -1, 0, 1, 2"
 https://www.openstreetmap.org/way/1300668528,escalier : aucun couloir aux étages -1,"Cage d'escalier, niveaux -1, 0, 1, 2"
 https://www.openstreetmap.org/way/1300678008,escalier : aucun couloir aux étages -1,"Cage d'escalier, niveaux -1, 0, 1, 2"

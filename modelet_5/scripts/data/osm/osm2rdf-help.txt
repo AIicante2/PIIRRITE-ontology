@@ -1,0 +1,52 @@
+[2026-12-09 14:12:46.536] osm2rdf :: 0e17cd7 :: BEGIN
+Allowed options:
+  -h, --help                          Display help information, use multiple times to display more
+  --store-locations arg (=mem-flex)   Method used to store locations, valid values: mem-flex (default), mem-dense, disk-sparse, disk-dense 
+  --no-areas                          Ignore areas
+  --no-nodes                          Ignore nodes
+  --no-relations                      Ignore relations
+  --no-ways                           Ignore ways
+  --no-facts                          Do not dump facts
+  --no-area-facts                     Do not dump area facts
+  --no-node-facts                     Do not dump node facts
+  --no-relation-facts                 Do not dump relation facts
+  --no-way-facts                      Do not dump way facts
+  --add-zero-fact-number              Also output osm2rdf:fact triples with fact number 0, that is, for untagged nodes, ways, relations and areas
+  --source-dataset arg (=OSM)         Source dataset, either 'OSM', or 'OHM'
+  --no-area-geometric-relations       Do not dump area geometric relations
+  --no-node-geometric-relations       Do not dump node geometric relations
+  --no-relation-geometric-relations   Do not dump relation geometric relations
+  --no-way-geometric-relations        Do not dump way geometric relations
+  --write-ogc-geo-triples arg (=full) Writing of OGC-style geometric triples, either 'full', or 'none'
+  --add-hascentroid                   Add a geo:hasCentroid triple for each geometry
+  --add-hasenvelope                   Add a geo:hasEnvelope triple for each geometry
+  --add-hasobb                        Add a geo:hasObb triple for each geometry
+  --add-hasconvexhull                 Add a geo:hasConvexHull triple for each geometry
+  --add-area-way-linestrings          Add linestrings for ways which form areas
+  --add-untagged-nodes-geometric-relations
+                                      Compute spatial relations involving untagged nodes
+  --no-untagged-nodes                 Do not output untagged nodes
+  --iri-prefix-for-untagged-nodes arg IRI prefix for untagged nodes; when empty, use same as for tagged nodes
+  --no-untagged-ways                  Do not output untagged ways
+  --no-untagged-relations             Do not output untagged relations
+  --no-untagged-areas                 Do not output untagged areas
+  --no-osm-metadata                   Do not output OSM metadata (user, timestamp, changeset, visibility and version)
+  --add-way-metadata                  Add information about the way structure
+  --no-member-triples                 Do not write member triples for relations and ways
+  --add-way-node-spatial-metadata     Add spatial information about the relations of member nodes in ways
+  --skip-wiki-links                   Do not add wikipedia and wikidata links
+  --aux-geo-files arg                 Auxiliary geo files for computing spatial relations
+  --num-threads arg (=8)              Number of threads to use
+  --split-tag-key-by-semicolon arg    
+  --simplify-geometries arg (=0)      Factor for geometry simplifaction, 0 to disable; will be multiplied with the geometry perimeter or length. This only affects relationship calculations and not the geometry dump
+  -s, --simplify-wkt arg (=0)         Simplify WKT-Geometries over this number of nodes, 0 to disable
+  --simplify-wkt-deviation arg (=5)   Same effect as simplify-geometries but for the simplification of dumped geometries
+  --wkt-precision arg (=7)            Precision (number of decimal digits) for WKT coordinates
+  --write-rdf-statistics              Storing RDF statistics as .stats.json
+  -o, --output arg                    Output file
+  --output-format arg (=qlever)       Output format, valid values: nt, ttl, qlever
+  --output-keep-files                 Do not remove temporary output files
+  --output-no-merge                   Do not merge the output files of the threads into a single file, but keep them as separate files, with the part number before the extensions of <output> (for example, planet.part_07.ttl.gz for planet.ttl.gz), each with the complete prefix header
+  --output-compression arg (=bz2)     Output file compression, valid values: none, bz2, gz
+  -t, --cache arg (=/tmp)             Path to cache directory
+

@@ -1,7 +1,7 @@
 # XCQ_F3. Pour un profil, quelles arêtes enfreignent une exigence obligatoire ?
 # For a profile, which edges break a mandatory requirement?
 # Vérifie : Les arêtes interdites (importance INF) du profil A : celles où « escalier » est vrai, complément de XCQ_F2.
-# attendu : ?forbidden = 245
+# attendu : ?forbidden = 273
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

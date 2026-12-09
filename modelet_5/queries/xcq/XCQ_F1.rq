@@ -1,7 +1,7 @@
 # XCQ_F1. Quelles arêtes satisfont une condition atomique donnée ?
 # Which edges satisfy a given atomic condition?
-# Vérifie : L'évaluation d'une feuille, quel que soit son opérateur (ici « voie en escalier » : 75 arêtes, comme CQ_stairs).
-# attendu : ?edges = 75
+# Vérifie : L'évaluation d'une feuille, quel que soit son opérateur (ici « voie en escalier » : 103 arêtes avec le dump OSM du 2026-12-08, 75 avec celui de 2025).
+# attendu : ?edges = 103
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

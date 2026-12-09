@@ -1,7 +1,7 @@
 # XCQ_A5. Quelles zones partagent une même source (multipolygones découpés) ?
 # Which areas share the same source (split multipolygons)?
-# Vérifie : Le découpage des multipolygones (décision du 2026-11-12) : 15 relations OSM, chacune en plusieurs zones.
-# attendu : lignes = 15
+# Vérifie : Le découpage des multipolygones (décision du 2026-11-12) : 18 relations OSM, chacune en plusieurs zones (dump OSM du 2026-12-08 ; 15 avec le dump de 2025).
+# attendu : lignes = 18
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>

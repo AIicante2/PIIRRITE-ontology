@@ -51,5 +51,5 @@
 	a dcat:Dataset ;
 	dcat:distribution <https://w3id.org/piirrite/data/dataset/pollen/distribution> ;
 	dcat:keyword "données simulées"@fr , "synthetic data"@en ;
-	prov:generatedAtTime "2026-11-24T12:16:46+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-12-09T14:47:18+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/pollen/distribution> .

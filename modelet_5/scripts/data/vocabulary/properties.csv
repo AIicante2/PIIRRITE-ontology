@@ -155,3 +155,5 @@ meteo,pressure_hpa,AtmosphericPressure,decimal,HectoPA,,pression atmosphérique,
 meteo,weather_condition,WeatherCondition,enum,,,conditions météorologiques,weather condition,"Conditions météorologiques générales.","General weather conditions."
 pollen,intensity,PollenIntensity,decimal,,,intensité pollinique,pollen intensity,"Intensité du risque pollinique, de 0 (nul) à 1 (maximal).","Pollen risk intensity, from 0 (none) to 1 (maximum)."
 pollen,pollen_type,PollenType,enum,,,type de pollen,pollen type,"Plante émettrice du pollen.","Plant emitting the pollen."
+osm,railway:switch,RailwaySwitchType,text,,,type d'aiguillage,railway switch type,"Type d'aiguillage (simple, double…).","Type of railway switch (default, double…)."
+osm,university,UniversityUnitType,text,,,type d'unité universitaire,university unit type,"Type d'unité universitaire (département, faculté…).","Type of university unit (department, faculty…)."

@@ -1,4 +1,4 @@
-476 propriétés (156 curées, 320 non curées), 192 types d'entité, 237 valeurs admises ; définitions : PIIRRITE en 11, PIIRRITE fr 49, wiki en 734, wiki fr 430
+551 propriétés (158 curées, 393 non curées), 192 types d'entité, 237 valeurs admises ; définitions : PIIRRITE en 13, PIIRRITE fr 51, wiki en 730, wiki fr 426
 type fusionné : LockerRoom <- amenity=loker_room, amenity=locher_room
 type fusionné : ParkingEntrance <- amenity=parking_entrance, entrance=parking
 type fusionné : Corridor <- highway=corridor, room=corridor, indoor=corridor
@@ -39,6 +39,7 @@ nom imposé : osm:office -> OfficeType
 nom imposé : osm:parking -> ParkingType
 nom imposé : osm:parking_space -> ParkingSpaceType
 nom imposé : osm:path -> PathType
+nom imposé : osm:railway:switch -> RailwaySwitchType
 nom imposé : osm:roof -> RoofType
 nom imposé : osm:room -> RoomType
 nom imposé : osm:shelter -> ShelterPresence
@@ -51,19 +52,68 @@ nom imposé : osm:stairs -> StairsPresence
 nom imposé : osm:street_cabinet -> StreetCabinetType
 nom imposé : osm:toilets -> ToiletsPresence
 nom imposé : osm:traffic_signals -> TrafficSignalsType
+nom imposé : osm:university -> UniversityUnitType
 nom imposé : osm:wall -> WallType
 nom imposé : osm:water -> WaterType
 nom imposé : pollen:intensity -> PollenIntensity
-valeur inconnue (« ? ») : capacity x6
+hors énumération : access : {'destination': 2, 'emergency': 2}
+hors énumération : amenity : {'dressing_room': 7, 'post_box': 1, 'hospital': 1}
+hors énumération : barrier : {'bus_trap': 3, 'jersey_barrier': 2, 'entrance': 1, 'door': 1}
+hors énumération : bicycle : {'private': 3}
+hors énumération : bicycle_parking : {'two_tier': 1}
+hors énumération : building : {'bicycle_shed': 2}
+nombre illisible : building:levels : {'0;0.5': 1, '1;2': 1}
+hors énumération : crossing : {'zebra': 1}
+hors énumération : door : {'sliding': 1}
+nombre illisible : ele : {'0 (RDC)': 1}
+hors énumération : emergency : {'fire_service_inlet': 2, 'designated': 1, 'yes': 1}
 hors énumération : fee : {'24/7': 1}
-valeur inconnue (« ? ») : female x45
+hors énumération : foot : {'use_sidepath': 13, 'private': 3, 'destination': 1, 'customers': 1}
+hors énumération : footway : {'link': 1}
+hors énumération : healthcare : {'hospital': 1}
 valeur inconnue (« ? ») : indoor x1
 hors énumération : indoor : {'no': 2}
-hors énumération : information : {'exit only': 2, 'Badge pour -1': 2, 'petit pour fauteuil roulant': 1}
+hors énumération : information : {'route_marker': 7, 'Badge pour -1': 2, 'exit only': 2, 'petit pour fauteuil roulant': 1}
+hors énumération : kerb : {'no': 2}
+hors énumération : landuse : {'industrial': 16, 'retail': 3, 'forest': 1, 'cemetery': 1, 'depot': 1}
+hors énumération : leisure : {'fitness_station': 1}
 valeur inconnue (« ? ») : levels x1
-valeur inconnue (« ? ») : male x44
+hors énumération : man_made : {'observatory': 1}
+hors énumération : material : {'gabion': 18}
 nombre illisible : maxheight : {'default': 3}
 valeur inconnue (« ? ») : name x2
+hors énumération : natural : {'shrub': 6}
+hors énumération : office : {'yes': 1}
+hors énumération : power : {'plant': 1}
+hors énumération : railway : {'construction': 2}
+hors énumération : service : {'yard': 5}
+hors énumération : smoothness : {'horrible': 1}
+hors énumération : sport : {'padel': 1}
+hors énumération : surface : {'concrete:lanes': 2}
+hors énumération : tactile_paving : {'partial': 12, 'incorrect': 1}
 booléen non conforme : toilets : {'menstrual_products': 2}
-hors énumération : vending : {'drinks, snacks, sandwiches': 1}
-valeur inconnue (« ? ») : wheelchair x21
+hors énumération : vending : {'sandwiches': 1}
+étiquette classante sans type d'entité : amenity=dressing_room
+étiquette classante sans type d'entité : amenity=hospital
+étiquette classante sans type d'entité : amenity=post_box
+étiquette classante sans type d'entité : barrier=bus_trap
+étiquette classante sans type d'entité : barrier=door
+étiquette classante sans type d'entité : barrier=entrance
+étiquette classante sans type d'entité : barrier=jersey_barrier
+étiquette classante sans type d'entité : building=bicycle_shed
+étiquette classante sans type d'entité : door=sliding
+étiquette classante sans type d'entité : emergency=designated
+étiquette classante sans type d'entité : emergency=fire_service_inlet
+étiquette classante sans type d'entité : emergency=yes
+étiquette classante sans type d'entité : healthcare=hospital
+étiquette classante sans type d'entité : landuse=cemetery
+étiquette classante sans type d'entité : landuse=depot
+étiquette classante sans type d'entité : landuse=forest
+étiquette classante sans type d'entité : landuse=industrial
+étiquette classante sans type d'entité : landuse=retail
+étiquette classante sans type d'entité : leisure=fitness_station
+étiquette classante sans type d'entité : man_made=observatory
+étiquette classante sans type d'entité : natural=shrub
+étiquette classante sans type d'entité : office=yes
+étiquette classante sans type d'entité : power=plant
+étiquette classante sans type d'entité : railway=construction

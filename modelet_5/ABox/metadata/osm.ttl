@@ -34,22 +34,22 @@
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix schema: <https://schema.org/> .
 <https://w3id.org/piirrite/data/dataset/osm/distribution/checksum> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-	spdx:checksumValue "f3d59617440e91bc68979b3b6e36ef407900bc10f5e9c6a1feb6ba12cb3896c2"^^xsd:hexBinary ;
+	spdx:checksumValue "0981504002a74116b09163a31b5d72f761468b1781ed8edc2e716a9717e63100"^^xsd:hexBinary ;
 	a spdx:Checksum .
 <https://w3id.org/piirrite/data/dataset/osm/distribution> dcterms:identifier "scripts/data/osm.ttl" ;
 	spdx:checksum <https://w3id.org/piirrite/data/dataset/osm/distribution/checksum> ;
 	a dcat:Distribution ;
-	dcat:byteSize "60653957"^^xsd:nonNegativeInteger ;
+	dcat:byteSize "33919707"^^xsd:nonNegativeInteger ;
 	dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
 <https://w3id.org/piirrite/data/dataset/osm> dcterms:accrualPeriodicity freq:NEVER ;
-	dcterms:description "Extrait OpenStreetMap du campus converti en RDF par osm2rdf, traduit dans le modèle PIIRRITE."@fr , "OpenStreetMap extract of the campus converted to RDF by osm2rdf, translated into the PIIRRITE model."@en ;
+	dcterms:description "Extrait OpenStreetMap des éléments qui touchent le contour du campus (way 394434727), converti en RDF par osm2rdf et traduit dans le modèle PIIRRITE."@fr , "OpenStreetMap extract of the elements that touch the campus outline (way 394434727), converted to RDF by osm2rdf and translated into the PIIRRITE model."@en ;
 	dcterms:isPartOf <https://w3id.org/piirrite/graph/environment> ;
 	dcterms:license <https://opendatacommons.org/licenses/odbl/1-0/> ;
-	dcterms:modified "2025-07-12T11:34:22+00:00"^^xsd:dateTime ;
+	dcterms:modified "2026-12-08T10:11:52+00:00"^^xsd:dateTime ;
 	dcterms:rightsHolder "© OpenStreetMap contributors" ;
 	dcterms:title "OpenStreetMap : campus LyonTech-la Doua"@fr , "OpenStreetMap: LyonTech-la Doua campus"@en ;
-	void:triples 450652 ;
+	void:triples 531912 ;
 	a dcat:Dataset ;
 	dcat:distribution <https://w3id.org/piirrite/data/dataset/osm/distribution> ;
-	prov:generatedAtTime "2026-12-07T14:36:26+01:00"^^xsd:dateTimeStamp ;
+	prov:generatedAtTime "2026-12-09T14:47:18+01:00"^^xsd:dateTimeStamp ;
 	prov:wasDerivedFrom <https://w3id.org/piirrite/data/dataset/osm/distribution> .

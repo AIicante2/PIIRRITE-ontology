@@ -1,7 +1,7 @@
 # XCQ_C2. Quelles valeurs sortent de l'énumération de leur propriété ?
 # Which values fall outside the enumeration of their property?
-# Vérifie : Les valeurs OSM hors liste, gardées et signalées en avertissement par SHACL : écart accepté en 2.9 (6 couples, 22 valeurs) ; la règle surveille qu'il ne grandisse pas.
-# attendu : lignes <= 6
+# Vérifie : Les valeurs OSM hors liste, gardées et signalées en avertissement par SHACL : écart accepté en 2.9 (6 couples, 22 valeurs), porté à 44 couples avec le dump OSM du 2026-12-08 (zone élargie aux éléments qui touchent le contour) ; la règle surveille qu'il ne grandisse pas.
+# attendu : lignes <= 44
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
