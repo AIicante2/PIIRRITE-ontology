@@ -2,8 +2,8 @@
 
 Inputs, frozen in the modelet:
   scripts/data/osm.ttl                     OSM keys and values actually present on the campus
-  scripts/data/vocabulary/properties.csv   records of the curated properties (OSM, navigation graph, weather,
-                                           pollen): datatype, unit, labels
+  scripts/data/vocabulary/properties.csv   records of the curated properties (OSM, weather, pollen): datatype, unit,
+                                           labels
   scripts/data/vocabulary/kinds.csv        entity kinds, one per key=value tag that classifies an entity
   scripts/data/vocabulary/values.csv       allowed values of the enumerations that do not classify an entity
   scripts/data/vocabulary/osm_wiki.json    definitions from the OSM wiki (EN, FR), frozen by fetch_osm_wiki.py
@@ -51,7 +51,6 @@ OSM_KEY = 'https://www.openstreetmap.org/wiki/Key:'
 OSM_TAG = 'https://wiki.openstreetmap.org/wiki/Tag:'
 OSM_WIKI_KEY = 'https://wiki.openstreetmap.org/wiki/Key:'
 DATASET = 'https://w3id.org/piirrite/data/dataset/'   # dataset of a source (sources/base.py)
-DATASET_OF = {'navigation': 'osm'}                    # properties computed on the graph drawn from another source
 
 MODELET = Path(get_current_path()).parent
 DATA = MODELET / 'scripts' / 'data'
@@ -237,8 +236,7 @@ def build(tags: dict[str, Counter]) -> tuple[Vocabulary, dict]:
         v.g.add((p, SKOS.notation, Literal(key)))
         v.labels(p, r['label_fr'], r['label_en'])
         v.definitions(p, r['definition_fr'], r['definition_en'], f'Key:{key}' if source == 'osm' else '')
-        v.g.add((p, DCTERMS.source, URIRef(OSM_WIKI_KEY + key) if source == 'osm'
-                 else URIRef(DATASET + DATASET_OF.get(source, source))))
+        v.g.add((p, DCTERMS.source, URIRef(OSM_WIKI_KEY + key) if source == 'osm' else URIRef(DATASET + source)))
         if r['unit']:
             v.g.add((p, qudt.applicableUnit, unit[r['unit']]))
         if r.get('uncurated'):

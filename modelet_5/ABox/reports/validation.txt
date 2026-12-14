@@ -2,55 +2,55 @@ Validation of the ABox of modelet 5
 
 == Test sets of the PIIRRITE shapes (shapes/tests) =====================================================
   conditions-ok.ttl: conforms (0 node(s) flagged, 0 expected)
-  conditions-ko.ttl: 41/41 faulty cases caught, 0 missed, 0 false alarm(s)
+  conditions-ko.ttl: 45/45 faulty cases caught, 0 missed, 0 false alarm(s)
 
 == Loading =============================================================================================
-  ABox.ttl: 659573 triples (20 s)
+  ABox.ttl: 594805 triples (16 s)
   triples with a blank node: 0
 
 == Generated shapes ====================================================================================
-Generated value shapes: 160 properties ({'decimal': 16, 'enum': 71, 'text': 41, 'boolean': 22, 'integer': 10}) -> shapes\values.ttl
+Generated value shapes: 158 properties ({'decimal': 14, 'enum': 71, 'text': 41, 'boolean': 22, 'integer': 10}) -> shapes\values.ttl
 
 == SHACL on the ABox (piirrite.ttl + abox.ttl + values.ttl) ============================================
-  conforms: yes (185 s)
+  conforms: yes (160 s)
      531  sh:Warning  sha:Entity                   saref:hasFeatureKind         Entity without an entity kind (saref:FeatureKind).
-            ex. env:07c628ba
-            ex. env:2b68a600
-            ex. env:5fd13ae7
+            ex. env:bbecf2bd
+            ex. env:2dfdfcc7
+            ex. env:dd6f4def
       20  sh:Warning  shv:Information              saref:hasValue               Value outside the enumeration of Information
-            ex. env:8ad43c27/value/Information  value petit pour fauteuil roulant
-            ex. env:3c4b4274/value/Information  value route_marker
-            ex. env:ad73ad24/value/Information  value petit pour fauteuil roulant
+            ex. env:647ac8c3/value/Information  value Badge pour -1
+            ex. env:49614410/value/Information  value Badge pour -1
+            ex. env:c1f46e47/value/Information  value Badge pour -1
       18  sh:Warning  shv:Foot                     saref:hasValue               Value outside the enumeration of Foot
-            ex. env:c78a2dcb/value/Foot  value private
-            ex. env:34cd7268/value/Foot  value use_sidepath
-            ex. env:1a8b3173/value/Foot  value use_sidepath
+            ex. env:e15dca8f/value/Foot  value customers
+            ex. env:bf996978/value/Foot  value use_sidepath
+            ex. env:08164c8f/value/Foot  value use_sidepath
       18  sh:Warning  shv:Material                 saref:hasValue               Value outside the enumeration of Material
-            ex. env:e25d1627/value/Material/2  value gabion
-            ex. env:ed930588/value/Material/2  value gabion
-            ex. env:ad0a252f/value/Material/2  value gabion
+            ex. env:a764ed11/value/Material/2  value gabion
+            ex. env:f2585c4c/value/Material/2  value gabion
+            ex. env:61ab4e73/value/Material/2  value gabion
       13  sh:Warning  shv:TactilePaving            saref:hasValue               Value outside the enumeration of TactilePaving
-            ex. env:93032f94/value/TactilePaving  value partial
+            ex. env:b265978f/value/TactilePaving  value partial
             ex. env:adb22652/value/TactilePaving  value partial
-            ex. env:61128f2f/value/TactilePaving  value partial
+            ex. env:2b5e7cf5/value/TactilePaving  value partial
        8  sh:Warning  shv:Amenity                  saref:hasValue               Value outside the enumeration of Amenity
-            ex. env:6e7df55f/value/Amenity  value dressing_room
+            ex. env:ec290e4c/value/Amenity  value dressing_room
             ex. env:7aa54ee6/value/Amenity  value post_box
-            ex. env:e87df9e5/value/Amenity  value dressing_room
+            ex. env:c28d275a/value/Amenity  value dressing_room
        7  sh:Warning  shv:Barrier                  saref:hasValue               Value outside the enumeration of Barrier
-            ex. env:2166df1e/value/Barrier  value entrance
-            ex. env:a68d76de/value/Barrier  value jersey_barrier
             ex. env:9d3a82d7/value/Barrier  value door
+            ex. env:2166df1e/value/Barrier  value entrance
+            ex. env:db036667/value/Barrier  value bus_trap
        6  sh:Warning  shv:Natural                  saref:hasValue               Value outside the enumeration of Natural
-            ex. env:81421f98/value/Natural  value shrub
-            ex. env:2ca15610/value/Natural  value shrub
+            ex. env:ed7f983d/value/Natural  value shrub
+            ex. env:3d569be8/value/Natural  value shrub
             ex. env:fe27f5dc/value/Natural  value shrub
        5  sh:Warning  shv:Service                  saref:hasValue               Value outside the enumeration of Service
-            ex. env:7bf962f3/value/Service  value yard
             ex. env:c83878d6/value/Service  value yard
+            ex. env:da0d7178/value/Service  value yard
             ex. env:946070a9/value/Service  value yard
        5  sh:Warning  shv:Maxheight                saref:hasValue               Value of Maxheight not conforming to its record, kept as a string
-            ex. env:2fcfcd6b/value/Maxheight  value default
+            ex. env:7c2064ef/value/Maxheight  value default
             ex. env:1001317b/value/Maxheight  value default
             ex. env:3cffe85c/value/Maxheight  value default
        4  sh:Warning  shv:Access                   saref:hasValue               Value outside the enumeration of Access
@@ -58,70 +58,70 @@ Generated value shapes: 160 properties ({'decimal': 16, 'enum': 71, 'text': 41, 
             ex. env:a418f0d8/value/Access  value destination
             ex. env:a272e2ab/value/Access  value emergency
        4  sh:Warning  shv:Landuse                  saref:hasValue               Value outside the enumeration of Landuse
-            ex. env:48306edc/value/Landuse  value cemetery
-            ex. env:7ec0321b/value/Landuse  value industrial
             ex. env:d63a2062/value/Landuse  value depot
+            ex. env:7ec0321b/value/Landuse  value industrial
+            ex. env:c62c4a3e/value/Landuse  value forest
        4  sh:Warning  shv:Indoor                   saref:hasValue               Value outside the enumeration of Indoor
-            ex. env:f1a24e7d/value/Indoor  value no
             ex. env:aae33742/value/Indoor  value no
-            ex. env:4f4acd4d/value/Indoor  value no
+            ex. env:c3bf68a5/value/Indoor  value no
+            ex. env:f1a24e7d/value/Indoor  value no
+       3  sh:Warning  shv:Surface                  saref:hasValue               Value outside the enumeration of Surface
+            ex. env:989ae543/value/Surface  value concrete:lanes
+            ex. env:61d9de14/value/Surface  value concrete:lanes
+            ex. env:73570e7f/value/Surface  value concrete:lanes
        3  sh:Warning  shv:EmergencyType            saref:hasValue               Value outside the enumeration of EmergencyType
+            ex. env:c693c902/value/EmergencyType  value designated
             ex. env:9f52db0e/value/EmergencyType  value fire_service_inlet
             ex. env:07055d67/value/EmergencyType  value fire_service_inlet
-            ex. env:c693c902/value/EmergencyType  value designated
-       3  sh:Warning  shv:Surface                  saref:hasValue               Value outside the enumeration of Surface
-            ex. env:61d9de14/value/Surface  value concrete:lanes
-            ex. env:989ae543/value/Surface  value concrete:lanes
-            ex. env:73570e7f/value/Surface  value concrete:lanes
        3  sh:Warning  shv:Bicycle                  saref:hasValue               Value outside the enumeration of Bicycle
+            ex. env:35c53374/value/Bicycle  value private
             ex. env:c78a2dcb/value/Bicycle  value private
             ex. env:973b22ce/value/Bicycle  value private
-            ex. env:35c53374/value/Bicycle  value private
+       2  sh:Warning  shv:BuildingType             saref:hasValue               Value outside the enumeration of BuildingType
+            ex. env:07ed8caf/value/BuildingType  value bicycle_shed
+            ex. env:b2f08290/value/BuildingType  value bicycle_shed
        2  sh:Warning  shv:ToiletsPresence          saref:hasValue               Value of ToiletsPresence not conforming to its record, kept as a string
-            ex. env:9a71e17b/value/ToiletsPresence  value menstrual_products
             ex. env:5fb1ba76/value/ToiletsPresence  value menstrual_products
+            ex. env:9a71e17b/value/ToiletsPresence  value menstrual_products
+       2  sh:Warning  shv:KerbType                 saref:hasValue               Value outside the enumeration of KerbType
+            ex. env:c6a753d1/value/KerbType  value no
+            ex. env:c1e9d476/value/KerbType  value no
        2  sh:Warning  shv:BuildingLevels           saref:hasValue               Value of BuildingLevels not conforming to its record, kept as a string
             ex. env:4d868b6f/value/BuildingLevels  value 0;0.5
             ex. env:20386023/value/BuildingLevels  value 1;2
-       2  sh:Warning  shv:BuildingType             saref:hasValue               Value outside the enumeration of BuildingType
-            ex. env:b2f08290/value/BuildingType  value bicycle_shed
-            ex. env:07ed8caf/value/BuildingType  value bicycle_shed
        2  sh:Warning  shv:Railway                  saref:hasValue               Value outside the enumeration of Railway
-            ex. env:f674c2dc/value/Railway  value construction
             ex. env:bbecf2bd/value/Railway  value construction
-       2  sh:Warning  shv:KerbType                 saref:hasValue               Value outside the enumeration of KerbType
-            ex. env:c1e9d476/value/KerbType  value no
-            ex. env:c6a753d1/value/KerbType  value no
+            ex. env:f674c2dc/value/Railway  value construction
        1  sh:Warning  shv:Vending                  saref:hasValue               Value outside the enumeration of Vending
             ex. env:966584fe/value/Vending/3  value sandwiches
-       1  sh:Warning  shv:BicycleParkingType       saref:hasValue               Value outside the enumeration of BicycleParkingType
-            ex. env:b2f08290/value/BicycleParkingType  value two_tier
-       1  sh:Warning  shv:FootwayType              saref:hasValue               Value outside the enumeration of FootwayType
-            ex. env:32b0f41e/value/FootwayType  value link
+       1  sh:Warning  shv:CrossingType             saref:hasValue               Value outside the enumeration of CrossingType
+            ex. env:c9871f01/value/CrossingType  value zebra
        1  sh:Warning  shv:Sport                    saref:hasValue               Value outside the enumeration of Sport
             ex. env:f5f2a769/value/Sport/3  value padel
-       1  sh:Warning  shv:OfficeType               saref:hasValue               Value outside the enumeration of OfficeType
-            ex. env:9355cd63/value/OfficeType  value yes
-       1  sh:Warning  shv:Smoothness               saref:hasValue               Value outside the enumeration of Smoothness
-            ex. env:06c95b9c/value/Smoothness  value horrible
-       1  sh:Warning  shv:Fee                      saref:hasValue               Value outside the enumeration of Fee
-            ex. env:61d0e114/value/Fee  value 24/7
        1  sh:Warning  shv:DoorType                 saref:hasValue               Value outside the enumeration of DoorType
             ex. env:8ce41b41/value/DoorType  value sliding
        1  sh:Warning  shv:Power                    saref:hasValue               Value outside the enumeration of Power
             ex. env:7ec0321b/value/Power  value plant
+       1  sh:Warning  shv:Smoothness               saref:hasValue               Value outside the enumeration of Smoothness
+            ex. env:06c95b9c/value/Smoothness  value horrible
        1  sh:Warning  shv:Leisure                  saref:hasValue               Value outside the enumeration of Leisure
             ex. env:45eaa521/value/Leisure  value fitness_station
-       1  sh:Warning  shv:CrossingType             saref:hasValue               Value outside the enumeration of CrossingType
-            ex. env:c9871f01/value/CrossingType  value zebra
+       1  sh:Warning  shv:Fee                      saref:hasValue               Value outside the enumeration of Fee
+            ex. env:61d0e114/value/Fee  value 24/7
        1  sh:Warning  shv:Ele                      saref:hasValue               Value of Ele not conforming to its record, kept as a string
             ex. env:6dfe1d80/value/Ele  value 0 (RDC)
+       1  sh:Warning  shv:OfficeType               saref:hasValue               Value outside the enumeration of OfficeType
+            ex. env:9355cd63/value/OfficeType  value yes
+       1  sh:Warning  shv:BicycleParkingType       saref:hasValue               Value outside the enumeration of BicycleParkingType
+            ex. env:b2f08290/value/BicycleParkingType  value two_tier
+       1  sh:Warning  shv:FootwayType              saref:hasValue               Value outside the enumeration of FootwayType
+            ex. env:32b0f41e/value/FootwayType  value link
   total: {'sh:Warning': 674}
 
 == Competency questions (queries/*.rq) =================================================================
 
 CQ_stairs — Test question: how many edges of the navigation graph are stairs or elevators, and in which form?
-   [ABox] 3 row(s) (0.05 s)
+   [ABox] 3 row(s) (0.03 s)
       property=pcv:Highway | value=elevator | derived=true | edges=72
       property=pcv:Highway | value=steps | derived=false | edges=103
       property=pcv:Indoor | value=stairs | derived=true | edges=170
@@ -135,7 +135,7 @@ CQ_toilets — Test question: which wheelchair-accessible toilets are on the gro
       buildingLabel=Astrée | accessibleToilets=2
 
 VCQ_01 — VCQ_1. What are the points of interest located within a 100-metre radius of a given user position?
-   [ABox] 460 row(s) (0.32 s)
+   [ABox] 460 row(s) (0.31 s)
       poi=env:4a20421b | label=Cédez-le-passage | distance=4.9091348467348865
       poi=env:6b525904 | label=Cédez-le-passage | distance=6.183896908750125
       poi=env:036883e3 | label=Lampadaire | distance=11.262787651806358
@@ -169,7 +169,7 @@ VCQ_06 — VCQ_6. Which navigable paths pass through the area with the highest p
       zone=env:c85f3aeb | zoneLabel=Zone pollinique Z000 (graminées) | intensity=0.15 | paths=8096
 
 VCQ_06b — VCQ_6b. Cross-check of VCQ_6 by geometric computation: how many edges have a geometry that intersects each pollen
-   [ABox] 13 row(s) (1.86 s)
+   [ABox] 13 row(s) (1.73 s)
       zone=env:1afb034e | computed=337 | materialised=337
       zone=env:359d0a89 | computed=83 | materialised=83
       zone=env:4a4bb597 | computed=157 | materialised=157
@@ -178,7 +178,7 @@ VCQ_06b — VCQ_6b. Cross-check of VCQ_6 by geometric computation: how many edge
 
 VCQ_07 — VCQ_7. What set of properties is used to describe a user's requirements?
    [ABox] 0 row(s) (0.00 s)
-   [conditions-ok test set] 5 row(s) (0.01 s)
+   [conditions-ok test set] 5 row(s) (0.00 s)
       profile=<http://example.org/piirrite-test/profile> | property=pcv:Amenity
       profile=<http://example.org/piirrite-test/profile> | property=pcv:Highway
       profile=<http://example.org/piirrite-test/profile> | property=pcv:Incline
@@ -205,10 +205,10 @@ VCQ_10 — VCQ_10. What is the maximum degree of recursion achieved by any compo
 == Extended competency questions (queries/xcq/XCQ_*.rq) ================================================
 
 PASS       XCQ_A1. Which entities have a geometry whose type differs from the one of their class?
-           0 row(s) (0.06 s); expected: rows = 0
+           0 row(s) (0.07 s); expected: rows = 0
 
 PASS       XCQ_A2. Which geo:sfContains links are contradicted by the geometries (contained entity more than 1 m away)?
-           0 row(s) (13.19 s); expected: rows = 0
+           0 row(s) (13.09 s); expected: rows = 0
 
 PASS       XCQ_A3. How many entities are there on each floor of a given building (Lippmann)?
            5 row(s) (0.00 s); expected: rows >= 2
@@ -217,7 +217,7 @@ PASS       XCQ_A3. How many entities are there on each floor of a given building
               level=0 | entities=85
 
 INFORMATIVE XCQ_A4. Which buildings have no entrance on their outline (within 1 m)?
-           288 row(s) (3.37 s); expected: informative
+           288 row(s) (3.56 s); expected: informative
               building=env:579318d7 | name=Abri | nearestEntrance=10.376619054261045
               building=env:7b6984cb | name=Abri de jardin | nearestEntrance=5.102509878957521
               building=env:b4621f46 | name=Abri de jardin | nearestEntrance=18.043491543354232
@@ -229,10 +229,10 @@ PASS       XCQ_A5. Which areas share the same source (split multipolygons)?
               source=<https://www.openstreetmap.org/relation/7671399> | areas=26
 
 PASS       XCQ_A6. Does any entity IRI reveal its source?
-           ASK false (0.03 s); expected: ask = false
+           ASK false (0.02 s); expected: ask = false
 
 PASS       XCQ_B1. Which edges, vertical links aside, have a zero length?
-           0 row(s) (0.14 s); expected: rows = 0
+           0 row(s) (0.13 s); expected: rows = 0
 
 PASS       XCQ_B2. Is the geo:sfTouches relation between edges symmetric?
            0 row(s) (0.08 s); expected: rows = 0
@@ -244,14 +244,14 @@ INFORMATIVE XCQ_B3. Which edges have no neighbour?
               edge=env:1f9f7e00 | name=Couloir, niveau 2
 
 PASS       XCQ_B4. How many edges can be reached from a given edge?
-           1 row(s) (0.04 s); expected: ?reachable >= 7500
+           1 row(s) (0.03 s); expected: ?reachable >= 7500
               reachable=7890 | total=8096
 
 PASS       XCQ_B5. Which edges change floor without being stairs or an elevator?
-           0 row(s) (0.14 s); expected: rows = 0
+           0 row(s) (0.15 s); expected: rows = 0
 
 PASS       XCQ_B6. Which links are derived, of which kind, and derived from what?
-           11 row(s) (0.04 s); expected: rows >= 3; ?missingOrigins = 0
+           11 row(s) (0.02 s); expected: rows >= 3; ?missingOrigins = 0
               kind=pcv:Stairs | originClass=piirrite:AreaOfInterest | links=170 | missingOrigins=0
               kind=pcv:Elevator | originClass=piirrite:AreaOfInterest | links=72 | missingOrigins=0
               kind=pcv:IndoorArea | originClass=piirrite:AreaOfInterest | links=70 | missingOrigins=0
@@ -263,11 +263,11 @@ INFORMATIVE XCQ_B7. Which possible waypoints (toilets, vending machines, bins, b
               kind=pcv:VendingMachine | points=21 | notPassedBy=5
 
 INFORMATIVE XCQ_B8. Which toilet areas are neither crossed by an edge nor contain one?
-           1 row(s) (0.90 s); expected: informative
+           1 row(s) (0.66 s); expected: informative
               toiletAreas=218 | unreachable=190
 
 PASS       XCQ_B9. Which edges have a stored length that is zero, shorter than their line, or longer than their equivalent length?
-           0 row(s) (0.23 s); expected: rows = 0
+           0 row(s) (0.13 s); expected: rows = 0
 
 PASS       XCQ_C1. What is the distribution of Highway values over the edges?
            11 row(s) (0.04 s); expected: rows >= 5
@@ -276,25 +276,25 @@ PASS       XCQ_C1. What is the distribution of Highway values over the edges?
               value=service | edges=518
 
 PASS       XCQ_C2. Which values fall outside the enumeration of their property?
-           44 row(s) (0.16 s); expected: rows <= 44
+           44 row(s) (0.13 s); expected: rows <= 44
               property=pcv:Access | value=destination | values=2
               property=pcv:Access | value=emergency | values=2
               property=pcv:Amenity | value=dressing_room | values=7
 
 INFORMATIVE XCQ_C3. Which observed properties have no description sheet?
-           374 row(s) (0.01 s); expected: informative
+           374 row(s) (0.00 s); expected: informative
               property=pcv:Source | values=891
               property=pcv:LibraryBayModel | values=416
               property=pcv:SourceMaxspeed | values=300
 
 PASS       XCQ_C4. Which numeric values do not carry the unit of their property?
-           0 row(s) (0.23 s); expected: rows = 0
+           0 row(s) (0.14 s); expected: rows = 0
 
 PASS       XCQ_C5. Which vocabulary concepts lack a French and an English label?
            0 row(s) (0.00 s); expected: rows = 0
 
 PASS       XCQ_C6. Does any value refer to zero or two properties, or have two validity windows?
-           ASK false (0.36 s); expected: ask = false
+           ASK false (0.24 s); expected: ask = false
 
 PASS       XCQ_D1. Which values of an entity are valid at a given instant (values without a window included)?
            2 row(s) (0.00 s); expected: rows = 2
@@ -302,10 +302,10 @@ PASS       XCQ_D1. Which values of an entity are valid at a given instant (value
               property=pcv:PollenIntensity | value=0.42
 
 PASS       XCQ_D2. Do validity windows overlap for the same entity and property?
-           0 row(s) (1.73 s); expected: rows = 0
+           0 row(s) (1.54 s); expected: rows = 0
 
 PASS       XCQ_D3. Which values apply to a given edge at a given instant, its own and those of the context areas it crosses?
-           50 row(s) (0.29 s); expected: rows >= 9
+           48 row(s) (0.31 s); expected: rows >= 9
               holder=env:4a00c51e | property=pcv:BenchPresence | value=true
               holder=env:4a00c51e | property=pcv:Bin | value=yes
               holder=env:4a00c51e | property=pcv:Covered | value=yes
@@ -315,12 +315,12 @@ PASS       XCQ_D4. Which period does the weather series cover, and does it have 
               values=96 | first=2026-06-04T17:19:40+02:00 | last=2026-06-08T17:19:40+02:00 | gaps=0
 
 PASS       XCQ_D5. Which edges cross a pollen area with an intensity above 0.5 on 20 April 2026?
-           2 row(s) (0.01 s); expected: rows = 2
+           2 row(s) (0.00 s); expected: rows = 2
               zone=env:5f36fe2e | intensity=0.63 | edges=396
               zone=env:518b4e30 | intensity=0.55 | edges=558
 
 PASS       XCQ_D6. Are the context links of the graph exactly those defined by the published rule?
-           0 row(s) (3.22 s); expected: rows = 0
+           0 row(s) (3.34 s); expected: rows = 0
 
 PASS       XCQ_E1. Which atomic conditions, on which properties, make up the tree of a requirement?
            2 row(s) (0.00 s); expected: rows = 2
@@ -363,7 +363,7 @@ PASS       XCQ_F1. Which edges satisfy a given atomic condition?
               edges=103
 
 PASS       XCQ_F2. Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
-           1 row(s) (0.04 s); expected: ?satisfying = 7823
+           1 row(s) (0.03 s); expected: ?satisfying = 7823
               satisfying=7823
 
 PASS       XCQ_F3. For a profile, which edges break a mandatory requirement?
@@ -371,7 +371,7 @@ PASS       XCQ_F3. For a profile, which edges break a mandatory requirement?
               requirement=<http://example.org/piirrite-test/profile/a/requirement/1> | forbidden=273
 
 PASS       XCQ_F4. Does a condition on a context area apply to the edges crossing it?
-           2 row(s) (0.06 s); expected: rows = 2
+           2 row(s) (0.05 s); expected: rows = 2
               zone=env:5f36fe2e | observed=0.63 | edges=396
               zone=env:518b4e30 | observed=0.55 | edges=558
 
@@ -390,12 +390,12 @@ PASS       XCQ_G2. Which datasets are not fully described (French and English ti
 
 PASS       XCQ_G3. When was each dataset last modified, and generated?
            5 row(s) (0.00 s); expected: rows >= 4
-              dataset=<https://w3id.org/piirrite/data/dataset/context-links> | modified=— | generated=2026-12-14T13:51:25+01:00
+              dataset=<https://w3id.org/piirrite/data/dataset/context-links> | modified=— | generated=2026-12-14T14:12:40+01:00
               dataset=<https://w3id.org/piirrite/data/dataset/meteo> | modified=— | generated=2026-12-09T17:17:44+01:00
-              dataset=<https://w3id.org/piirrite/data/dataset/osm> | modified=2026-12-08T10:11:52Z | generated=2026-12-14T13:50:11+01:00
+              dataset=<https://w3id.org/piirrite/data/dataset/osm> | modified=2026-12-08T10:11:52Z | generated=2026-12-14T14:11:31+01:00
 
 PASS       XCQ_G4. Which entities have several sources?
-           0 row(s) (0.01 s); expected: rows = 0
+           0 row(s) (0.02 s); expected: rows = 0
 
   summary: {'pass': 40, 'informative': 5}
 
@@ -406,9 +406,9 @@ PASS       XCQ_G4. Which entities have several sources?
   Named entities                               0 name kept out of 1,216           1183 entities with a Name
   Labels: proper name, or FR and EN            0 rdfs:label                       8121/8121 entities
   Provenance                                   none                               8121/8121 entities
-  Property values                              20,635                             80008
+  Property values                              20,635                             63816
   Empty values                                 4,138                              0
-  Literals of the datatype of their record     792/20,635 typed                   73478/73507
+  Literals of the datatype of their record     792/20,635 typed                   57286/57315
   Allowed enumeration values                   0/20,635 linked to a concept       38254/38387 in the enumeration
   Levels                                       strings "0;1;2"                    9228 decimal Level values
   OSM multipolygons                            33 lost (44 relations)             0 MultiPolygon geometries
@@ -421,4 +421,4 @@ PASS       XCQ_G4. Which entities have several sources?
   shape test sets: passed
   ABox: conforms {'sh:Warning': 674}
   XCQ: {'pass': 40, 'informative': 5}
-  total duration: 240 s
+  total duration: 210 s

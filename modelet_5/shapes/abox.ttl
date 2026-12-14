@@ -91,13 +91,11 @@ sha:NavigationEdge a sh:NodeShape ;
     sh:targetClass piirrite:NavigablePath ;
     sh:property [ sh:path geo:sfTouches ; sh:class piirrite:NavigablePath ; sh:nodeKind sh:IRI ] ,
                 [ sh:path geo:sfIntersects ; sh:class piirrite:AreaOfInterest ] ;
-    # The router reads the length (weight) and the equivalent length (cost) of each edge
-    sh:property [ sh:path saref:hasPropertyValue ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
-                  sh:qualifiedValueShape [ sh:path saref:isValueOfProperty ; sh:hasValue pcv:Length ] ;
-                  sh:message "Une arête a exactement une longueur."@fr, "An edge has exactly one length."@en ] ,
-                [ sh:path saref:hasPropertyValue ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
-                  sh:qualifiedValueShape [ sh:path saref:isValueOfProperty ; sh:hasValue pcv:EquivalentLength ] ;
-                  sh:message "Une arête a exactement une longueur équivalente."@fr, "An edge has exactly one equivalent length."@en ] ;
+    # Optional in the ontology, required here: the router reads the equivalent length of each edge
+    sh:property [ sh:path piirrite:hasLength ; sh:minCount 1 ;
+                  sh:message "Une arête a une longueur."@fr, "An edge has a length."@en ] ,
+                [ sh:path piirrite:hasEquivalentLength ; sh:minCount 1 ;
+                  sh:message "Une arête a une longueur équivalente."@fr, "An edge has an equivalent length."@en ] ;
     sh:sparql [
         sh:message "geo:sfTouches n'est pas symétrique : l'arête {?value} ne touche pas en retour {$this}."@fr, "geo:sfTouches is not symmetric: the edge {?value} does not touch {$this} back."@en ;
         sh:prefixes sha: ;

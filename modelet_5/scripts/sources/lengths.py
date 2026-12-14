@@ -1,4 +1,5 @@
-"""Real and equivalent lengths of the edges of the navigation graph (`pcv:Length`, `pcv:EquivalentLength`), in metres.
+"""Real and equivalent lengths of the edges of the navigation graph (`piirrite:hasLength`,
+`piirrite:hasEquivalentLength`), in metres. The ontology leaves the computation to its user: this is the one of this KG.
 
 The real length is the distance covered. The equivalent length is the length of flat ground that takes as long to
 cover, after the "equivalent walking distance" of Olszewski and Wibowo (2005, Transportation Research Record 1927),

@@ -141,7 +141,7 @@ Which toilet areas are neither crossed by an edge nor contain one?
 Which edges have a stored length that is zero, shorter than their line, or longer than their equivalent length?
 *Quelles arêtes ont une longueur stockée nulle, plus courte que leur ligne, ou plus longue que leur longueur équivalente ?*
 
-*Checks:* The length (weight of the shortest path) and the equivalent length (to which the cost is proportional) are stored on each edge. The router relies on both orders: a path is never shorter than the straight line between its ends, and an obstacle never makes a path easier. Tolerance: 1 cm (rounding).
+*Checks:* The length and the equivalent length (weight of the shortest path, to which the cost is proportional) are stored on each edge. The router relies on both orders: a path is never shorter than the straight line between its ends, and an obstacle never makes a path easier. Tolerance: 1 cm (rounding).
 
 *Expected answer:* `rows = 0` — [`XCQ_B9.rq`](../modelet_5/queries/xcq/XCQ_B9.rq)
 

@@ -30,8 +30,8 @@
                                                 dcterms:description "PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements."@en ,
                                                                     "PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensemble de questions de compétence qui reflètent des exigences utilisateurs."@fr ;
                                                 dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
-                                                rdfs:comment "Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint classes and disjoint unions, distinct operators, and axioms that tie the form of a condition to its operator (one operand for NOT, two for AND and OR; a single value for EQUALS, LESS_THAN and GREATER_THAN, a numeric one for the last two) and the form of a distance factor to its distance type. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion. Values: a value is reified (value wrapper) only when it carries something besides itself. A required value is, as it carries its unit; the importance and the flexibility of a requirement are dimensionless and are plain literals, typed by the named datatypes piirrite:ImportanceLevel and piirrite:FlexibilityLevel."@en ,
-                                                             "Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des classes disjointes et des unions disjointes, des opérateurs distincts, et des axiomes qui lient la forme d'une condition à son opérateur (un opérande pour NOT, deux pour AND et OR ; une seule valeur pour EQUALS, LESS_THAN et GREATER_THAN, numérique pour les deux derniers) et la forme d'un facteur de distance à son type de distance. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion. Valeurs : une valeur n'est réifiée (enveloppe de valeur) que si elle porte autre chose qu'elle-même. C'est le cas d'une valeur exigée, qui porte son unité ; l'importance et la flexibilité d'une exigence, sans dimension, sont de simples littéraux, typés par les types de données nommés piirrite:ImportanceLevel et piirrite:FlexibilityLevel."@fr ;
+                                                rdfs:comment "Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint classes and disjoint unions, distinct operators, and axioms that tie the form of a condition to its operator (one operand for NOT, two for AND and OR; a single value for EQUALS, LESS_THAN and GREATER_THAN, a numeric one for the last two) and the form of a distance factor to its distance type. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion. Values: a value is reified (value wrapper) only when it carries something besides itself. A required value is, as it carries its unit; the importance and the flexibility of a requirement are dimensionless and are plain literals, typed by the named datatypes piirrite:ImportanceLevel and piirrite:FlexibilityLevel. So are the length and the equivalent length of a navigable path, whose unit is fixed by their datatype, piirrite:LengthInMetres."@en ,
+                                                             "Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des classes disjointes et des unions disjointes, des opérateurs distincts, et des axiomes qui lient la forme d'une condition à son opérateur (un opérande pour NOT, deux pour AND et OR ; une seule valeur pour EQUALS, LESS_THAN et GREATER_THAN, numérique pour les deux derniers) et la forme d'un facteur de distance à son type de distance. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion. Valeurs : une valeur n'est réifiée (enveloppe de valeur) que si elle porte autre chose qu'elle-même. C'est le cas d'une valeur exigée, qui porte son unité ; l'importance et la flexibilité d'une exigence, sans dimension, sont de simples littéraux, typés par les types de données nommés piirrite:ImportanceLevel et piirrite:FlexibilityLevel. Il en va de même de la longueur et de la longueur équivalente d'un chemin navigable, dont l'unité est fixée par leur type de données, piirrite:LengthInMetres."@fr ;
                                                 dcterms:title "Ontologie PIIRRITE Core"@fr ,
                                                               "PIIRRITE Core Ontology"@en ;
                                                 vann:preferredNamespacePrefix "piirrite" ;
@@ -215,6 +215,18 @@ geo:sfIntersects rdf:type owl:ObjectProperty .
 #    Data properties
 #################################################################
 
+###  https://w3id.org/piirrite/core#hasEquivalentLength
+piirrite:hasEquivalentLength rdf:type owl:DatatypeProperty ,
+                                      owl:FunctionalProperty ;
+                             rdfs:domain piirrite:NavigablePath ;
+                             rdfs:range piirrite:LengthInMetres ;
+                             rdfs:comment "Lie un chemin navigable à sa longueur équivalente : la longueur, en mètres, du chemin plat et dégagé qui serait aussi long à parcourir. Elle permet de comparer des chemins de natures différentes (trottoir, escalier, ascenseur…) lors de la génération d'itinéraires. La façon de la calculer est laissée à l'exploitant de l'ontologie."@fr ,
+                                          "Links a navigable path to its equivalent length: the length, in metres, of the flat and clear path that would take as long to travel. It makes paths of different kinds (sidewalk, staircase, elevator…) comparable when generating itineraries. How it is computed is left to the user of the ontology."@en ;
+                             rdfs:label "a pour longueur équivalente"@fr ,
+                                        "has equivalent length"@en ;
+                             rdfs:seeAlso piirrite:hasLength .
+
+
 ###  https://w3id.org/piirrite/core#hasFlexibility
 piirrite:hasFlexibility rdf:type owl:DatatypeProperty ,
                                  owl:FunctionalProperty ;
@@ -235,6 +247,17 @@ piirrite:hasImportance rdf:type owl:DatatypeProperty ,
                                     "Links a requirement to its importance: a real number between 0 and 1, or INF if the requirement must be met when generating itineraries. A plain literal, without a wrapper: an importance carries nothing besides its value."@en ;
                        rdfs:label "a pour importance"@fr ,
                                   "has importance"@en .
+
+
+###  https://w3id.org/piirrite/core#hasLength
+piirrite:hasLength rdf:type owl:DatatypeProperty ,
+                            owl:FunctionalProperty ;
+                   rdfs:domain piirrite:NavigablePath ;
+                   rdfs:range piirrite:LengthInMetres ;
+                   rdfs:comment "Lie un chemin navigable à sa longueur réelle, en mètres : la distance parcourue en le suivant. Elle peut différer de la longueur de sa géométrie, par exemple pour un ascenseur, réduit à un point en plan."@fr ,
+                                "Links a navigable path to its actual length, in metres: the distance covered by following it. It may differ from the length of its geometry, e.g. for an elevator, which is reduced to a point in plan."@en ;
+                   rdfs:label "a pour longueur"@fr ,
+                              "has length"@en .
 
 
 ###  https://w3id.org/piirrite/core#hasValue
@@ -743,6 +766,20 @@ piirrite:ImportanceLevel rdf:type rdfs:Datatype ;
                                       "L'importance d'une exigence : un réel entre 0 et 1, ou INF si l'exigence est obligatoire (elle doit être respectée lors de la génération d'itinéraires)."@fr ;
                          rdfs:label "Importance level"@en ,
                                     "Niveau d'importance"@fr .
+
+
+###  https://w3id.org/piirrite/core#LengthInMetres
+piirrite:LengthInMetres rdf:type rdfs:Datatype ;
+                        owl:equivalentClass [ rdf:type rdfs:Datatype ;
+                                              owl:onDatatype xsd:decimal ;
+                                              owl:withRestrictions ( [ xsd:minInclusive "0.0"^^xsd:decimal
+                                                                     ]
+                                                                   )
+                                            ] ;
+                        rdfs:comment "A length in metres: a decimal number, zero or more."@en ,
+                                     "Une longueur en mètres : un nombre décimal, positif ou nul."@fr ;
+                        rdfs:label "Length in metres"@en ,
+                                   "Longueur en mètres"@fr .
 
 
 ###  https://w3id.org/piirrite/core#ScalarValue

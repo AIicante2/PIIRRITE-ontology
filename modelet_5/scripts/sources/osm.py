@@ -50,9 +50,8 @@ from shapely.strtree import STRtree
 from utilities.utilities import display_progress_bar
 
 from .base import ODBL, BuildContext, FileSource, entity_iri, geo, init_graph, osm, piirrite, sf
-from .context import Field, fields
 from .navigation import Edge, Network, build_network, declared_levels, is_indoor, levels_or_ground, projection
-from .osm_tags import UNKNOWN, TagTranslator, Translated, Value
+from .osm_tags import UNKNOWN, TagTranslator, Translated
 
 #: (non-standard) namespace of the topological relations computed by osm2rdf
 OSM2RDF_SF = Namespace('http://www.opengis.net/rdf#')
@@ -409,29 +408,28 @@ def write_provenance(g: Graph, iri: URIRef, element: URIRef, osm_graph: Graph) -
 # Navigation graph: writing and context
 ###########################
 
-def with_lengths(translated: Translated, ed: Edge, spec: dict[str, Field]) -> Translated:
-    """The values of an edge, completed with its length and its equivalent length (`spec`: their records)."""
-    pair = zip((spec['length'], spec['equivalent_length']), ed.lengths.rounded())
-    return Translated(translated.kinds, translated.values + [(f.prop, Value(Literal(x), f.unit)) for f, x in pair])
+def write_lengths(g: Graph, ed: Edge) -> None:
+    for prop, metres in zip((piirrite.hasLength, piirrite.hasEquivalentLength), ed.lengths.rounded()):
+        g.add((ed.iri, prop, Literal(metres)))
 
 
 def write_network(network: Network, osm_graph: Graph, translator: TagTranslator, vocabulary: Graph,
                   label_of: dict[URIRef, list[Literal]], g: Graph) -> None:
     translated: dict[URIRef, Translated] = {}
-    spec = fields('navigation')
     n = len(network.edges)
     for count, ed in enumerate(network.edges):
         if ed.kind == 'segment':
             # a single translation (counted in the report) per OSM way, copied onto each of its segments
             if ed.source.iri not in translated:
                 translated[ed.source.iri] = translator.translate(ed.tags)
-            write_entity(g, ed.iri, piirrite.NavigablePath, ed.wkt, with_lengths(translated[ed.source.iri], ed, spec),
-                         translator, label_of[ed.source.iri])
+            write_entity(g, ed.iri, piirrite.NavigablePath, ed.wkt, translated[ed.source.iri], translator,
+                         label_of[ed.source.iri])
             write_provenance(g, ed.iri, ed.source.element, osm_graph)
         else:
-            write_entity(g, ed.iri, piirrite.NavigablePath, ed.wkt,
-                         with_lengths(translator.translate(ed.tags, count=False), ed, spec), translator, link_labels(ed, label_of[ed.source.iri]))
+            write_entity(g, ed.iri, piirrite.NavigablePath, ed.wkt, translator.translate(ed.tags, count=False),
+                         translator, link_labels(ed, label_of[ed.source.iri]))
             g.add((ed.iri, PROV.wasDerivedFrom, ed.source.iri))
+        write_lengths(g, ed)
         for other in ed.touches:
             g.add((ed.iri, geo.sfTouches, other))
         display_progress_bar(count, n, message=f'of the {n} edges written…')

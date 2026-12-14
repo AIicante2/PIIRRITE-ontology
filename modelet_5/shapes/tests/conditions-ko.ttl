@@ -1,3 +1,5 @@
+@prefix geo:      <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:       <http://www.opengis.net/ont/sf#> .
 @prefix time:     <http://www.w3.org/2006/time#> .
 @prefix saref:    <https://saref.etsi.org/core/> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
@@ -240,7 +242,32 @@ t:ko-context-not-an-area a saref:FeatureOfInterest ; test:expected true ;
     rdfs:comment "contextualised by something other than an area of interest" ;
     piirrite:isContextualisedBy t:ok-atom-1 .
 
+# Lengths of a navigable path (piirrite:LengthInMetres: a decimal, zero or more)
+t:ko-length-twice a piirrite:NavigablePath ; test:expected true ;
+    rdfs:comment "two lengths" ;
+    geo:hasGeometry t:line ; saref:hasPropertyValue t:surface ;
+    piirrite:hasLength 3.2, 3.3 .
+
+t:ko-length-negative a piirrite:NavigablePath ; test:expected true ;
+    rdfs:comment "negative equivalent length" ;
+    geo:hasGeometry t:line ; saref:hasPropertyValue t:surface ;
+    piirrite:hasEquivalentLength -1.0 .
+
+t:ko-length-double a piirrite:NavigablePath ; test:expected true ;
+    rdfs:comment "length as xsd:double (outside piirrite:LengthInMetres)" ;
+    geo:hasGeometry t:line ; saref:hasPropertyValue t:surface ;
+    piirrite:hasLength "3.2"^^xsd:double .
+
+t:ko-length-elsewhere a piirrite:Requirement ; test:expected true ;
+    rdfs:comment "length of something other than a navigable path" ;
+    piirrite:hasCondition t:ok-atom-1 ;
+    piirrite:hasImportance "0.5"^^xsd:double ;
+    piirrite:hasFlexibility "0.0"^^xsd:double ;
+    piirrite:hasLength 3.2 .
+
 # Conforming nodes used by the cases above
+t:line a sf:LineString ; geo:asWKT "LINESTRING(4.87 45.78, 4.88 45.78)"^^geo:wktLiteral .
+t:surface a saref:PropertyValue ; saref:isValueOfProperty pcv:Surface ; saref:hasValue "asphalt" .
 t:interval-1 a time:Interval .
 t:interval-2 a time:Interval .
 t:value-steps a piirrite:RequiredValue ; piirrite:hasValue "steps" .

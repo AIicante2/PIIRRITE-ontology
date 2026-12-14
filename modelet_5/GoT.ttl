@@ -2128,17 +2128,6 @@ pcv:EntranceType a skos:Concept,
         pcv:ServiceEntrance,
         pcv:StaircaseEntrance .
 
-pcv:EquivalentLength a skos:Concept,
-        saref:Property ;
-    dcterms:source <https://w3id.org/piirrite/data/dataset/osm> ;
-    qudt:applicableUnit unit:M ;
-    skos:definition "Length of flat ground that takes as long to cover as the path: equal to the length, except for a staircase or an elevator."@en,
-        "Longueur de sol plat qui prend autant de temps à parcourir que le chemin : égale à la longueur, sauf pour un escalier ou un ascenseur."@fr ;
-    skos:inScheme pcv:Properties ;
-    skos:notation "equivalent_length" ;
-    skos:prefLabel "equivalent length"@en,
-        "longueur équivalente"@fr .
-
 pcv:ExitType a skos:Concept,
         saref:Property ;
     dcterms:source <https://wiki.openstreetmap.org/wiki/Key:exit> ;
@@ -3222,17 +3211,6 @@ pcv:Leisure a skos:Concept,
         pcv:RunningTrack,
         pcv:SportsCentre,
         pcv:SwimmingPool .
-
-pcv:Length a skos:Concept,
-        saref:Property ;
-    dcterms:source <https://w3id.org/piirrite/data/dataset/osm> ;
-    qudt:applicableUnit unit:M ;
-    skos:definition "Distance covered on a path. A connection between levels is not drawn in plan: its length is that of its steps, or the height climbed by the elevator."@en,
-        "Distance parcourue sur un chemin. Une liaison entre niveaux n'est pas dessinée en plan : sa longueur est celle de ses marches, ou la hauteur franchie par l'ascenseur."@fr ;
-    skos:inScheme pcv:Properties ;
-    skos:notation "length" ;
-    skos:prefLabel "length"@en,
-        "longueur"@fr .
 
 pcv:Level a skos:Concept,
         saref:Property ;

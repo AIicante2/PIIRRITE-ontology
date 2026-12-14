@@ -1,6 +1,6 @@
 # XCQ_B9. Which edges have a stored length that is zero, shorter than their line, or longer than their equivalent length?
 # Quelles arêtes ont une longueur stockée nulle, plus courte que leur ligne, ou plus longue que leur longueur équivalente ?
-# Checks: The length (weight of the shortest path) and the equivalent length (to which the cost is proportional) are stored on each edge. The router relies on both orders: a path is never shorter than the straight line between its ends, and an obstacle never makes a path easier. Tolerance: 1 cm (rounding).
+# Checks: The length and the equivalent length (weight of the shortest path, to which the cost is proportional) are stored on each edge. The router relies on both orders: a path is never shorter than the straight line between its ends, and an obstacle never makes a path easier. Tolerance: 1 cm (rounding).
 # expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
@@ -24,11 +24,9 @@ PREFIX profile:  <http://example.org/piirrite-test/profile/>
 SELECT ?edge ?length ?equivalent ?planar
 FROM <https://w3id.org/piirrite/graph/environment>
 WHERE {
-    ?l saref:isValueOfProperty pcv:Length ; saref:hasValue ?length .
-    ?edge saref:hasPropertyValue ?l ;
-          saref:hasPropertyValue ?e ;
+    ?edge piirrite:hasLength ?length ;
+          piirrite:hasEquivalentLength ?equivalent ;
           geo:hasGeometry/geo:asWKT ?wkt .
-    ?e saref:isValueOfProperty pcv:EquivalentLength ; saref:hasValue ?equivalent .
     BIND (geof:length(?wkt, uom:metre) AS ?planar)
     FILTER (?length <= 0 || ?equivalent < ?length || ?length < ?planar - 0.01)
 }

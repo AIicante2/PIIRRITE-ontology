@@ -7,270 +7,34 @@
    xmlns:vann="http://purl.org/vocab/vann/"
    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
 >
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b73">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#RequiredValue"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b156">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#LESS_THAN"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b157"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasTemporalValidity">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://saref.etsi.org/core/PropertyValue"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2006/time#Interval"/>
-    <rdfs:comment xml:lang="fr">Lie une valeur de propriété saref à sa fenêtre de validité temporelle, i.e. l'interval temporel pendant lequel la valeur est considérée valide. En l'absence de fenêtre de validité temporelle, celle-ci est considérée éternelle.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a saref property value to its temporal validity window, i.e. the temporal interval during which the value is considered valid. If the temporal validity window isn't specified, it is considered eternal.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour fenêtre de validité temporelle</rdfs:label>
-    <rdfs:label xml:lang="en">has temporal validity window</rdfs:label>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b65">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b63"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b66"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b51">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperand"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#AtomicCondition">
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#DistanceType">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b12"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b13"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b14"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b15"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b16"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b22"/>
-    <rdfs:comment xml:lang="en">A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint. Except with IN, the required value is a single value; with LESS_THAN and GREATER_THAN it is a number.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une condition qu'un élément spatial doit respecter pour être considéré valide du point de vue de la propriété correspondante. Sauf avec IN, la valeur exigée est une seule valeur ; avec LESS_THAN et GREATER_THAN, c'est un nombre.</rdfs:comment>
-    <rdfs:label xml:lang="en">Atomic condition</rdfs:label>
-    <rdfs:label xml:lang="fr">Condition atomique</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n70d495610d5b4cc59164d540991d0475b92"/>
+    <rdfs:comment xml:lang="en">The way the distance of a distance factor is computed. Like the operators, the distance types are fixed by the ontology: they define how a condition is matched.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">La façon dont est calculée la distance d'un facteur de distance. Comme les opérateurs, les types de distance sont fixés par l'ontologie : ils définissent la façon d'évaluer une condition.</rdfs:comment>
+    <rdfs:label xml:lang="en">Distance type</rdfs:label>
+    <rdfs:label xml:lang="fr">Type de distance</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b45">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b43"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasDistanceFactor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
-    <rdfs:comment xml:lang="fr">Lie une condition atomique à un facteur de distance.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links an atomic conditon to a distance factor.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour facteur de distance</rdfs:label>
-    <rdfs:label xml:lang="en">has distance factor</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b48">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b61">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b49"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b77"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b105">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b97">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AND"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b98"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b17">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:hasValue rdf:resource="https://w3id.org/piirrite/core#IN"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b110">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasImportance"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onDataRange rdf:resource="https://w3id.org/piirrite/core#ImportanceLevel"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#IN">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
-    <rdfs:comment xml:lang="en">The actual value belongs to the set of required values.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">La valeur observée appartient à l'ensemble des valeurs exigées.</rdfs:comment>
-    <rdfs:label xml:lang="en">in</rdfs:label>
-    <rdfs:label xml:lang="fr">appartient à</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b53">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b51"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b46">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b52"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#RequiredValue">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b106"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b107"/>
-    <rdfs:comment xml:lang="en">A value wrapper specifying the value a contextual property must take for a condition to be satisfied (e.g. 0.6), or the set of admissible values when the operator is IN (e.g. "low", "none"). A quantitative required value is expressed in the canonical unit of the target property (qudt:applicableUnit in the vocabulary), stated by saref:isMeasuredIn. Observed values are converted into that same unit when the knowledge graph is built: required 60 cm is written 0.6 with unit:M, and is compared directly with an observed 0.6 m. The required value of a distance factor is in metres.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une enveloppe de valeur précisant la valeur que doit prendre une propriété contextuelle pour qu'une condition soit satisfaite (ex. 0,6), ou l'ensemble des valeurs admises quand l'opérateur est IN (ex. "low", "none"). Une valeur exigée quantitative est exprimée dans l'unité canonique de la propriété cible (qudt:applicableUnit dans le vocabulaire), indiquée par saref:isMeasuredIn. Les valeurs observées sont converties dans cette même unité à la construction du graphe de connaissances : 60 cm exigés s'écrivent 0.6 avec unit:M, et se comparent directement à 0,6 m observés. La valeur exigée d'un facteur de distance est en mètres.</rdfs:comment>
-    <rdfs:label xml:lang="en">Required value</rdfs:label>
-    <rdfs:label xml:lang="fr">Valeur exigée</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasCondition">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-    <rdfs:comment xml:lang="fr">Lie une exigence à une condition. Une exigence qui a plusieurs conditions est satisfaite si toutes le sont (conjonction implicite, comme une condition composée AND de ces conditions).</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a requirement to a condition. A requirement with several conditions is met if all of them are (implicit conjunction, like an AND composed condition of these conditions).</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour condition de validité</rdfs:label>
-    <rdfs:label xml:lang="en">has condition</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b68">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceType"/>
-    <owl:someValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b69"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b62">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b65"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ComparisonOperator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b34"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Operator"/>
-    <rdfs:comment xml:lang="en">An operator usable for the matching between a validity condition and the value of a contextual property. e.g. equality, membership, difference, superiority, etc.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Un opérateur utilisable lors du matching entre une condition de validité et une valeur de propriété contextuelle. e.g. égalité, appartenance, différence, supériorité, etc.</rdfs:comment>
-    <rdfs:label xml:lang="en">Comparison operator</rdfs:label>
-    <rdfs:label xml:lang="fr">Opérateur de comparaison</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b98">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#NOT"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b99"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ComposedCondition">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b39"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b40"/>
-    <rdfs:comment xml:lang="en">A condition composed of a logical operator and operands that are themselves conditions: one operand for NOT, two for AND and OR.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une condition composée d'un opérateur logique et d'opérandes qui sont eux-mêmes des conditions : un opérande pour NOT, deux pour AND et OR.</rdfs:comment>
-    <rdfs:label xml:lang="en">Composed condition</rdfs:label>
-    <rdfs:label xml:lang="fr">Condition composée</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasFlexibility">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#FlexibilityLevel"/>
-    <rdfs:comment xml:lang="fr">Lie une exigence à sa flexibilité : un réel entre 0 et 1 représentant la tolérance admise lors du matching avec les propriétés contextuelles de l'environnement. Littéral sans enveloppe : une flexibilité ne porte rien d'autre que sa valeur.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a requirement to its flexibility: a real number between 0 and 1 representing the tolerance allowed when matching contextual environmental properties. A plain literal, without a wrapper: a flexibility carries nothing besides its value.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour flexibilité</rdfs:label>
-    <rdfs:label xml:lang="en">has flexibility</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b55">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b46"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#Requirement">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b108"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b109"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b110"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b111"/>
-    <rdfs:comment xml:lang="en">A user requirement, represented by its importance, its flexibility and one or many validity conditions, all of which must be met (see piirrite:hasCondition).</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une exigence d'un utilisateur, représentée par son importance, sa flexibilité et une ou plusieurs conditions de validité, qui doivent toutes être satisfaites (voir piirrite:hasCondition).</rdfs:comment>
-    <rdfs:label xml:lang="fr">Exigence</rdfs:label>
-    <rdfs:label xml:lang="en">Requirement</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b112">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequirement"/>
-    <owl:allValuesFrom rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b7">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b8"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b37">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#IN"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b38"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#isContextualisedBy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#sfIntersects"/>
-    <owl:inverseOf rdf:resource="https://w3id.org/piirrite/core#contextualises"/>
-    <rdfs:domain rdf:resource="https://saref.etsi.org/core/FeatureOfInterest"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#AreaOfInterest"/>
-    <rdfs:comment xml:lang="fr">Lie une entité à une région d'intérêt dont elle hérite le contexte : sa géométrie est contenue dans celle de la région ou en traverse l'intérieur (matrice DE-9IM T********). Le lien est un cas particulier de geo:sfIntersects. Il est matérialisé dans le graphe de connaissances ; la règle de dérivation (SPARQL CONSTRUCT, GeoSPARQL geof:relate) est publiée avec l'ontologie et précise quelles régions portent un contexte. Interprétation : toute entité contextualisée par une région hérite des valeurs de propriété de cette région (saref:hasPropertyValue de la région), si bien qu'une condition s'évalue sur les valeurs propres de l'entité et sur ses valeurs héritées (en SPARQL, le chemin piirrite:isContextualisedBy/saref:hasPropertyValue). Les valeurs héritées ne sont pas matérialisées. Le choix de la valeur retenue, quand plusieurs s'appliquent (valeur propre ou héritée, plusieurs régions, fenêtres de validité), relève de la couche applicative : c'est une règle non monotone, que OWL ne peut pas exprimer.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links an entity to an area of interest whose context it inherits: its geometry lies within the area or crosses its interior (DE-9IM matrix T********). The link is a particular case of geo:sfIntersects. It is materialised in the knowledge graph; the derivation rule (SPARQL CONSTRUCT, GeoSPARQL geof:relate) is published with the ontology and states which areas carry a context. Interpretation: any entity contextualised by an area inherits the property values of that area (the area's saref:hasPropertyValue), so that a condition is evaluated on the entity's own values and on its inherited values (in SPARQL, the path piirrite:isContextualisedBy/saref:hasPropertyValue). Inherited values are not materialised. Choosing the value that applies when several do (own or inherited value, several areas, validity windows) belongs to the application layer: it is a non-monotonic rule, which OWL cannot express.</rdfs:comment>
-    <rdfs:label xml:lang="fr">est contextualisée par</rdfs:label>
-    <rdfs:label xml:lang="en">is contextualised by</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b155">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PASSES_BY"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b156"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b141">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Operator"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b142"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b90">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b91"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#contextualises">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:comment xml:lang="fr">Lie une région d'intérêt à une entité à laquelle elle transmet son contexte (inverse de « est contextualisée par »).</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links an area of interest to an entity it passes its context on to (inverse of 'is contextualised by').</rdfs:comment>
-    <rdfs:label xml:lang="fr">contextualise</rdfs:label>
-    <rdfs:label xml:lang="en">contextualises</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b130">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b121">
     <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b131"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b28">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
-    <owl:allValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b29"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#GREATER_THAN">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
-    <rdfs:label xml:lang="en">greater than</rdfs:label>
-    <rdfs:label xml:lang="fr">supérieur à</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasOperand">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#ComposedCondition"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-    <rdfs:comment xml:lang="fr">Lie une condition composée à l'un de ses opérandes.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a composed condition to one of its operands.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour opérande</rdfs:label>
-    <rdfs:label xml:lang="en">has operand</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#STRAIGHT_LINE">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
-    <rdfs:comment xml:lang="en">Straight-line (as the crow flies) distance between geometries (geof:distance, in metres).</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Distance à vol d'oiseau entre les géométries (geof:distance, en mètres).</rdfs:comment>
-    <rdfs:label xml:lang="en">as the crow flies</rdfs:label>
-    <rdfs:label xml:lang="fr">à vol d'oiseau</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b154">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ALONG_PATHS"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b155"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b14">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceFactor"/>
-    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b64">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
-    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxCardinality>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#NavigablePath">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#PolylineOfInterest"/>
-    <rdfs:comment xml:lang="en">A polyline of interest that can be traveled through</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une polyligne d'intérêt dont le parcours est possible</rdfs:comment>
-    <rdfs:label xml:lang="fr">Chemin navigable</rdfs:label>
-    <rdfs:label xml:lang="en">Navigable path</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b135">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-    <owl:members rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b136"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <owl:withRestrictions rdf:nodeID="n70d495610d5b4cc59164d540991d0475b124"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/piirrite/core#">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
@@ -287,13 +51,48 @@
     <dcterms:description xml:lang="en">PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) is an ontology for inclusive pedestrian navigation. It relies on GeoSPARQL, SAREF, OWL-Time, SKOS, etc. It is developed using the SAMOD methodology through successive modelets driven by a set of competency questions reflecting user requirements.</dcterms:description>
     <dcterms:description xml:lang="fr">PIIRRITE (Pedestrian InclusIve indooR-outdooR ITinerariEs) est une ontologie pour la navigation piétonne inclusive. Elle repose sur GeoSPARQL, SAREF, OWL-TIME, SKOS, etc. Elle est développée en utilisant la méthodologie SAMOD à travers des modelets successifs dirigés par un ensemble de questions de compétence qui reflètent des exigences utilisateurs.</dcterms:description>
     <dcterms:license rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/"/>
-    <rdfs:comment xml:lang="en">Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint classes and disjoint unions, distinct operators, and axioms that tie the form of a condition to its operator (one operand for NOT, two for AND and OR; a single value for EQUALS, LESS_THAN and GREATER_THAN, a numeric one for the last two) and the form of a distance factor to its distance type. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion. Values: a value is reified (value wrapper) only when it carries something besides itself. A required value is, as it carries its unit; the importance and the flexibility of a requirement are dimensionless and are plain literals, typed by the named datatypes piirrite:ImportanceLevel and piirrite:FlexibilityLevel.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des classes disjointes et des unions disjointes, des opérateurs distincts, et des axiomes qui lient la forme d'une condition à son opérateur (un opérande pour NOT, deux pour AND et OR ; une seule valeur pour EQUALS, LESS_THAN et GREATER_THAN, numérique pour les deux derniers) et la forme d'un facteur de distance à son type de distance. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion. Valeurs : une valeur n'est réifiée (enveloppe de valeur) que si elle porte autre chose qu'elle-même. C'est le cas d'une valeur exigée, qui porte son unité ; l'importance et la flexibilité d'une exigence, sans dimension, sont de simples littéraux, typés par les types de données nommés piirrite:ImportanceLevel et piirrite:FlexibilityLevel.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Usage of the axioms. PIIRRITE is used as a schema validated under the closed-world assumption by SHACL shapes, published with the ontology: they check what an application needs to be present (one geometry per entity, one property per value, a complete condition tree…). The OWL axioms state the intended semantics and support a few inferences: a sub-property (a context link is an intersection), an inverse, functional and asymmetric properties, disjoint classes and disjoint unions, distinct operators, and axioms that tie the form of a condition to its operator (one operand for NOT, two for AND and OR; a single value for EQUALS, LESS_THAN and GREATER_THAN, a numeric one for the last two) and the form of a distance factor to its distance type. Queries run on a materialised knowledge graph, without a reasoner on the critical path. The ontology is in OWL 2 DL and outside the EL, QL and RL profiles (qualified cardinalities, union domains, enumerations, datatype restrictions): this expressivity is kept because it describes the intended constraints exactly, while their closed-world checking is SHACL's job. Units: a quantitative property has a single canonical unit (qudt:applicableUnit in the vocabulary); observed and required values are both expressed in it (saref:isMeasuredIn), so comparing them never needs a conversion. Values: a value is reified (value wrapper) only when it carries something besides itself. A required value is, as it carries its unit; the importance and the flexibility of a requirement are dimensionless and are plain literals, typed by the named datatypes piirrite:ImportanceLevel and piirrite:FlexibilityLevel. So are the length and the equivalent length of a navigable path, whose unit is fixed by their datatype, piirrite:LengthInMetres.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Usage des axiomes. PIIRRITE est exploitée comme un schéma validé en monde clos par des formes SHACL, publiées avec l'ontologie : elles vérifient ce qu'une application a besoin de trouver (une géométrie par entité, une propriété par valeur, un arbre de conditions complet…). Les axiomes OWL fixent la sémantique voulue et permettent quelques inférences : une sous-propriété (un lien de contexte est une intersection), un inverse, des propriétés fonctionnelles et asymétriques, des classes disjointes et des unions disjointes, des opérateurs distincts, et des axiomes qui lient la forme d'une condition à son opérateur (un opérande pour NOT, deux pour AND et OR ; une seule valeur pour EQUALS, LESS_THAN et GREATER_THAN, numérique pour les deux derniers) et la forme d'un facteur de distance à son type de distance. Les requêtes portent sur un graphe de connaissances matérialisé, sans raisonneur sur le chemin critique. L'ontologie est en OWL 2 DL, hors des profils EL, QL et RL (cardinalités qualifiées, domaines en union, énumérations, restrictions de types de données) : cette expressivité est gardée parce qu'elle décrit exactement les contraintes voulues, leur vérification en monde clos revenant à SHACL. Unités : une propriété quantitative a une unité canonique unique (qudt:applicableUnit dans le vocabulaire) ; valeurs observées et valeurs exigées y sont toutes deux exprimées (saref:isMeasuredIn), si bien que leur comparaison ne demande jamais de conversion. Valeurs : une valeur n'est réifiée (enveloppe de valeur) que si elle porte autre chose qu'elle-même. C'est le cas d'une valeur exigée, qui porte son unité ; l'importance et la flexibilité d'une exigence, sans dimension, sont de simples littéraux, typés par les types de données nommés piirrite:ImportanceLevel et piirrite:FlexibilityLevel. Il en va de même de la longueur et de la longueur équivalente d'un chemin navigable, dont l'unité est fixée par leur type de données, piirrite:LengthInMetres.</rdfs:comment>
     <dcterms:title xml:lang="fr">Ontologie PIIRRITE Core</dcterms:title>
     <dcterms:title xml:lang="en">PIIRRITE Core Ontology</dcterms:title>
     <vann:preferredNamespacePrefix>piirrite</vann:preferredNamespacePrefix>
     <vann:preferredNamespaceUri>https://w3id.org/piirrite/core#</vann:preferredNamespaceUri>
     <owl:versionInfo>1.1.0</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ALONG_PATHS">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
+    <rdfs:comment xml:lang="en">Distance along the navigation graph (shortest path over the navigable paths).</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Distance le long du graphe de navigation (plus court chemin sur les chemins navigables).</rdfs:comment>
+    <rdfs:label xml:lang="en">along paths</rdfs:label>
+    <rdfs:label xml:lang="fr">en suivant les chemins</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b44">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b42"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b45"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b28">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
+    <owl:allValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b29"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b159">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#STRAIGHT_LINE"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasDistanceFactor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
+    <rdfs:comment xml:lang="fr">Lie une condition atomique à un facteur de distance.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links an atomic conditon to a distance factor.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour facteur de distance</rdfs:label>
+    <rdfs:label xml:lang="en">has distance factor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b2"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasValue">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
@@ -304,565 +103,108 @@
     <rdfs:label xml:lang="fr">a pour valeur</rdfs:label>
     <rdfs:label xml:lang="en">has value</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b69">
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#AtomicCondition">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b70"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b12"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b13"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b14"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b15"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b16"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b22"/>
+    <rdfs:comment xml:lang="en">A condition that a spatial element should meet in order to be considered valid from the corresponding property standpoint. Except with IN, the required value is a single value; with LESS_THAN and GREATER_THAN it is a number.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une condition qu'un élément spatial doit respecter pour être considéré valide du point de vue de la propriété correspondante. Sauf avec IN, la valeur exigée est une seule valeur ; avec LESS_THAN et GREATER_THAN, c'est un nombre.</rdfs:comment>
+    <rdfs:label xml:lang="en">Atomic condition</rdfs:label>
+    <rdfs:label xml:lang="fr">Condition atomique</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b24">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b25"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasRequiredValue">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b4"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#RequiredValue"/>
-    <rdfs:comment xml:lang="fr">Lie une condition ou un facteur de distance à la valeur exigée, comparée à la valeur observée grâce à l'opérateur.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a condition or a distance factor to the required value, compared to the actual value using the operator.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour valeur exigée</rdfs:label>
-    <rdfs:label xml:lang="en">has required value</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b75">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b72"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b76"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b109">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasCondition"/>
-    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ImportanceLevel">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:equivalentClass rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b120"/>
-    <rdfs:comment xml:lang="en">The importance of a requirement: a real number between 0 and 1, or INF if the requirement is mandatory (it must be met when generating itineraries).</rdfs:comment>
-    <rdfs:comment xml:lang="fr">L'importance d'une exigence : un réel entre 0 et 1, ou INF si l'exigence est obligatoire (elle doit être respectée lors de la génération d'itinéraires).</rdfs:comment>
-    <rdfs:label xml:lang="en">Importance level</rdfs:label>
-    <rdfs:label xml:lang="fr">Niveau d'importance</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b29">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b30"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b113">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://saref.etsi.org/core/isValueOfProperty"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://saref.etsi.org/core/Property"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b137">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b138"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b72">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b145">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AreaOfInterest"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#AreaOfInterest">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/FeatureOfInterest"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b10"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b11"/>
-    <rdfs:comment xml:lang="en">A 2D area over a geographic space, represented as a polygon and contextualised by properties. Its property values are inherited by the entities it contextualises (see piirrite:isContextualisedBy).</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une région 2D d'un espace géographique, représentée par un polygone et contextualisée par des propriétés. Ses valeurs de propriété sont héritées par les entités qu'elle contextualise (voir piirrite:isContextualisedBy).</rdfs:comment>
-    <rdfs:label xml:lang="en">Area of Interest</rdfs:label>
-    <rdfs:label xml:lang="fr">Région d'intérêt</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b11">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b103">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#Point"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#Operator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:disjointUnionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b100"/>
-    <rdfs:comment xml:lang="en">A comparison or logical operator.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Un opérateur logique ou de comparaison.</rdfs:comment>
-    <rdfs:label xml:lang="en">Operator</rdfs:label>
-    <rdfs:label xml:lang="fr">Opérateur</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b126">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b127"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#UserProfile">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b112"/>
-    <rdfs:comment xml:lang="en">A user profile, described by a set of requirement (eg. 'I want to use elevators') rather than by personnal characteristics (eg. I'm in a wheelchair).</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Le profil d'un utilisateur, décrit par un ensemble d'exigences (eg. 'Je veux prendre l'ascenseur') plutôt que par des caractéristiques personnels (eg. 'Je suis en fauteuil').</rdfs:comment>
-    <rdfs:label xml:lang="fr">Profil utilisateur</rdfs:label>
-    <rdfs:label xml:lang="en">User profile</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#EQUALS">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
-    <rdfs:label xml:lang="en">equals</rdfs:label>
-    <rdfs:label xml:lang="fr">égal à</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b146">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
-    <owl:distinctMembers rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b147"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b41">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b44"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#PointOfInterest">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
-    <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/FeatureOfInterest"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b102"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b103"/>
-    <rdfs:comment xml:lang="en">A dimensionless entity located in a geographic space and contextualised by properties</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une entité sans dimension localisée dans un espace géographique et contextualisée par des propriétés</rdfs:comment>
-    <rdfs:label xml:lang="fr">Point d'intérêt</rdfs:label>
-    <rdfs:label xml:lang="en">Point of Interest</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasImportance">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#ImportanceLevel"/>
-    <rdfs:comment xml:lang="fr">Lie une exigence à son importance : un réel entre 0 et 1, ou INF si l'exigence doit obligatoirement être respectée lors de la génération d'itinéraires. Littéral sans enveloppe : une importance ne porte rien d'autre que sa valeur.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a requirement to its importance: a real number between 0 and 1, or INF if the requirement must be met when generating itineraries. A plain literal, without a wrapper: an importance carries nothing besides its value.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour importance</rdfs:label>
-    <rdfs:label xml:lang="en">has importance</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b93">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ALONG_PATHS"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b94"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ScalarValue">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:equivalentClass rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b130"/>
-    <rdfs:comment xml:lang="en">A scalar literal carried by a value wrapper: a number (decimal, including integers, or double, including INF), a boolean, or a text (an enumeration value is written as the notation of its concept in the vocabulary). These are the datatypes of the observed values, as declared by the property sheets of the vocabulary.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Un littéral scalaire porté par une enveloppe de valeur : un nombre (décimal, entiers compris, ou double, INF compris), un booléen, ou un texte (une valeur d'énumération s'écrit par la notation de son concept dans le vocabulaire). Ce sont les types des valeurs observées, tels que les déclarent les fiches de propriétés du vocabulaire.</rdfs:comment>
-    <rdfs:label xml:lang="en">Scalar value</rdfs:label>
-    <rdfs:label xml:lang="fr">Valeur scalaire</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#PASSES_BY">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
-    <rdfs:comment xml:lang="en">Zero distance when the navigable path passes by the point of interest (piirrite:passesBy); the distance factor then has no required value.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Distance nulle quand le chemin navigable passe par le point d'intérêt (piirrite:passesBy) ; le facteur de distance n'a alors pas de valeur exigée.</rdfs:comment>
-    <rdfs:label xml:lang="en">passes by</rdfs:label>
-    <rdfs:label xml:lang="fr">par la relation « passe par »</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b85">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b99">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#OR"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b60">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceType"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b114">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasTemporalValidity"/>
-    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-    <owl:onClass rdf:resource="http://www.w3.org/2006/time#Interval"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b107">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://saref.etsi.org/core/isMeasuredIn"/>
-    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-    <owl:onClass rdf:resource="https://saref.etsi.org/core/UnitOfMeasure"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b49">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AND"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b50"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#DistanceFactor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b58"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b59"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b60"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b61"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b79"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b88"/>
-    <rdfs:comment xml:lang="en">A distance factor for the corresponding condition to be considered respected. With PASSES_BY it has no required value; with STRAIGHT_LINE and ALONG_PATHS it has an operator and a required value, a single number in metres.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Un facteur de distance pour que la condition correspondante soit considérée respectée. Avec PASSES_BY, il n'a pas de valeur exigée ; avec STRAIGHT_LINE et ALONG_PATHS, il a un opérateur et une valeur exigée, un seul nombre, en mètres.</rdfs:comment>
-    <rdfs:label xml:lang="en">Distance factor</rdfs:label>
-    <rdfs:label xml:lang="fr">Facteur de distance</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ALONG_PATHS">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
-    <rdfs:comment xml:lang="en">Distance along the navigation graph (shortest path over the navigable paths).</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Distance le long du graphe de navigation (plus court chemin sur les chemins navigables).</rdfs:comment>
-    <rdfs:label xml:lang="en">along paths</rdfs:label>
-    <rdfs:label xml:lang="fr">en suivant les chemins</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b18">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
-    <owl:allValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b19"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b96">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b97"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b23">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:someValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b24"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#LogicalOperator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b96"/>
-    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Operator"/>
-    <rdfs:comment xml:lang="en">An operator usable for combining conditions into a composed validity expression.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Un opérateur utilisable pour combiner des conditions en une expression de validité composée.</rdfs:comment>
-    <rdfs:label xml:lang="en">Logical operator</rdfs:label>
-    <rdfs:label xml:lang="fr">Opérateur logique</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b102">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://saref.etsi.org/core/hasPropertyValue"/>
-    <owl:someValuesFrom rdf:resource="https://saref.etsi.org/core/PropertyValue"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b108">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasCondition"/>
-    <owl:allValuesFrom rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://qudt.org/vocab/unit/M">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#NOT">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
-    <rdfs:label xml:lang="en">not</rdfs:label>
-    <rdfs:label xml:lang="fr">pas</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b74">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b68"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b75"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b106">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
-    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
-    <owl:onDataRange rdf:resource="https://w3id.org/piirrite/core#ScalarValue"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b32">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b23"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b33"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b39">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b15">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b73">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
     <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
     <owl:onClass rdf:resource="https://w3id.org/piirrite/core#RequiredValue"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b35">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#EQUALS"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b36"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b58">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b107">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#passesBy"/>
+    <owl:onProperty rdf:resource="https://saref.etsi.org/core/isMeasuredIn"/>
     <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#PointOfInterest"/>
+    <owl:onClass rdf:resource="https://saref.etsi.org/core/UnitOfMeasure"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#OR">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
-    <rdfs:label xml:lang="en">or</rdfs:label>
-    <rdfs:label xml:lang="fr">ou</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b21">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b18"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b83">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b84"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b129">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b126"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#passesBy">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b7"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#PointOfInterest"/>
-    <rdfs:comment xml:lang="fr">Lie un chemin navigable à un point d'intérêt par lequel il passe</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a navigable path to a point of interest it passes by</rdfs:comment>
-    <rdfs:label xml:lang="fr">passe par</rdfs:label>
-    <rdfs:label xml:lang="en">passes by</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b151">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#GREATER_THAN"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b152"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b124">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b122"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b125"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b149">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#OR"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b150"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasAllowedValue">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://saref.etsi.org/core/Property"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-    <rdfs:comment xml:lang="fr">Lie une propriété saref à la description d'une valeur qu'elle peut prendre.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a saref property to the description of a value it can have.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour valeur autorisée</rdfs:label>
-    <rdfs:label xml:lang="en">has allowed value</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b71">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#STRAIGHT_LINE"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b81">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b89">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
-    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="https://saref.etsi.org/core/isMeasuredIn"/>
+    <owl:allValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b90"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b148">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#NOT"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b149"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b47">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:someValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b48"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasRequirement">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#UserProfile"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
-    <rdfs:comment xml:lang="fr">Lie un profil utilisateur à une exigence.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a user profile to a requirement.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour exigence</rdfs:label>
-    <rdfs:label xml:lang="en">has requirement</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b127">
-    <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#double">INF</rdf:first>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b121">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
-    <owl:withRestrictions rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b124"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b76">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b73"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b30">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b31"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b136">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#UserProfile"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b137"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b5">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b6"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b144">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PolylineOfInterest"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b145"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b2">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b3"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://saref.etsi.org/core/FeatureOfInterest">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://saref.etsi.org/core/PropertyValue">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b113"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b114"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b142">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b143"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b8">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b3">
     <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b9"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b118">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b116"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b119"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#Requirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b108"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b109"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b110"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b111"/>
+    <rdfs:comment xml:lang="en">A user requirement, represented by its importance, its flexibility and one or many validity conditions, all of which must be met (see piirrite:hasCondition).</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une exigence d'un utilisateur, représentée par son importance, sa flexibilité et une ou plusieurs conditions de validité, qui doivent toutes être satisfaites (voir piirrite:hasCondition).</rdfs:comment>
+    <rdfs:label xml:lang="fr">Exigence</rdfs:label>
+    <rdfs:label xml:lang="en">Requirement</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasOperand">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#ComposedCondition"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+    <rdfs:comment xml:lang="fr">Lie une condition composée à l'un de ses opérandes.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a composed condition to one of its operands.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour opérande</rdfs:label>
+    <rdfs:label xml:lang="en">has operand</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/piirrite/core#PolylineOfInterest">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
     <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/FeatureOfInterest"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b104"/>
-    <rdfs:subClassOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b105"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b104"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b105"/>
     <rdfs:comment xml:lang="en">A sequence of 1 or more consecutive segments located in a geographic space and contextualised by properties</rdfs:comment>
     <rdfs:comment xml:lang="fr">Une séquence d'1 ou plus segments consécutifs localisée dans un espace géographique et contextualisée par des propriétés</rdfs:comment>
     <rdfs:label xml:lang="fr">Polyligne d'intérêt</rdfs:label>
     <rdfs:label xml:lang="en">Polyline Of Interest</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b147">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AND"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b148"/>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#isContextualisedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.opengis.net/ont/geosparql#sfIntersects"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/piirrite/core#contextualises"/>
+    <rdfs:domain rdf:resource="https://saref.etsi.org/core/FeatureOfInterest"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#AreaOfInterest"/>
+    <rdfs:comment xml:lang="fr">Lie une entité à une région d'intérêt dont elle hérite le contexte : sa géométrie est contenue dans celle de la région ou en traverse l'intérieur (matrice DE-9IM T********). Le lien est un cas particulier de geo:sfIntersects. Il est matérialisé dans le graphe de connaissances ; la règle de dérivation (SPARQL CONSTRUCT, GeoSPARQL geof:relate) est publiée avec l'ontologie et précise quelles régions portent un contexte. Interprétation : toute entité contextualisée par une région hérite des valeurs de propriété de cette région (saref:hasPropertyValue de la région), si bien qu'une condition s'évalue sur les valeurs propres de l'entité et sur ses valeurs héritées (en SPARQL, le chemin piirrite:isContextualisedBy/saref:hasPropertyValue). Les valeurs héritées ne sont pas matérialisées. Le choix de la valeur retenue, quand plusieurs s'appliquent (valeur propre ou héritée, plusieurs régions, fenêtres de validité), relève de la couche applicative : c'est une règle non monotone, que OWL ne peut pas exprimer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links an entity to an area of interest whose context it inherits: its geometry lies within the area or crosses its interior (DE-9IM matrix T********). The link is a particular case of geo:sfIntersects. It is materialised in the knowledge graph; the derivation rule (SPARQL CONSTRUCT, GeoSPARQL geof:relate) is published with the ontology and states which areas carry a context. Interpretation: any entity contextualised by an area inherits the property values of that area (the area's saref:hasPropertyValue), so that a condition is evaluated on the entity's own values and on its inherited values (in SPARQL, the path piirrite:isContextualisedBy/saref:hasPropertyValue). Inherited values are not materialised. Choosing the value that applies when several do (own or inherited value, several areas, validity windows) belongs to the application layer: it is a non-monotonic rule, which OWL cannot express.</rdfs:comment>
+    <rdfs:label xml:lang="fr">est contextualisée par</rdfs:label>
+    <rdfs:label xml:lang="en">is contextualised by</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b16">
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#DistanceFactor">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b20"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b58"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b59"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b60"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b61"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b79"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b88"/>
+    <rdfs:comment xml:lang="en">A distance factor for the corresponding condition to be considered respected. With PASSES_BY it has no required value; with STRAIGHT_LINE and ALONG_PATHS it has an operator and a required value, a single number in metres.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Un facteur de distance pour que la condition correspondante soit considérée respectée. Avec PASSES_BY, il n'a pas de valeur exigée ; avec STRAIGHT_LINE et ALONG_PATHS, il a un opérateur et une valeur exigée, un seul nombre, en mètres.</rdfs:comment>
+    <rdfs:label xml:lang="en">Distance factor</rdfs:label>
+    <rdfs:label xml:lang="fr">Facteur de distance</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b12">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasTargetProperty"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://saref.etsi.org/core/Property"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#Condition">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:disjointUnionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b56"/>
-    <rdfs:comment xml:lang="en">A condition that a spatial element should meet in order to be considered valid.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">Une condition qu'un élément spatial doit respecter pour être considéré valide.</rdfs:comment>
-    <rdfs:label xml:lang="en">Condition</rdfs:label>
-    <rdfs:label xml:lang="fr">Condition</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b40">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b54"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b31">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b111">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasFlexibility"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onDataRange rdf:resource="https://w3id.org/piirrite/core#FlexibilityLevel"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b123">
-    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.0</xsd:maxInclusive>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b138">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Condition"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b139"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#AND">
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#IN">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
-    <rdfs:label xml:lang="en">and</rdfs:label>
-    <rdfs:label xml:lang="fr">et</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasTargetProperty">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
-    <rdfs:range rdf:resource="https://saref.etsi.org/core/Property"/>
-    <rdfs:comment xml:lang="fr">Lie une condition à la propriété contextuelle à laquelle elle se rapporte.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a condition to the contextual property to which it relates.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour propriété cible</rdfs:label>
-    <rdfs:label xml:lang="en">has target property</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b9">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#NavigablePath"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#sfIntersects">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://saref.etsi.org/core/hasPropertyValue">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b22">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b32"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b3">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b156">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#STRAIGHT_LINE"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b80">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b86"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b150">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#EQUALS"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b151"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b70">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ALONG_PATHS"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b71"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b63">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceType"/>
-    <owl:hasValue rdf:resource="https://w3id.org/piirrite/core#PASSES_BY"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b56">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b57"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b13">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b65">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b63"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b66"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b57">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ComposedCondition"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b92">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b93"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasOperator">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-    <rdfs:domain rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b1"/>
-    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Operator"/>
-    <rdfs:comment xml:lang="fr">Lie une condition à l'opérateur qui doit être employé lors du matching avec les propriétés contextuelles de l'environnement. Par convention, la valeur exigée est l'opérande de gauche et la valeur observée l'opérande de droite.</rdfs:comment>
-    <rdfs:comment xml:lang="en">Links a condition to the operator to use for the matching with contextual environmental properties. By convention, the required value is the left operand and the actual value the right operand.</rdfs:comment>
-    <rdfs:label xml:lang="fr">a pour opérateur</rdfs:label>
-    <rdfs:label xml:lang="en">has operator</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b152">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#IN"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b153"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b94">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PASSES_BY"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b95"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
+    <rdfs:comment xml:lang="en">The actual value belongs to the set of required values.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">La valeur observée appartient à l'ensemble des valeurs exigées.</rdfs:comment>
+    <rdfs:label xml:lang="en">in</rdfs:label>
+    <rdfs:label xml:lang="fr">appartient à</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/piirrite/core#LESS_THAN">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -870,22 +212,185 @@
     <rdfs:label xml:lang="fr">inférieur à</rdfs:label>
     <rdfs:label xml:lang="en">less than</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b1">
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#Operator">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b2"/>
+    <owl:disjointUnionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b100"/>
+    <rdfs:comment xml:lang="en">A comparison or logical operator.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Un opérateur logique ou de comparaison.</rdfs:comment>
+    <rdfs:label xml:lang="en">Operator</rdfs:label>
+    <rdfs:label xml:lang="fr">Opérateur</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b134">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b88">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b106">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
-    <owl:allValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b89"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    <owl:onDataRange rdf:resource="https://w3id.org/piirrite/core#ScalarValue"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b119">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b117"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b51">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperand"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b23">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
+    <owl:someValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b24"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b86">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b81"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b87"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b112">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequirement"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://saref.etsi.org/core/PropertyValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b113"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b114"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b84">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b85"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b119">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b117"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasRequiredValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:nodeID="n70d495610d5b4cc59164d540991d0475b4"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#RequiredValue"/>
+    <rdfs:comment xml:lang="fr">Lie une condition ou un facteur de distance à la valeur exigée, comparée à la valeur observée grâce à l'opérateur.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a condition or a distance factor to the required value, compared to the actual value using the operator.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour valeur exigée</rdfs:label>
+    <rdfs:label xml:lang="en">has required value</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#Condition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:disjointUnionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b56"/>
+    <rdfs:comment xml:lang="en">A condition that a spatial element should meet in order to be considered valid.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une condition qu'un élément spatial doit respecter pour être considéré valide.</rdfs:comment>
+    <rdfs:label xml:lang="en">Condition</rdfs:label>
+    <rdfs:label xml:lang="fr">Condition</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b103">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#Point"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b35">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#EQUALS"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b36"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasEquivalentLength">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#NavigablePath"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#LengthInMetres"/>
+    <rdfs:comment xml:lang="fr">Lie un chemin navigable à sa longueur équivalente : la longueur, en mètres, du chemin plat et dégagé qui serait aussi long à parcourir. Elle permet de comparer des chemins de natures différentes (trottoir, escalier, ascenseur…) lors de la génération d'itinéraires. La façon de la calculer est laissée à l'exploitant de l'ontologie.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a navigable path to its equivalent length: the length, in metres, of the flat and clear path that would take as long to travel. It makes paths of different kinds (sidewalk, staircase, elevator…) comparable when generating itineraries. How it is computed is left to the user of the ontology.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour longueur équivalente</rdfs:label>
+    <rdfs:label xml:lang="en">has equivalent length</rdfs:label>
+    <rdfs:seeAlso rdf:resource="https://w3id.org/piirrite/core#hasLength"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b62">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b65"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b74">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b68"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b75"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2000/01/rdf-schema#Datatype">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ComparisonOperator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n70d495610d5b4cc59164d540991d0475b34"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Operator"/>
+    <rdfs:comment xml:lang="en">An operator usable for the matching between a validity condition and the value of a contextual property. e.g. equality, membership, difference, superiority, etc.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Un opérateur utilisable lors du matching entre une condition de validité et une valeur de propriété contextuelle. e.g. égalité, appartenance, différence, supériorité, etc.</rdfs:comment>
+    <rdfs:label xml:lang="en">Comparison operator</rdfs:label>
+    <rdfs:label xml:lang="fr">Opérateur de comparaison</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b105">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#LineString"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#FlexibilityLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:equivalentClass rdf:nodeID="n70d495610d5b4cc59164d540991d0475b115"/>
+    <rdfs:comment xml:lang="en">The flexibility of a requirement: a real number between 0 (no tolerance) and 1.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">La flexibilité d'une exigence : un réel entre 0 (aucune tolérance) et 1.</rdfs:comment>
+    <rdfs:label xml:lang="en">Flexibility level</rdfs:label>
+    <rdfs:label xml:lang="fr">Niveau de flexibilité</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b83">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b84"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b60">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceType"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasTemporalValidity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://saref.etsi.org/core/PropertyValue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#Interval"/>
+    <rdfs:comment xml:lang="fr">Lie une valeur de propriété saref à sa fenêtre de validité temporelle, i.e. l'interval temporel pendant lequel la valeur est considérée valide. En l'absence de fenêtre de validité temporelle, celle-ci est considérée éternelle.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a saref property value to its temporal validity window, i.e. the temporal interval during which the value is considered valid. If the temporal validity window isn't specified, it is considered eternal.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour fenêtre de validité temporelle</rdfs:label>
+    <rdfs:label xml:lang="en">has temporal validity window</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#AreaOfInterest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/FeatureOfInterest"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b10"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b11"/>
+    <rdfs:comment xml:lang="en">A 2D area over a geographic space, represented as a polygon and contextualised by properties. Its property values are inherited by the entities it contextualises (see piirrite:isContextualisedBy).</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une région 2D d'un espace géographique, représentée par un polygone et contextualisée par des propriétés. Ses valeurs de propriété sont héritées par les entités qu'elle contextualise (voir piirrite:isContextualisedBy).</rdfs:comment>
+    <rdfs:label xml:lang="en">Area of Interest</rdfs:label>
+    <rdfs:label xml:lang="fr">Région d'intérêt</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#LogicalOperator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n70d495610d5b4cc59164d540991d0475b96"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Operator"/>
+    <rdfs:comment xml:lang="en">An operator usable for combining conditions into a composed validity expression.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Un opérateur utilisable pour combiner des conditions en une expression de validité composée.</rdfs:comment>
+    <rdfs:label xml:lang="en">Logical operator</rdfs:label>
+    <rdfs:label xml:lang="fr">Opérateur logique</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b11">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.opengis.net/ont/geosparql#hasGeometry"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://www.opengis.net/ont/sf#Polygon"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b8">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#AND">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
+    <rdfs:label xml:lang="en">and</rdfs:label>
+    <rdfs:label xml:lang="fr">et</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasDistanceType">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -897,270 +402,806 @@
     <rdfs:label xml:lang="fr">a pour type de distance</rdfs:label>
     <rdfs:label xml:lang="en">has distance type</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b27">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
-    <owl:allValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b28"/>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasFlexibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#FlexibilityLevel"/>
+    <rdfs:comment xml:lang="fr">Lie une exigence à sa flexibilité : un réel entre 0 et 1 représentant la tolérance admise lors du matching avec les propriétés contextuelles de l'environnement. Littéral sans enveloppe : une flexibilité ne porte rien d'autre que sa valeur.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a requirement to its flexibility: a real number between 0 and 1 representing the tolerance allowed when matching contextual environmental properties. A plain literal, without a wrapper: a flexibility carries nothing besides its value.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour flexibilité</rdfs:label>
+    <rdfs:label xml:lang="en">has flexibility</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Polygon">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b34">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:oneOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b35"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#FlexibilityLevel">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:equivalentClass rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b115"/>
-    <rdfs:comment xml:lang="en">The flexibility of a requirement: a real number between 0 (no tolerance) and 1.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">La flexibilité d'une exigence : un réel entre 0 (aucune tolérance) et 1.</rdfs:comment>
-    <rdfs:label xml:lang="en">Flexibility level</rdfs:label>
-    <rdfs:label xml:lang="fr">Niveau de flexibilité</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b20">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b17"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b21"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b52">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b47"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b53"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b59">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b91">
-    <rdf:first rdf:resource="http://qudt.org/vocab/unit/M"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b85">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b43">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b149">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="n70d495610d5b4cc59164d540991d0475b150"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#PASSES_BY">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
+    <rdfs:comment xml:lang="en">Zero distance when the navigable path passes by the point of interest (piirrite:passesBy); the distance factor then has no required value.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Distance nulle quand le chemin navigable passe par le point d'intérêt (piirrite:passesBy) ; le facteur de distance n'a alors pas de valeur exigée.</rdfs:comment>
+    <rdfs:label xml:lang="en">passes by</rdfs:label>
+    <rdfs:label xml:lang="fr">par la relation « passe par »</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasLength">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#NavigablePath"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#LengthInMetres"/>
+    <rdfs:comment xml:lang="fr">Lie un chemin navigable à sa longueur réelle, en mètres : la distance parcourue en le suivant. Elle peut différer de la longueur de sa géométrie, par exemple pour un ascenseur, réduit à un point en plan.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a navigable path to its actual length, in metres: the distance covered by following it. It may differ from the length of its geometry, e.g. for an elevator, which is reduced to a point in plan.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour longueur</rdfs:label>
+    <rdfs:label xml:lang="en">has length</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b54">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b41"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b55"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ImportanceLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:equivalentClass rdf:nodeID="n70d495610d5b4cc59164d540991d0475b120"/>
+    <rdfs:comment xml:lang="en">The importance of a requirement: a real number between 0 and 1, or INF if the requirement is mandatory (it must be met when generating itineraries).</rdfs:comment>
+    <rdfs:comment xml:lang="fr">L'importance d'une exigence : un réel entre 0 et 1, ou INF si l'exigence est obligatoire (elle doit être respectée lors de la génération d'itinéraires).</rdfs:comment>
+    <rdfs:label xml:lang="en">Importance level</rdfs:label>
+    <rdfs:label xml:lang="fr">Niveau d'importance</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b43">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperand"/>
     <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
     <owl:onClass rdf:resource="https://w3id.org/piirrite/core#Condition"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b95">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#STRAIGHT_LINE"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b5">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b6"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b42">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b69">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b70"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b25">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#EQUALS"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b26"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b32">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b23"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b33"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b59">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
-    <owl:hasValue rdf:resource="https://w3id.org/piirrite/core#NOT"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b89">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b128">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b121"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b129"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b111">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://saref.etsi.org/core/isMeasuredIn"/>
-    <owl:allValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b90"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasFlexibility"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onDataRange rdf:resource="https://w3id.org/piirrite/core#FlexibilityLevel"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b128">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b121"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b129"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b84">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b85"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b139">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b140"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b50">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#OR"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://w3id.org/piirrite/core#DistanceType">
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#UserProfile">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:equivalentClass rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b92"/>
-    <rdfs:comment xml:lang="en">The way the distance of a distance factor is computed. Like the operators, the distance types are fixed by the ontology: they define how a condition is matched.</rdfs:comment>
-    <rdfs:comment xml:lang="fr">La façon dont est calculée la distance d'un facteur de distance. Comme les opérateurs, les types de distance sont fixés par l'ontologie : ils définissent la façon d'évaluer une condition.</rdfs:comment>
-    <rdfs:label xml:lang="en">Distance type</rdfs:label>
-    <rdfs:label xml:lang="fr">Type de distance</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b112"/>
+    <rdfs:comment xml:lang="en">A user profile, described by a set of requirement (eg. 'I want to use elevators') rather than by personnal characteristics (eg. I'm in a wheelchair).</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Le profil d'un utilisateur, décrit par un ensemble d'exigences (eg. 'Je veux prendre l'ascenseur') plutôt que par des caractéristiques personnels (eg. 'Je suis en fauteuil').</rdfs:comment>
+    <rdfs:label xml:lang="fr">Profil utilisateur</rdfs:label>
+    <rdfs:label xml:lang="en">User profile</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2000/01/rdf-schema#Class">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b54">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b41"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b55"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b6">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b101">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b104">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b102">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://saref.etsi.org/core/hasPropertyValue"/>
     <owl:someValuesFrom rdf:resource="https://saref.etsi.org/core/PropertyValue"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b133">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b134"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b92">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b93"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b38">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#LESS_THAN"/>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#STRAIGHT_LINE">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
+    <rdfs:comment xml:lang="en">Straight-line (as the crow flies) distance between geometries (geof:distance, in metres).</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Distance à vol d'oiseau entre les géométries (geof:distance, en mètres).</rdfs:comment>
+    <rdfs:label xml:lang="en">as the crow flies</rdfs:label>
+    <rdfs:label xml:lang="fr">à vol d'oiseau</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#NavigablePath">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#PolylineOfInterest"/>
+    <rdfs:comment xml:lang="en">A polyline of interest that can be traveled through</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une polyligne d'intérêt dont le parcours est possible</rdfs:comment>
+    <rdfs:label xml:lang="fr">Chemin navigable</rdfs:label>
+    <rdfs:label xml:lang="en">Navigable path</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b41">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b44"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+    <rdfs:comment xml:lang="fr">Lie une exigence à une condition. Une exigence qui a plusieurs conditions est satisfaite si toutes le sont (conjonction implicite, comme une condition composée AND de ces conditions).</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a requirement to a condition. A requirement with several conditions is met if all of them are (implicit conjunction, like an AND composed condition of these conditions).</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour condition de validité</rdfs:label>
+    <rdfs:label xml:lang="en">has condition</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ComposedCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b39"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b40"/>
+    <rdfs:comment xml:lang="en">A condition composed of a logical operator and operands that are themselves conditions: one operand for NOT, two for AND and OR.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une condition composée d'un opérateur logique et d'opérandes qui sont eux-mêmes des conditions : un opérande pour NOT, deux pour AND et OR.</rdfs:comment>
+    <rdfs:label xml:lang="en">Composed condition</rdfs:label>
+    <rdfs:label xml:lang="fr">Condition composée</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b9">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#NavigablePath"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b57">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ComposedCondition"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b58">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#passesBy"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#PointOfInterest"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b15">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#RequiredValue"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasOperator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:nodeID="n70d495610d5b4cc59164d540991d0475b1"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Operator"/>
+    <rdfs:comment xml:lang="fr">Lie une condition à l'opérateur qui doit être employé lors du matching avec les propriétés contextuelles de l'environnement. Par convention, la valeur exigée est l'opérande de gauche et la valeur observée l'opérande de droite.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a condition to the operator to use for the matching with contextual environmental properties. By convention, the required value is the left operand and the actual value the right operand.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour opérateur</rdfs:label>
+    <rdfs:label xml:lang="en">has operator</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b146">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PointOfInterest"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b147"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#LengthInMetres">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:equivalentClass rdf:nodeID="n70d495610d5b4cc59164d540991d0475b130"/>
+    <rdfs:comment xml:lang="en">A length in metres: a decimal number, zero or more.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une longueur en mètres : un nombre décimal, positif ou nul.</rdfs:comment>
+    <rdfs:label xml:lang="en">Length in metres</rdfs:label>
+    <rdfs:label xml:lang="fr">Longueur en mètres</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#RequiredValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b106"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b107"/>
+    <rdfs:comment xml:lang="en">A value wrapper specifying the value a contextual property must take for a condition to be satisfied (e.g. 0.6), or the set of admissible values when the operator is IN (e.g. "low", "none"). A quantitative required value is expressed in the canonical unit of the target property (qudt:applicableUnit in the vocabulary), stated by saref:isMeasuredIn. Observed values are converted into that same unit when the knowledge graph is built: required 60 cm is written 0.6 with unit:M, and is compared directly with an observed 0.6 m. The required value of a distance factor is in metres.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une enveloppe de valeur précisant la valeur que doit prendre une propriété contextuelle pour qu'une condition soit satisfaite (ex. 0,6), ou l'ensemble des valeurs admises quand l'opérateur est IN (ex. "low", "none"). Une valeur exigée quantitative est exprimée dans l'unité canonique de la propriété cible (qudt:applicableUnit dans le vocabulaire), indiquée par saref:isMeasuredIn. Les valeurs observées sont converties dans cette même unité à la construction du graphe de connaissances : 60 cm exigés s'écrivent 0.6 avec unit:M, et se comparent directement à 0,6 m observés. La valeur exigée d'un facteur de distance est en mètres.</rdfs:comment>
+    <rdfs:label xml:lang="en">Required value</rdfs:label>
+    <rdfs:label xml:lang="fr">Valeur exigée</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b153">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#EQUALS"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b154"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasAllowedValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://saref.etsi.org/core/Property"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <rdfs:comment xml:lang="fr">Lie une propriété saref à la description d'une valeur qu'elle peut prendre.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a saref property to the description of a value it can have.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour valeur autorisée</rdfs:label>
+    <rdfs:label xml:lang="en">has allowed value</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Point">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b10">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://saref.etsi.org/core/hasPropertyValue"/>
-    <owl:someValuesFrom rdf:resource="https://saref.etsi.org/core/PropertyValue"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b97">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AND"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b98"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b153">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#LESS_THAN"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b154"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b22">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b32"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b125">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b123"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#passesBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:nodeID="n70d495610d5b4cc59164d540991d0475b7"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#PointOfInterest"/>
+    <rdfs:comment xml:lang="fr">Lie un chemin navigable à un point d'intérêt par lequel il passe</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a navigable path to a point of interest it passes by</rdfs:comment>
+    <rdfs:label xml:lang="fr">passe par</rdfs:label>
+    <rdfs:label xml:lang="en">passes by</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b4">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b5"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b44">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b42"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b45"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b25">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#EQUALS"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b26"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b82">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
-    <owl:allValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b83"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b117">
-    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.0</xsd:maxInclusive>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b36">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#GREATER_THAN"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b37"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b132">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b133"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b100">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b101"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b115">
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
-    <owl:withRestrictions rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b118"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b79">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b88">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
     <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
-    <owl:allValuesFrom rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b80"/>
+    <owl:allValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b89"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b26">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b157">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ALONG_PATHS"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b158"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b115">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <owl:withRestrictions rdf:nodeID="n70d495610d5b4cc59164d540991d0475b118"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b158">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PASSES_BY"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b159"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b72">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b87">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b82"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b101">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b17">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
+    <owl:hasValue rdf:resource="https://w3id.org/piirrite/core#IN"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b14">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceFactor"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b126">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b127"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://saref.etsi.org/core/FeatureOfInterest">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b132">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b131"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#NOT">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
+    <rdfs:label xml:lang="en">not</rdfs:label>
+    <rdfs:label xml:lang="fr">pas</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#contextualises">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="fr">Lie une région d'intérêt à une entité à laquelle elle transmet son contexte (inverse de « est contextualisée par »).</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links an area of interest to an entity it passes its context on to (inverse of 'is contextualised by').</rdfs:comment>
+    <rdfs:label xml:lang="fr">contextualise</rdfs:label>
+    <rdfs:label xml:lang="en">contextualises</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasTargetProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
+    <rdfs:range rdf:resource="https://saref.etsi.org/core/Property"/>
+    <rdfs:comment xml:lang="fr">Lie une condition à la propriété contextuelle à laquelle elle se rapporte.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a condition to the contextual property to which it relates.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour propriété cible</rdfs:label>
+    <rdfs:label xml:lang="en">has target property</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b53">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b51"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b94">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PASSES_BY"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b95"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b24">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b25"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#EQUALS">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
+    <rdfs:label xml:lang="en">equals</rdfs:label>
+    <rdfs:label xml:lang="fr">égal à</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b47">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
+    <owl:someValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b48"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b29">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b30"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b79">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
+    <owl:allValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b80"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b114">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasTemporalValidity"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onClass rdf:resource="http://www.w3.org/2006/time#Interval"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b127">
+    <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#double">INF</rdf:first>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b136">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b137"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b108">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasCondition"/>
+    <owl:allValuesFrom rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b26">
     <rdf:first rdf:resource="https://w3id.org/piirrite/core#IN"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b19">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b46">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b52"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b122">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.0</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b42">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
-    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
-    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
+    <owl:hasValue rdf:resource="https://w3id.org/piirrite/core#NOT"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b86">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b81"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b87"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b120">
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#ScalarValue">
     <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b128"/>
+    <owl:equivalentClass rdf:nodeID="n70d495610d5b4cc59164d540991d0475b133"/>
+    <rdfs:comment xml:lang="en">A scalar literal carried by a value wrapper: a number (decimal, including integers, or double, including INF), a boolean, or a text (an enumeration value is written as the notation of its concept in the vocabulary). These are the datatypes of the observed values, as declared by the property sheets of the vocabulary.</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Un littéral scalaire porté par une enveloppe de valeur : un nombre (décimal, entiers compris, ou double, INF compris), un booléen, ou un texte (une valeur d'énumération s'écrit par la notation de son concept dans le vocabulaire). Ce sont les types des valeurs observées, tels que les déclarent les fiches de propriétés du vocabulaire.</rdfs:comment>
+    <rdfs:label xml:lang="en">Scalar value</rdfs:label>
+    <rdfs:label xml:lang="fr">Valeur scalaire</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="https://saref.etsi.org/core/Property">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b37">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#IN"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b38"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasImportance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#ImportanceLevel"/>
+    <rdfs:comment xml:lang="fr">Lie une exigence à son importance : un réel entre 0 et 1, ou INF si l'exigence doit obligatoirement être respectée lors de la génération d'itinéraires. Littéral sans enveloppe : une importance ne porte rien d'autre que sa valeur.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a requirement to its importance: a real number between 0 and 1, or INF if the requirement must be met when generating itineraries. A plain literal, without a wrapper: an importance carries nothing besides its value.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour importance</rdfs:label>
+    <rdfs:label xml:lang="en">has importance</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b40">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b54"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b77">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b62"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b78"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b33">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b27"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b66">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b64"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="https://saref.etsi.org/core/isValueOfProperty">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b18">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
+    <owl:allValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b19"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#LineString">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b34">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b35"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b122">
-    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.0</xsd:minInclusive>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b93">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ALONG_PATHS"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b94"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b67">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b68">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceType"/>
+    <owl:someValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b69"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#PointOfInterest">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:intersectionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b74"/>
+    <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+    <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/FeatureOfInterest"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b102"/>
+    <rdfs:subClassOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b103"/>
+    <rdfs:comment xml:lang="en">A dimensionless entity located in a geographic space and contextualised by properties</rdfs:comment>
+    <rdfs:comment xml:lang="fr">Une entité sans dimension localisée dans un espace géographique et contextualisée par des propriétés</rdfs:comment>
+    <rdfs:label xml:lang="fr">Point d'intérêt</rdfs:label>
+    <rdfs:label xml:lang="en">Point of Interest</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2006/time#Interval">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b52">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b47"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b53"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b140">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#RequiredValue"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b141"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b30">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b31"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b61">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <owl:unionOf rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b77"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b78">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b67"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b55">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b46"/>
     <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b131">
-    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b132"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b110">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasImportance"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onDataRange rdf:resource="https://w3id.org/piirrite/core#ImportanceLevel"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b116">
-    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.0</xsd:minInclusive>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b118">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b116"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b119"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b143">
-    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PointOfInterest"/>
-    <rdf:rest rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b144"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b66">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b64"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://saref.etsi.org/core/isMeasuredIn">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b87">
-    <rdf:first rdf:nodeID="nbae89ff8d68b4c53811d1b230169e252b82"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b16">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b20"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://saref.etsi.org/core/UnitOfMeasure">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.w3.org/2000/01/rdf-schema#Datatype">
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b134">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b135"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b116">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">0.0</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b2">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b100">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b101"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b63">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasDistanceType"/>
+    <owl:hasValue rdf:resource="https://w3id.org/piirrite/core#PASSES_BY"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b70">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#ALONG_PATHS"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b71"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b38">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#LESS_THAN"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b50">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#OR"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#hasRequirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/piirrite/core#UserProfile"/>
+    <rdfs:range rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
+    <rdfs:comment xml:lang="fr">Lie un profil utilisateur à une exigence.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a user profile to a requirement.</rdfs:comment>
+    <rdfs:label xml:lang="fr">a pour exigence</rdfs:label>
+    <rdfs:label xml:lang="en">has requirement</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b143">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#RequiredValue"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b144"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b7">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b104">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://saref.etsi.org/core/hasPropertyValue"/>
+    <owl:someValuesFrom rdf:resource="https://saref.etsi.org/core/PropertyValue"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b141">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b142"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b145">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceType"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b146"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b150">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AND"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b151"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b133">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b134"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b45">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b43"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b125">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b123"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b142">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b143"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b154">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#GREATER_THAN"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b155"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b31">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b117">
+    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.0</xsd:maxInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b144">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Operator"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b145"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b39">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasOperator"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b130">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="n70d495610d5b4cc59164d540991d0475b132"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#GREATER_THAN">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#ComparisonOperator"/>
+    <rdfs:label xml:lang="en">greater than</rdfs:label>
+    <rdfs:label xml:lang="fr">supérieur à</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b148">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AreaOfInterest"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b80">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b86"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b78">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b67"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b36">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#GREATER_THAN"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b37"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/piirrite/core#OR">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://w3id.org/piirrite/core#LogicalOperator"/>
+    <rdfs:label xml:lang="en">or</rdfs:label>
+    <rdfs:label xml:lang="fr">ou</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b90">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b91"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b64">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:maxCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b98">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#NOT"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b99"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b67">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b74"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b129">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b126"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b20">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b17"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b21"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b147">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#PolylineOfInterest"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b148"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b49">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AND"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b50"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b140">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#Requirement"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b141"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b137">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b109">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasCondition"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    <owl:onClass rdf:resource="https://w3id.org/piirrite/core#Condition"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b6">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#DistanceFactor"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b71">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#STRAIGHT_LINE"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b120">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:unionOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b128"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b81">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
+    <owl:maxCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b82">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasValue"/>
+    <owl:allValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b83"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://saref.etsi.org/core/isValueOfProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b95">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#STRAIGHT_LINE"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#Polygon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b99">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#OR"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b91">
+    <rdf:first rdf:resource="http://qudt.org/vocab/unit/M"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b135">
+    <rdf:first rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b136"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b77">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b62"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b78"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://saref.etsi.org/core/hasPropertyValue"/>
+    <owl:someValuesFrom rdf:resource="https://saref.etsi.org/core/PropertyValue"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b76">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b73"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b113">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://saref.etsi.org/core/isValueOfProperty"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://saref.etsi.org/core/Property"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://saref.etsi.org/core/Property">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasTargetProperty"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="https://saref.etsi.org/core/Property"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b75">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b72"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b76"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://saref.etsi.org/core/hasPropertyValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b48">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b49"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b27">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/piirrite/core#hasRequiredValue"/>
+    <owl:allValuesFrom rdf:nodeID="n70d495610d5b4cc59164d540991d0475b28"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b138">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n70d495610d5b4cc59164d540991d0475b139"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b124">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b122"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b125"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2000/01/rdf-schema#Class">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b123">
+    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.0</xsd:maxInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#Feature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b131">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://qudt.org/vocab/unit/M">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b56">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#AtomicCondition"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b57"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b33">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b27"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b139">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#UserProfile"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b140"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b96">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="n70d495610d5b4cc59164d540991d0475b97"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b151">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#NOT"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b152"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b21">
+    <rdf:first rdf:nodeID="n70d495610d5b4cc59164d540991d0475b18"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b155">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#IN"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b156"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#sfIntersects">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/geosparql#hasGeometry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n70d495610d5b4cc59164d540991d0475b152">
+    <rdf:first rdf:resource="https://w3id.org/piirrite/core#OR"/>
+    <rdf:rest rdf:nodeID="n70d495610d5b4cc59164d540991d0475b153"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#Interval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.opengis.net/ont/sf#LineString">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://saref.etsi.org/core/isMeasuredIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
   </rdf:Description>
 </rdf:RDF>

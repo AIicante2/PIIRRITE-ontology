@@ -1,9 +1,8 @@
 """Navigation graph: the routing graph lives in the environment KG.
 
-Edges: `piirrite:NavigablePath`s whose WKT line starts and ends on a junction. Their length (weight of the shortest path
-under requirements) and their equivalent length (to which the cost is proportional) are written on them, see
-`lengths`. They are not directed; their reference direction is
-the one of the line (first → last point).
+Edges: `piirrite:NavigablePath`s whose WKT line starts and ends on a junction. Their length and their equivalent length
+(weight of the shortest path under requirements, to which the cost is proportional) are written on them, see `lengths`.
+They are not directed; their reference direction is the one of the line (first → last point).
   - **Segments**: each OSM way is cut at its junctions; it disappears in favour of its segments, which each receive a
     copy of its values and a `dcterms:source` to the OSM way.
   - **Derived connections** (synthesise them, and fix OSM along the way): the OSM data of the campus seldom connects

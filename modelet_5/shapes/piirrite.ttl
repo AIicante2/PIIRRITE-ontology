@@ -47,7 +47,15 @@ shp:ContextLink a sh:NodeShape ;
 
 shp:NavigablePath a sh:NodeShape ;
     sh:targetClass piirrite:NavigablePath ;
-    sh:property [ sh:path piirrite:passesBy ; sh:class piirrite:PointOfInterest ] .
+    sh:property [ sh:path piirrite:passesBy ; sh:class piirrite:PointOfInterest ] ,
+                # functional properties, piirrite:LengthInMetres: a decimal, zero or more
+                [ sh:path piirrite:hasLength ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0.0 ] ,
+                [ sh:path piirrite:hasEquivalentLength ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0.0 ] .
+
+# Domain of the lengths
+shp:LengthDomain a sh:NodeShape ;
+    sh:targetSubjectsOf piirrite:hasLength , piirrite:hasEquivalentLength ;
+    sh:class piirrite:NavigablePath .
 
 #################################################################
 # Property values (SAREF 4.1.1: at most one value, at most one unit; TBox: RCQ_3 and RCQ_4)

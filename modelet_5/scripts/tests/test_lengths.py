@@ -5,12 +5,12 @@ Run from the root of the repository: python -m unittest modelet_5.scripts.tests.
 import unittest
 from decimal import Decimal
 
-from rdflib import URIRef
+from rdflib import Graph, Literal, URIRef
 
 from modelet_5.scripts.sources.base import piirrite
 from modelet_5.scripts.sources.lengths import Lengths, elevator, flat, staircase
 from modelet_5.scripts.sources.navigation import build_network, plan_length
-from modelet_5.scripts.sources.osm import Entity
+from modelet_5.scripts.sources.osm import Entity, write_lengths
 
 
 def line(name: str, coords: str, **tags: str) -> Entity:
@@ -56,6 +56,16 @@ class LengthsTest(unittest.TestCase):
         self.assertAlmostEqual(pieces[1].lengths.equivalent / pieces[0].lengths.equivalent, 2, places=2)
         footway = network.segments_of[path.iri][0]
         self.assertEqual(footway.lengths, flat(plan_length(footway.coords)))
+
+    def test_lengths_are_written_as_plain_decimals(self):
+        stairs = line('stairs', '4.8700 45.7800,4.8701 45.7800', highway='steps', step_count='20')
+        edge = build_network([stairs], [], []).segments_of[stairs.iri][0]
+        g = Graph()
+        write_lengths(g, edge)
+        real, equivalent = edge.lengths.rounded()
+        self.assertEqual(set(g), {(edge.iri, piirrite.hasLength, Literal(real)),
+                                  (edge.iri, piirrite.hasEquivalentLength, Literal(equivalent))})
+        self.assertEqual(equivalent, Decimal('11.20'))
 
 
 if __name__ == '__main__':
