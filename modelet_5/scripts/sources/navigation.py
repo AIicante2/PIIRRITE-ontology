@@ -2,15 +2,17 @@
 
 Edges: `piirrite:NavigablePath`s whose WKT line starts and ends on a junction. Their length and their equivalent length
 (weight of the shortest path under requirements, to which the cost is proportional) are written on them, see `lengths`.
-They are not directed; their reference direction is the one of the line (first → last point).
+They are not directed; their reference direction is the one of the line (first → last point),
+from the lower to the upper level for a connection between two levels (its two ends often have the same coordinates).
   - **Segments**: each OSM way is cut at its junctions; it disappears in favour of its segments, which each receive a
     copy of its values and a `dcterms:source` to the OSM way.
   - **Derived connections** (synthesise them, and fix OSM along the way): the OSM data of the campus seldom connects
     indoors with outdoors, or levels with each other. We therefore add:
       * for an entrance (`entrance=*`), one segment to the nearest corridor vertex and one to the nearest outdoor path
         vertex, on the same level and within `SNAP_ENTRANCE` metres;
-      * for an elevator or a stairwell drawn as an area, one segment between the corridor vertices that enter it,
-        from one level to the next.
+      * for an elevator or a stairwell drawn as an area, one segment between the corridor vertices that enter it: from
+        one level to the next for a stairwell, between every two levels for an elevator (a ride is a single edge, so
+        that its wait is counted once, see `lengths`).
     A connection copies the values of the entity it is derived from (`prov:wasDerivedFrom`); everything that could
     not be connected is listed, to be fixed in OSM.
 Junction: two ends touch if they have **the same coordinates and a level in common** (no declared level: ground
@@ -21,6 +23,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
+from itertools import combinations
 from typing import TYPE_CHECKING
 
 import pyproj
@@ -227,7 +230,7 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
         stats[f'{kind} (areas) connected'] += 1
         if wanted - set(levels):
             to_fix.append((a, f'{kind}: no corridor on levels ' + ', '.join(fmt(l) for l in sorted(wanted - set(levels)))))
-        for l1, l2 in zip(levels, levels[1:]):
+        for l1, l2 in combinations(levels, 2) if kind == 'elevator' else zip(levels, levels[1:]):
             (_, w1, i1), (_, w2, i2) = best[l1], best[l2]
             cuts[w1].add(i1)
             cuts[w2].add(i2)

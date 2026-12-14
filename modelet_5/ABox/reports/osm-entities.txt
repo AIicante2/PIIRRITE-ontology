@@ -1,11 +1,11 @@
 OSM entities: 11951 (1294 named in OSM, 10657 with a composed label)
 areas from split multipolygons: 203
 containments (geo:sfContains): 47698
-edge → crossed area (geo:sfIntersects): 24921
+edge → crossed area (geo:sfIntersects): 25210
 linear closed way: polygon turned into a line: 10
 node → PointOfInterest: 4091
-passesBy: 12090
-passesBy dropped: point and edge on either side of a wall: 513
+passesBy: 12123
+passesBy dropped: point and edge on either side of a wall: 515
 relation multipolygon split into independent areas: 18
 relation with GEOMETRYCOLLECTION geometry: ignored: 31
 relation without a single geometry: ignored: 6
@@ -19,11 +19,11 @@ way → PolylineOfInterest: 409
 Navigation graph:
 OSM ways cut: 1529
 connected components: 71
-derived connections (elevator): 72
-derived connections (elevator) without indoor: indoor=yes added: 61
+derived connections (elevator): 151
+derived connections (elevator) without indoor: indoor=yes added: 132
 derived connections (entrance): 56
 derived connections (stairs): 170
-edges of the main component: 7890
+edges of the main component: 7969
 elevator (areas) connected: 27
 elevator (areas) not connected: 1
 elevators (points) not connected: no levels or corridors to connect: 10

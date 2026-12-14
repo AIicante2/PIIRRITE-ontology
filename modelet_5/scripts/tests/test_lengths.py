@@ -8,7 +8,7 @@ from decimal import Decimal
 from rdflib import Graph, Literal, URIRef
 
 from modelet_5.scripts.sources.base import piirrite
-from modelet_5.scripts.sources.lengths import Lengths, elevator, flat, staircase
+from modelet_5.scripts.sources.lengths import Lengths, elevator, flat, ride_duration, staircase
 from modelet_5.scripts.sources.navigation import build_network, plan_length
 from modelet_5.scripts.sources.osm import Entity, write_lengths
 
@@ -37,10 +37,24 @@ class LengthsTest(unittest.TestCase):
         self.assertAlmostEqual(staircase(0.0, storeys=1).real, 5.6)
         self.assertAlmostEqual(staircase(0.0, storeys=1, steps=24).equivalent, 13.44)
 
-    def test_elevator_follows_the_storeys(self):
+    def test_elevator_takes_the_duration_of_its_ride(self):
         self.assertAlmostEqual(elevator(1.0, 1).real, 3.2)
-        self.assertAlmostEqual(elevator(1.0, 1).equivalent, 4.32)
-        self.assertAlmostEqual(elevator(1.0, 3).equivalent, 12.96)
+        # 25 (wait) + 4 (boarding) + 5.9 (doors) + 3.2 + 1.67 (car) + 0.5 (levelling) + 2.95 (doors) = 43.2 s
+        self.assertAlmostEqual(ride_duration(3.2), 43.217, places=3)
+        self.assertAlmostEqual(elevator(1.0, 1).equivalent, 47.54, places=2)
+        self.assertAlmostEqual(ride_duration(9.6) - ride_duration(6.4), 3.2)      # one more storey: no more wait
+        self.assertLess(ride_duration(1.6), ride_duration(3.2))                   # half a storey: no constant speed
+
+    def test_elevator_has_one_edge_per_pair_of_levels(self):
+        square = 'POLYGON((4.8700 45.7800,4.8701 45.7800,4.8701 45.7801,4.8700 45.7801,4.8700 45.7800))'
+        for tag, expected in (({'highway': 'elevator'}, ['0→1', '0→2', '1→2']), ({'indoor': 'stairs'}, ['0→1', '1→2'])):
+            iri = URIRef('http://example.org/shaft')
+            shaft = Entity(iri, piirrite.AreaOfInterest, square, [*tag.items(), ('level', '0;1;2')], iri)
+            corridors = [line(f'corridor{n}', f'4.87005 45.78005,4.8800 45.78{n}0', indoor='corridor', level=str(n))
+                         for n in range(3)]
+            links = [e for e in build_network(corridors, [], [shaft]).edges if e.kind in ('elevator', 'stairs')]
+            self.assertEqual(sorted(e.detail for e in links), expected)
+            self.assertTrue(all(max(e.start_levels) < min(e.end_levels) for e in links))   # from the lower level up
 
     def test_rounding_keeps_a_positive_length(self):
         self.assertEqual(flat(0.004).rounded(), (Decimal('0.01'), Decimal('0.01')))

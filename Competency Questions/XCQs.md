@@ -339,7 +339,7 @@ Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
 
 *Checks:* What a compiler of requirements generates for a tree. Open world: an edge without a value for the target property satisfies the NOT.
 
-*Expected answer:* `?satisfying = 7823` — [`XCQ_F2.rq`](../modelet_5/queries/xcq/XCQ_F2.rq)
+*Expected answer:* `?satisfying = 7902` — [`XCQ_F2.rq`](../modelet_5/queries/xcq/XCQ_F2.rq)
 
 ### $XCQ_{F3}$
 For a profile, which edges break a mandatory requirement?

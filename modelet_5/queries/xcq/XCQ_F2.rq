@@ -1,7 +1,7 @@
 # XCQ_F2. Which edges satisfy a full tree, NOT(OR(steps way, indoor stairs))?
 # Quelles arêtes satisfont un arbre complet, NOT(OR(voie en escalier, escalier intérieur)) ?
 # Checks: What a compiler of requirements generates for a tree. Open world: an edge without a value for the target property satisfies the NOT.
-# expected: ?satisfying = 7823
+# expected: ?satisfying = 7902
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>
 PREFIX pcv:      <https://w3id.org/piirrite/vocabulary#>
