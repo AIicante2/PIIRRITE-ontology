@@ -1,6 +1,6 @@
 # XCQ_B1. Which edges, vertical links aside, have a zero length?
 # Quelles arêtes, hors liaisons verticales, ont une longueur nulle ?
-# Checks: The weight of the shortest path is the length, computed from the geometry (it is not stored). A vertical connection (elevator, stairwell) has a zero planar length: its weight will have to come from elsewhere. Six entrance connections are 8 mm long (entrance lying on the path): positive, hence accepted.
+# Checks: An edge of zero planar length is a drawing error, except for a vertical connection (elevator, stairwell): its stored length is that of its steps or the height it climbs, see XCQ_B9. Six entrance connections are 8 mm long (entrance lying on the path): positive, hence accepted.
 # expected: rows = 0
 PREFIX piirrite: <https://w3id.org/piirrite/core#>
 PREFIX saref:    <https://saref.etsi.org/core/>

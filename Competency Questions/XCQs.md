@@ -77,7 +77,7 @@ Does any entity IRI reveal its source?
 Which edges, vertical links aside, have a zero length?
 *Quelles arêtes, hors liaisons verticales, ont une longueur nulle ?*
 
-*Checks:* The weight of the shortest path is the length, computed from the geometry (it is not stored). A vertical connection (elevator, stairwell) has a zero planar length: its weight will have to come from elsewhere. Six entrance connections are 8 mm long (entrance lying on the path): positive, hence accepted.
+*Checks:* An edge of zero planar length is a drawing error, except for a vertical connection (elevator, stairwell): its stored length is that of its steps or the height it climbs, see XCQ_B9. Six entrance connections are 8 mm long (entrance lying on the path): positive, hence accepted.
 
 *Expected answer:* `rows = 0` — [`XCQ_B1.rq`](../modelet_5/queries/xcq/XCQ_B1.rq)
 
@@ -136,6 +136,14 @@ Which toilet areas are neither crossed by an edge nor contain one?
 *Checks:* 218 of the 231 toilets are areas, which passesBy (towards points) does not connect: how can they be reached?
 
 *Expected answer:* `informative` — [`XCQ_B8.rq`](../modelet_5/queries/xcq/XCQ_B8.rq)
+
+### $XCQ_{B9}$
+Which edges have a stored length that is zero, shorter than their line, or longer than their equivalent length?
+*Quelles arêtes ont une longueur stockée nulle, plus courte que leur ligne, ou plus longue que leur longueur équivalente ?*
+
+*Checks:* The length (weight of the shortest path) and the equivalent length (to which the cost is proportional) are stored on each edge. The router relies on both orders: a path is never shorter than the straight line between its ends, and an obstacle never makes a path easier. Tolerance: 1 cm (rounding).
+
+*Expected answer:* `rows = 0` — [`XCQ_B9.rq`](../modelet_5/queries/xcq/XCQ_B9.rq)
 
 # Group C — Property values and vocabulary
 *Valeurs de propriété et vocabulaire*

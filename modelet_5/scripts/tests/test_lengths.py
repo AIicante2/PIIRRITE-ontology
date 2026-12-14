@@ -1,0 +1,62 @@
+"""Regression tests of the real and equivalent lengths of the edges.
+
+Run from the root of the repository: python -m unittest modelet_5.scripts.tests.test_lengths
+"""
+import unittest
+from decimal import Decimal
+
+from rdflib import URIRef
+
+from modelet_5.scripts.sources.base import piirrite
+from modelet_5.scripts.sources.lengths import Lengths, elevator, flat, staircase
+from modelet_5.scripts.sources.navigation import build_network, plan_length
+from modelet_5.scripts.sources.osm import Entity
+
+
+def line(name: str, coords: str, **tags: str) -> Entity:
+    iri = URIRef(f'http://example.org/{name}')
+    return Entity(iri, piirrite.NavigablePath, f'LINESTRING({coords})', list(tags.items()), iri)
+
+
+class LengthsTest(unittest.TestCase):
+
+    def test_flat_path(self):
+        self.assertEqual(flat(12.3), Lengths(12.3, 12.3))
+
+    def test_drawn_staircase_counts_its_steps(self):
+        found = staircase(4.0, steps=10)
+        self.assertAlmostEqual(found.real, 4.0)
+        self.assertAlmostEqual(found.equivalent, 5.6)          # 2 x 10 x 0.28
+
+    def test_equivalent_never_shorter_than_real(self):
+        self.assertEqual(staircase(15.0, steps=4), Lengths(15.0, 15.0))
+
+    def test_unknown_steps(self):
+        self.assertAlmostEqual(staircase(2.0).equivalent, 4.48)             # 8 steps by default
+        self.assertAlmostEqual(staircase(0.0, storeys=1).equivalent, 11.2)  # 20 steps per storey
+        self.assertAlmostEqual(staircase(0.0, storeys=1).real, 5.6)
+        self.assertAlmostEqual(staircase(0.0, storeys=1, steps=24).equivalent, 13.44)
+
+    def test_elevator_follows_the_storeys(self):
+        self.assertAlmostEqual(elevator(1.0, 1).real, 3.2)
+        self.assertAlmostEqual(elevator(1.0, 1).equivalent, 4.32)
+        self.assertAlmostEqual(elevator(1.0, 3).equivalent, 12.96)
+
+    def test_rounding_keeps_a_positive_length(self):
+        self.assertEqual(flat(0.004).rounded(), (Decimal('0.01'), Decimal('0.01')))
+        self.assertEqual(flat(3.14159).rounded(), (Decimal('3.14'), Decimal('3.14')))
+
+    def test_cut_staircase_shares_its_steps(self):
+        stairs = line('stairs', '4.8700 45.7800,4.8701 45.7800,4.8703 45.7800', highway='steps', step_count='200')
+        path = line('path', '4.8701 45.7800,4.8701 45.7810', highway='footway')
+        network = build_network([stairs, path], [], [])
+        pieces = network.segments_of[stairs.iri]
+        self.assertEqual(len(pieces), 2)
+        self.assertAlmostEqual(sum(p.lengths.equivalent for p in pieces), 2 * 200 * 0.28, places=6)
+        self.assertAlmostEqual(pieces[1].lengths.equivalent / pieces[0].lengths.equivalent, 2, places=2)
+        footway = network.segments_of[path.iri][0]
+        self.assertEqual(footway.lengths, flat(plan_length(footway.coords)))
+
+
+if __name__ == '__main__':
+    unittest.main()

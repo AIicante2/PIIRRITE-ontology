@@ -1,4 +1,4 @@
-551 properties (158 curated, 393 uncurated), 192 entity kinds, 237 allowed values; definitions: PIIRRITE en 13, PIIRRITE fr 51, wiki en 730, wiki fr 426
+553 properties (160 curated, 393 uncurated), 192 entity kinds, 237 allowed values; definitions: PIIRRITE en 15, PIIRRITE fr 53, wiki en 730, wiki fr 426
 merged kind: LockerRoom <- amenity=loker_room, amenity=locher_room
 merged kind: ParkingEntrance <- amenity=parking_entrance, entrance=parking
 merged kind: Corridor <- highway=corridor, room=corridor, indoor=corridor
@@ -56,8 +56,8 @@ imposed name: osm:university -> UniversityUnitType
 imposed name: osm:wall -> WallType
 imposed name: osm:water -> WaterType
 imposed name: pollen:intensity -> PollenIntensity
-outside enumeration: access: {'destination': 2, 'emergency': 2}
-outside enumeration: amenity: {'dressing_room': 7, 'post_box': 1, 'hospital': 1}
+outside enumeration: access: {'emergency': 2, 'destination': 2}
+outside enumeration: amenity: {'dressing_room': 7, 'hospital': 1, 'post_box': 1}
 outside enumeration: barrier: {'bus_trap': 3, 'jersey_barrier': 2, 'door': 1, 'entrance': 1}
 outside enumeration: bicycle: {'private': 3}
 outside enumeration: bicycle_parking: {'two_tier': 1}
@@ -68,14 +68,14 @@ outside enumeration: door: {'sliding': 1}
 unreadable number: ele: {'0 (RDC)': 1}
 outside enumeration: emergency: {'fire_service_inlet': 2, 'designated': 1, 'yes': 1}
 outside enumeration: fee: {'24/7': 1}
-outside enumeration: foot: {'use_sidepath': 13, 'private': 3, 'destination': 1, 'customers': 1}
+outside enumeration: foot: {'use_sidepath': 13, 'private': 3, 'customers': 1, 'destination': 1}
 outside enumeration: footway: {'link': 1}
 outside enumeration: healthcare: {'hospital': 1}
 unknown value ("?"): indoor x1
 outside enumeration: indoor: {'no': 2}
-outside enumeration: information: {'route_marker': 7, 'Badge pour -1': 2, 'exit only': 2, 'petit pour fauteuil roulant': 1}
+outside enumeration: information: {'route_marker': 7, 'exit only': 2, 'Badge pour -1': 2, 'petit pour fauteuil roulant': 1}
 outside enumeration: kerb: {'no': 2}
-outside enumeration: landuse: {'industrial': 16, 'retail': 3, 'forest': 1, 'depot': 1, 'cemetery': 1}
+outside enumeration: landuse: {'industrial': 16, 'retail': 3, 'depot': 1, 'cemetery': 1, 'forest': 1}
 outside enumeration: leisure: {'fitness_station': 1}
 unknown value ("?"): levels x1
 outside enumeration: man_made: {'observatory': 1}

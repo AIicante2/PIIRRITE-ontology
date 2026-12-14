@@ -1,7 +1,8 @@
 """Navigation graph: the routing graph lives in the environment KG.
 
-Edges: `piirrite:NavigablePath`s whose WKT line starts and ends on a junction (the length, weight of the shortest path
-under requirements, is computed on the fly from this geometry). They are not directed; their reference direction is
+Edges: `piirrite:NavigablePath`s whose WKT line starts and ends on a junction. Their length (weight of the shortest path
+under requirements) and their equivalent length (to which the cost is proportional) are written on them, see
+`lengths`. They are not directed; their reference direction is
 the one of the line (first → last point).
   - **Segments**: each OSM way is cut at its junctions; it disappears in favour of its segments, which each receive a
     copy of its values and a `dcterms:source` to the OSM way.
@@ -31,6 +32,7 @@ from shapely.ops import transform
 from shapely.strtree import STRtree
 
 from .base import entity_iri
+from .lengths import DEFAULT_STEPS, Lengths, elevator, flat, staircase
 
 if TYPE_CHECKING:
     from .osm import Entity
@@ -88,6 +90,16 @@ def projected(coord: str) -> Point:
     return transform(projection, Point(float(x), float(y)))
 
 
+def plan_length(coords: list[str]) -> float:
+    points = [projected(c) for c in coords]
+    return sum(a.distance(b) for a, b in zip(points, points[1:]))
+
+
+def step_count(tags: dict[str, str]) -> int | None:
+    text = tags.get('step_count', '').strip()
+    return int(text) if text.isdecimal() and int(text) > 0 else None
+
+
 @dataclass
 class Edge:
     iri: URIRef
@@ -98,6 +110,7 @@ class Edge:
     kind: str                             # 'segment', 'entrance', 'elevator', 'stairs'
     detail: str                           # side (entrance) or levels (elevator, stairs); empty for a segment
     tags: list[tuple[str, str]]           # tags whose values are copied onto the edge
+    way_share: float = 1.0                # share of its OSM way (a piece of a staircase has a share of its steps)
     touches: set[URIRef] = field(default_factory=set)
 
     @property
@@ -107,6 +120,17 @@ class Edge:
     @property
     def levels(self) -> frozenset[Decimal]:
         return self.start_levels | self.end_levels
+
+    @property
+    def lengths(self) -> Lengths:
+        plan, tags = plan_length(self.coords), dict(self.tags)
+        steps = step_count(tags)
+        if self.kind in ('elevator', 'stairs'):
+            storeys = float(max(self.levels) - min(self.levels))
+            return elevator(plan, storeys) if self.kind == 'elevator' else staircase(plan, storeys, steps)
+        if self.kind == 'segment' and tags.get('highway') == 'steps':
+            return staircase(plan, steps=(steps or DEFAULT_STEPS) * self.way_share)
+        return flat(plan)
 
 
 @dataclass
@@ -221,6 +245,10 @@ def build_network(paths: list['Entity'], points: list['Entity'], areas: list['En
         idx = sorted({0, len(c) - 1} | {i for i in cuts[w] if 0 < i < len(c) - 1})
         segs = [Edge(entity_iri(f'{e.element}#segment={i}-{j}'), c[i:j + 1], lv, lv, e, 'segment', '', e.tags)
                 for i, j in zip(idx, idx[1:])]
+        if len(segs) > 1 and dict(e.tags).get('highway') == 'steps':
+            plans = [plan_length(s.coords) for s in segs]
+            for s, plan in zip(segs, plans):
+                s.way_share = plan / sum(plans)
         if len(segs) > 1:
             stats['OSM ways cut'] += 1
         segments_of[e.iri] = segs

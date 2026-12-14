@@ -145,6 +145,8 @@ osm,bicycle_rental,BicycleRentalType,text,,,type de location de vélos,bicycle r
 osm,community_centre,CommunityCentreType,text,,,type de centre social,community centre type,"Type de centre social ou culturel.","Type of community centre."
 osm,museum,MuseumType,text,,,type de musée,museum type,"Thème du musée.","Theme of the museum."
 osm,memorial,MemorialType,text,,,type de monument commémoratif,memorial type,"Type de monument commémoratif.","Type of memorial."
+navigation,length,Length,decimal,M,,longueur,length,"Distance parcourue sur un chemin. Une liaison entre niveaux n'est pas dessinée en plan : sa longueur est celle de ses marches, ou la hauteur franchie par l'ascenseur.","Distance covered on a path. A connection between levels is not drawn in plan: its length is that of its steps, or the height climbed by the elevator."
+navigation,equivalent_length,EquivalentLength,decimal,M,,longueur équivalente,equivalent length,"Longueur de sol plat qui prend autant de temps à parcourir que le chemin : égale à la longueur, sauf pour un escalier ou un ascenseur.","Length of flat ground that takes as long to cover as the path: equal to the length, except for a staircase or an elevator."
 meteo,temperature_c,Temperature,decimal,DEG_C,,température,temperature,"Température de l'air.","Air temperature."
 meteo,humidity_percent,Humidity,decimal,PERCENT,,humidité relative,relative humidity,"Humidité relative de l'air.","Relative humidity of the air."
 meteo,wind_speed_kmh,WindSpeed,decimal,KiloM-PER-HR,,vitesse du vent,wind speed,"Vitesse moyenne du vent.","Average wind speed."
